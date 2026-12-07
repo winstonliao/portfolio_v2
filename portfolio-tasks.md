@@ -174,10 +174,14 @@ Built as `Hero.astro` with the parts below, all in `src/components/` with CSS mo
   - [ ] Zod schema: `id`, `company`, `icon`, `brandColor`, `order`, `dateRange` (start and end years), `title`, `role`, `link` ({ label, url }), `tags[]`, `preview` image, `body` (markdown description)
   - [ ] Entries: `mobi.md` (from the design), `valdera.md`, `client-work.md` (placeholders until there's copy)
   - [ ] The page renders one `WorkSection` per entry, in order
-- [ ] **5.2 `ProjectPreview`**
-  - [ ] The tilt and shadow are baked into the exported image, which has transparent padding; crop or offset it to match the Figma frame
-  - [ ] `astro:assets` `<Image>` with `widths`/`sizes` and meaningful alt text
-  - [ ] Mobile: crops or scales into a 330×189 frame (the Figma uses an oversized image clipped by its frame)
+- [ ] **5.2 `ProjectPreview`**: a flat screenshot, tilted and shadowed in CSS to approximate the Figma mockup
+  - [ ] Source image: a flat, untilted screenshot per project (export the screen from Figma without its tilt). `src/assets/images/mobi-preview.png` has the tilt and shadow baked in, so it gets replaced
+  - [ ] Tilt: `perspective()` with `rotateX` / `rotateY` / `rotateZ`, plus `skew` if needed, set as custom properties on the component so each project can adjust them. Match the frame's corners in Figma; for an exact fit, compute a `matrix3d()` from the four corner points
+  - [ ] Depth: a soft shadow (`filter: drop-shadow()` layered with a larger, fainter one), a small `border-radius`, and `transform-origin` / `transform-style` set so the shadow follows the tilt
+  - [ ] Frame: a wrapper with the Figma frame's aspect ratio (720×445 desktop, 330×189 mobile) that clips or contains the tilted image without the page scrolling sideways
+  - [ ] `astro:assets` `<Image>` with `widths`/`sizes` and meaningful alt text; the transform is decorative, so the alt text describes the screen itself
+  - [ ] Optional: ease the tilt toward flat on hover or as the section scrolls into view; off with reduced motion
+  - [ ] Compare against the Figma frames at all three breakpoints and tune the transform values
 - [ ] **5.3 `WorkMeta`**: date range, `<h2>` title ("Staff Software Engineer"), italic role ("Frontend Engineering Team Lead"), `ExternalLink`
 - [ ] **5.4 `WorkDescription`**: rendered markdown body with tokenized prose styles
 - [ ] **5.5 `WorkSection` composition**: Preview → Meta → TagList → Description, vertical stack about 720px max width; check against the desktop, tablet and mobile frames
