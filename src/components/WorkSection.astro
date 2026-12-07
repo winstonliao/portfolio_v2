@@ -1,0 +1,44 @@
+---
+/**
+ * One work section: preview, meta, tags and description, from a `work` collection entry.
+ * The entry id is the nav id (mobi, valdera, client-work), which is also the section id.
+ */
+import { render, type CollectionEntry } from 'astro:content';
+import type { WorkNavItem } from '@config/nav';
+import ProjectPreview from './ProjectPreview.astro';
+import Section from './Section.astro';
+import TagList from './TagList.astro';
+import WorkDescription from './WorkDescription.astro';
+import WorkMeta from './WorkMeta.astro';
+import styles from './WorkSection.module.css';
+
+interface Props {
+  item: WorkNavItem;
+  entry: CollectionEntry<'work'>;
+}
+
+const { item, entry } = Astro.props;
+const { dates, title, role, link, tags, preview } = entry.data;
+const titleId = `${item.id}-title`;
+const { Content } = await render(entry);
+---
+
+<Section id={item.id} labelledby={titleId}>
+  <div class={styles.work}>
+    {preview && <ProjectPreview image={preview.image} alt={preview.alt} />}
+    <WorkMeta
+      company={item.label}
+      titleId={titleId}
+      title={title}
+      role={role}
+      dates={dates}
+      link={link}
+    />
+    <div class={styles.details}>
+      {tags.length > 0 && <TagList tags={tags} label="Technologies" />}
+      <WorkDescription>
+        <Content />
+      </WorkDescription>
+    </div>
+  </div>
+</Section>

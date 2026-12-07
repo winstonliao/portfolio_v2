@@ -1,0 +1,45 @@
+/*
+ * Figma: a 720×445 frame (330×189 on mobile, a little shorter than the desktop shape, so
+ * there the screen's bottom edge reaches a few pixels into the gap below). The tilted screen
+ * reaches past the frame on the left and the shadow past every edge, so nothing here clips;
+ * the page clips at the viewport edge.
+ */
+.frame {
+  --preview-perspective: 386cqi; /* 2780px at 720px wide */
+  --preview-rotate-x: 15.74deg;
+  --preview-rotate-y: -18.66deg;
+  --preview-rotate-z: 6.28deg;
+  --preview-left: -1.72%;
+  --preview-top: 0.54cqi;
+  --preview-width: 100.24%;
+
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 720 / 445;
+}
+
+/* The shadow sits on the parent so it falls straight down the page, not along the tilt */
+.shadow {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 3cqi 5cqi rgb(0 0 0 / 50%)) drop-shadow(0 1cqi 1.5cqi rgb(0 0 0 / 25%));
+}
+
+@media (max-width: 767px) {
+  .frame {
+    aspect-ratio: 330 / 189;
+  }
+}
+
+.image {
+  position: absolute;
+  inset-inline-start: var(--preview-left);
+  inset-block-start: var(--preview-top);
+  inline-size: var(--preview-width);
+  block-size: auto;
+  max-inline-size: none;
+  border-radius: 1.25cqi; /* 9px at 720px wide */
+  transform-origin: 50% 50%;
+  transform: perspective(var(--preview-perspective)) rotateX(var(--preview-rotate-x))
+    rotateY(var(--preview-rotate-y)) rotateZ(var(--preview-rotate-z));
+}

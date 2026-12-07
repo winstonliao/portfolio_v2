@@ -4,8 +4,9 @@
  * then sticks under the header at the small size (SiteLayout handles the sticking).
  *
  * The list scrolls sideways. src/scripts/navStrip.ts keeps the active item at its left edge,
- * switches the size, and runs the ↩ button at the end of the list, which scrolls it back to
- * the start. The button shows whenever the list isn't at its start.
+ * switches the size, and runs the ↩ button at the end of the list, which goes back to the
+ * first item's section (and so the strip's start). The button shows whenever the list isn't
+ * at its start.
  */
 import ReturnIcon from '@assets/icons/return.svg';
 import { sectionNav, workNav } from '@config/nav';
@@ -20,6 +21,7 @@ interface Props {
 const { label = 'Main', class: className } = Astro.props;
 const items = [...workNav, ...sectionNav];
 const firstSectionId = sectionNav[0]?.id;
+const firstLabel = items[0]?.label;
 const lastId = items.at(-1)?.id;
 ---
 
@@ -31,7 +33,7 @@ const lastId = items.at(-1)?.id;
         {item.id === lastId && (
           <button class={styles.return} type="button" data-strip-return>
             <ReturnIcon aria-hidden="true" />
-            <span class="visually-hidden">Scroll navigation to start</span>
+            <span class="visually-hidden">Back to {firstLabel}</span>
           </button>
         )}
       </li>

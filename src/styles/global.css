@@ -14,6 +14,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Keep the scrollbar's space when the menu overlay locks scrolling (overflow: hidden),
+     so the page doesn't shift sideways as it opens and closes */
+  scrollbar-gutter: stable;
 }
 
 body {

@@ -1,0 +1,21 @@
+/* Body text: 18px on desktop and tablet, 14px on mobile (--text-body) */
+.description {
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+}
+
+.description :global(p + p),
+.description :global(ul),
+.description :global(ol) {
+  margin-block-start: 1em;
+}
+
+.description :global(ul),
+.description :global(ol) {
+  padding-inline-start: 1.25em;
+}
+
+.description :global(a) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

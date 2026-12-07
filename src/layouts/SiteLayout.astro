@@ -208,5 +208,31 @@ export type Props = BaseProps;
       padding-block-end: var(--layout-strip-gap);
       background: var(--color-bg);
     }
+
+    /* A fade below the stuck strip, so content scrolling under it doesn't meet a hard edge.
+       Hidden while the strip sits at the bottom of the hero, where nothing scrolls under it. */
+    .main :global(.strip)::after {
+      content: '';
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      block-size: var(--layout-strip-fade);
+      /* Eased rather than linear, so the fade has no visible edge at either end */
+      background: linear-gradient(
+        var(--color-bg),
+        color-mix(in srgb, var(--color-bg) 85%, transparent) 20%,
+        color-mix(in srgb, var(--color-bg) 60%, transparent) 40%,
+        color-mix(in srgb, var(--color-bg) 32%, transparent) 60%,
+        color-mix(in srgb, var(--color-bg) 12%, transparent) 80%,
+        transparent
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity var(--duration-base) var(--ease-out);
+    }
+
+    .main :global(.strip[data-stuck])::after {
+      opacity: 1;
+    }
   }
 </style>

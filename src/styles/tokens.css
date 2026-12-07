@@ -87,6 +87,7 @@
   --space-64: 4rem;
   --space-72: 4.5rem;
   --space-80: 5rem;
+  --space-96: 6rem;
   --space-180: 11.25rem;
 
   /* ---------- Layout ---------- */
@@ -104,12 +105,13 @@
   --layout-header-gap: 5.5rem; /* 88px from header to content */
   --layout-header-height: 2.4375rem; /* 39px: one line of the site name */
   --layout-strip-height: 2.75rem; /* 44px: one line of the tablet nav strip */
-  --layout-strip-gap: var(--space-48); /* nav strip to content (tablet/mobile) */
+  --layout-strip-gap: var(--space-16); /* solid space below the nav strip (tablet/mobile) */
+  --layout-strip-fade: 6rem; /* fade below the stuck nav strip (tablet/mobile) */
   --layout-section-gap: 12.5rem; /* 200px between sections */
 
   /*
    * Where a section's top lands after a jump. Desktop: level with the sidebar (y 200).
-   * Tablet/mobile: just below the sticky header and strip (y 296 / 161, as in Figma).
+   * Tablet/mobile: just below the sticky header and strip.
    */
   --layout-sticky-top: calc(
     var(--layout-page-block-start) + var(--layout-header-height) + var(--layout-header-gap)
@@ -167,7 +169,8 @@
     --layout-header-gap: var(--space-36);
     --layout-header-height: 2.25rem; /* 36px: the menu button */
     --layout-strip-height: 1.8125rem; /* 29px */
-    --layout-strip-gap: var(--space-24);
+    --layout-strip-gap: var(--space-8);
+    --layout-strip-fade: var(--space-48);
     --layout-section-gap: 6rem;
 
     --radius-photo: 8px;

@@ -1,0 +1,34 @@
+---
+/**
+ * A flat project screenshot, tilted and shadowed in CSS to approximate the Figma mockup.
+ *
+ * The tilt was fitted to the four corners of the screen in Figma's mockup (within about 2px
+ * at 720px wide). Every length is relative to the frame's width (cqi) or the image's own
+ * size, so the same tilt works at any width. Adjust it per project with the --preview-*
+ * custom properties (see ProjectPreview.module.css).
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import styles from './ProjectPreview.module.css';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  class?: string;
+}
+
+const { image, alt, class: className } = Astro.props;
+---
+
+<div class:list={[styles.frame, className]}>
+  <div class={styles.shadow}>
+    <Image
+      class={styles.image}
+      src={image}
+      alt={alt}
+      widths={[720, 1080, 1440, 2160]}
+      sizes="(min-width: 768px) 720px, calc(100vw - 72px)"
+      loading="lazy"
+    />
+  </div>
+</div>

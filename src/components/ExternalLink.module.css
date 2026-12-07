@@ -2,12 +2,22 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-6);
-  font-size: var(--text-link);
+  font-size: var(--link-text, var(--text-link));
   line-height: var(--leading-normal);
 }
 
 .end .icon {
   order: 1;
+}
+
+@media (max-width: 767px) {
+  .startMobile .icon {
+    order: 0;
+  }
+
+  .endMobile .icon {
+    order: 1;
+  }
 }
 
 .icon {

@@ -1,0 +1,23 @@
+/* Figma: 48px between preview, meta and details; 24px between tags and description
+   (16px on mobile). The space above the preview keeps the tilted screenshot clear of the
+   sticky header (and strip) when a section is scrolled to its start. */
+.work {
+  display: grid;
+  gap: var(--space-48);
+  padding-block-start: var(--space-96);
+}
+
+.details {
+  display: grid;
+  gap: var(--space-24);
+}
+
+@media (max-width: 767px) {
+  .work {
+    padding-block-start: var(--space-64);
+  }
+
+  .details {
+    gap: var(--space-16);
+  }
+}

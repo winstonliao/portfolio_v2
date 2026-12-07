@@ -8,7 +8,7 @@
  * - Marks the strip `data-stuck` once it sticks under the header (small size) and removes
  *   it while it sits at the bottom of the hero (large size).
  * - Marks the list `data-at-start` when it's scrolled to the start; the ↩ button at the end
- *   of the list shows otherwise, and scrolls it back.
+ *   of the list shows otherwise. It goes to the first item's section, like clicking it.
  *
  * Markup contract:
  *   <nav data-strip>
@@ -75,8 +75,10 @@ export function initNavStrip(): void {
   });
 
   list.addEventListener('click', (event) => {
+    // ↩ goes to the first item, as if it was clicked: the section nav runs the jump and
+    // marks it active, and its sectionchange event scrolls the strip back to the start
     if ((event.target as Element | null)?.closest('[data-strip-return]')) {
-      list.scrollTo({ left: 0, behavior: behavior(true) });
+      links()[0]?.click();
     }
   });
   list.addEventListener('scroll', updateAtStart, { passive: true });

@@ -1,0 +1,33 @@
+/* Figma: 18px between lines. Desktop/tablet 32 / 48 / 24 / 24px; mobile 24 / 36 / 16 / 16px */
+.meta {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-18);
+  line-height: var(--leading-normal);
+}
+
+.dates {
+  font-size: var(--text-work-date);
+}
+
+.title {
+  font-size: var(--text-work-title);
+}
+
+.role {
+  font-size: var(--text-work-role);
+  font-style: italic;
+}
+
+/* Figma's link row is 42px tall around the 32px icon */
+.link {
+  min-block-size: 2.625rem;
+}
+
+@media (max-width: 767px) {
+  .link {
+    --link-text: var(--size-16);
+
+    min-block-size: 0;
+  }
+}

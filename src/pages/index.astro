@@ -1,13 +1,25 @@
 ---
 /**
  * The whole site: one page with the hero followed by a section per nav item.
- * Section ids must match src/config/nav.ts. Content here is placeholder until
- * Tasks 5 (work), 6 (about) and 7 (education, projects).
+ * Section ids must match src/config/nav.ts. Work sections come from the `work` content
+ * collection (src/content/work/); the rest is placeholder until Tasks 6 (about) and
+ * 7 (education, projects).
  */
 import SiteLayout from '@layouts/SiteLayout.astro';
 import Hero from '@components/Hero.astro';
 import Section from '@components/Section.astro';
+import WorkSection from '@components/WorkSection.astro';
 import { sectionNav, workNav } from '@config/nav';
+import { getEntry } from 'astro:content';
+
+// One entry per work nav item; a missing file fails the build
+const work = await Promise.all(
+  workNav.map(async (item) => {
+    const entry = await getEntry('work', item.id);
+    if (!entry) throw new Error(`Missing src/content/work/${item.id}.md`);
+    return { item, entry };
+  }),
+);
 
 const placeholderText =
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
@@ -18,10 +30,8 @@ const underConstruction = new Set(['education', 'projects']);
 <SiteLayout>
   <Hero slot="hero" />
 
-  {workNav.map((item) => (
-    <Section id={item.id} title={item.label}>
-      <p>{placeholderText}</p>
-    </Section>
+  {work.map(({ item, entry }) => (
+    <WorkSection item={item} entry={entry} />
   ))}
 
   {sectionNav.map((item) => (

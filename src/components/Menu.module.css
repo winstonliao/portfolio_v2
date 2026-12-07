@@ -13,7 +13,9 @@
   block-size: 100%;
 }
 
-/* Full-screen white panel over a blurred page. Fades and blurs in and out. */
+/* Full-screen panel over the blurred page. The panel itself is clear; the dialog's
+   ::backdrop tints and blurs the page. The backdrop animates the tint and blur amounts
+   rather than its opacity, which Safari can render without the blur. */
 .overlay {
   position: fixed;
   inset: 0;
@@ -25,14 +27,11 @@
   padding: 16rem 8rem 4rem; /* tablet: nav at (128, 256) as in Figma */
   border: 0;
   overflow-y: auto;
-  background: rgb(255 255 255 / 80%);
+  background: transparent;
   color: var(--color-text);
-  -webkit-backdrop-filter: blur(1.5rem); /* Safari before 18 */
-  backdrop-filter: blur(1.5rem);
   opacity: 0;
   transition:
     opacity var(--duration-base) var(--ease-out),
-    backdrop-filter var(--duration-base) var(--ease-out),
     overlay var(--duration-base) allow-discrete,
     display var(--duration-base) allow-discrete;
 }
@@ -41,16 +40,34 @@
   opacity: 1;
 }
 
+.overlay::backdrop {
+  background: rgb(255 255 255 / 0%);
+  -webkit-backdrop-filter: blur(0); /* Safari before 18 */
+  backdrop-filter: blur(0);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    -webkit-backdrop-filter var(--duration-base) var(--ease-out),
+    backdrop-filter var(--duration-base) var(--ease-out),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.overlay[open]::backdrop {
+  background: rgb(255 255 255 / 60%);
+  -webkit-backdrop-filter: blur(1.5rem);
+  backdrop-filter: blur(1.5rem);
+}
+
 @starting-style {
   .overlay[open] {
     opacity: 0;
+  }
+
+  .overlay[open]::backdrop {
+    background: rgb(255 255 255 / 0%);
+    -webkit-backdrop-filter: blur(0);
     backdrop-filter: blur(0);
   }
-}
-
-/* The dialog covers the page itself, so the native backdrop stays clear */
-.overlay::backdrop {
-  background: transparent;
 }
 
 /* Same spot as the menu button it replaces */

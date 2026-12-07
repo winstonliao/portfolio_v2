@@ -1,0 +1,40 @@
+---
+/**
+ * Date range, title (the section's h2), italic role and the external link of a work section.
+ * The h2 also carries the company name for screen readers ("Mobi: Staff Software Engineer"),
+ * since visually only the nav names it.
+ */
+import ExternalLink from './ExternalLink.astro';
+import styles from './WorkMeta.module.css';
+
+interface Props {
+  company: string;
+  titleId: string;
+  title: string;
+  role?: string;
+  dates?: { start: number; end?: number };
+  link?: { label: string; url: string };
+}
+
+const { company, titleId, title, role, dates, link } = Astro.props;
+---
+
+<div class={styles.meta}>
+  {dates && (
+    <p class={styles.dates}>
+      <time datetime={String(dates.start)}>{dates.start}</time>
+      {' – '}
+      {dates.end ? <time datetime={String(dates.end)}>{dates.end}</time> : 'Present'}
+    </p>
+  )}
+  <h2 id={titleId} class={styles.title}>
+    <span class="visually-hidden">{company}: </span>
+    {title}
+  </h2>
+  {role && <p class={styles.role}>{role}</p>}
+  {link && (
+    <ExternalLink class={styles.link} href={link.url} iconPosition="start" iconPositionMobile="end">
+      {link.label}
+    </ExternalLink>
+  )}
+</div>

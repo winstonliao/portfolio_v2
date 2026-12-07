@@ -2,22 +2,26 @@
 /**
  * Underlined link with the box-arrow icon, for "mobi.ai" and "Resume".
  * Opens in a new tab and says so to screen readers.
+ * The label size is --text-link unless the parent sets --link-text.
  */
 import ExternalLinkIcon from '@assets/icons/external-link.svg';
 import styles from './ExternalLink.module.css';
 
 interface Props {
   href: string;
-  /** The icon comes after the label in the work sections ("mobi.ai ↗") and before it in About */
+  /** Icon before or after the label */
   iconPosition?: 'start' | 'end';
+  /** Overrides iconPosition on mobile (the work sections put it first on larger screens only) */
+  iconPositionMobile?: 'start' | 'end';
   class?: string;
 }
 
-const { href, iconPosition = 'end', class: className } = Astro.props;
+const { href, iconPosition = 'end', iconPositionMobile, class: className } = Astro.props;
+const mobileClass = iconPositionMobile && styles[`${iconPositionMobile}Mobile`];
 ---
 
 <a
-  class:list={[styles.link, styles[iconPosition], className]}
+  class:list={[styles.link, styles[iconPosition], mobileClass, className]}
   href={href}
   target="_blank"
   rel="noopener noreferrer"

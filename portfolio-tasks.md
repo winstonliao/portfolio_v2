@@ -170,21 +170,23 @@ Built as `Hero.astro` with the parts below, all in `src/components/` with CSS mo
 
 ## 5. Work sections (Mobi, Valdera, Client Work)
 
-- [ ] **5.1 Content collection** `src/content/work/`
-  - [ ] Zod schema: `id`, `company`, `icon`, `brandColor`, `order`, `dateRange` (start and end years), `title`, `role`, `link` ({ label, url }), `tags[]`, `preview` image, `body` (markdown description)
-  - [ ] Entries: `mobi.md` (from the design), `valdera.md`, `client-work.md` (placeholders until there's copy)
-  - [ ] The page renders one `WorkSection` per entry, in order
-- [ ] **5.2 `ProjectPreview`**: a flat screenshot, tilted and shadowed in CSS to approximate the Figma mockup
-  - [ ] Source image: a flat, untilted screenshot per project (export the screen from Figma without its tilt). `src/assets/images/mobi-preview.png` has the tilt and shadow baked in, so it gets replaced
-  - [ ] Tilt: `perspective()` with `rotateX` / `rotateY` / `rotateZ`, plus `skew` if needed, set as custom properties on the component so each project can adjust them. Match the frame's corners in Figma; for an exact fit, compute a `matrix3d()` from the four corner points
-  - [ ] Depth: a soft shadow (`filter: drop-shadow()` layered with a larger, fainter one), a small `border-radius`, and `transform-origin` / `transform-style` set so the shadow follows the tilt
-  - [ ] Frame: a wrapper with the Figma frame's aspect ratio (720×445 desktop, 330×189 mobile) that clips or contains the tilted image without the page scrolling sideways
-  - [ ] `astro:assets` `<Image>` with `widths`/`sizes` and meaningful alt text; the transform is decorative, so the alt text describes the screen itself
-  - [ ] Optional: ease the tilt toward flat on hover or as the section scrolls into view; off with reduced motion
-  - [ ] Compare against the Figma frames at all three breakpoints and tune the transform values
-- [ ] **5.3 `WorkMeta`**: date range, `<h2>` title ("Staff Software Engineer"), italic role ("Frontend Engineering Team Lead"), `ExternalLink`
-- [ ] **5.4 `WorkDescription`**: rendered markdown body with tokenized prose styles
-- [ ] **5.5 `WorkSection` composition**: Preview → Meta → TagList → Description, vertical stack about 720px max width; check against the desktop, tablet and mobile frames
+Positions match the Figma frames at desktop, tablet and mobile (within 1px).
+
+- [x] **5.1 Content collection** `src/content/work/` (config in `src/content.config.ts`)
+  - [x] Schema: `dates` ({ start, end? }, "Present" without an end), `title`, `role`, `link` ({ label, url }), `tags[]` ({ label, icon? }), `preview` ({ image, alt }); the Markdown body is the description. Company name, order, icon and brand color come from `src/config/nav.ts` (the file name is the nav id), so they aren't repeated in the entries
+  - [x] Entries: `mobi.md` (from the design; the description is still Figma's lorem ipsum), `valdera.md` and `client-work.md` (placeholders: "Title to come", no preview)
+  - [x] The page renders one `WorkSection` per work nav item; a missing entry fails the build
+- [x] **5.2 `ProjectPreview`**: a flat screenshot, tilted and shadowed in CSS to approximate the Figma mockup
+  - [x] Source image: `src/assets/images/mobi-screen.png` (3200×1800, flat). The baked `mobi-preview.png` is removed
+  - [x] Tilt: `perspective(386cqi) rotateX(15.74deg) rotateY(-18.66deg) rotateZ(6.28deg)`, fitted to the four corners of the screen in Figma's mockup (within about 2px at 720px wide). Values are `--preview-*` custom properties, so a project can adjust them. A `matrix3d()` can't scale with the frame (it only takes plain numbers), and an exact fit with a skew needed extreme angles, so the rotations-only fit is used
+  - [x] Depth: two layered `drop-shadow()` filters on a parent, so the shadow falls straight down the page rather than along the tilt; 9px corner radius at 720px wide
+  - [x] Frame: 720×445 (330×189 on mobile); every length is relative to the frame's width (`cqi`), so the tilt holds at any width. Nothing clips inside the frame; the page clips at the viewport edge
+  - [x] `astro:assets` `<Image>` with `widths` 720 to 2160 and `sizes`, lazy-loaded; the alt text describes the screen
+  - [ ] Optional: ease the tilt toward flat on hover or as the section scrolls into view (not done)
+  - [x] Compared against the Figma mockup by overlaying it at 50% opacity: the screen's edges line up
+- [x] **5.3 `WorkMeta`**: date range (`<time>`, en dash), `<h2>` title, italic role, `ExternalLink` (icon before the label on desktop and tablet, after it on mobile, as in Figma). The h2 also says the company to screen readers ("Mobi: Staff Software Engineer")
+- [x] **5.4 `WorkDescription`**: rendered Markdown with prose styles. Mobile body text is 14px (`--text-body`); Figma uses 12px here, which is small to read, so check this choice
+- [x] **5.5 `WorkSection` composition**: Preview → Meta → TagList → Description; 48px between groups, 24px between tags and description (16px on mobile). Tags are 48px pills with 24px labels (36px and 16px on mobile), as in Figma
 
 ## 6. About section
 
