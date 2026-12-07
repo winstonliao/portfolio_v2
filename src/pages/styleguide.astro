@@ -1,0 +1,284 @@
+---
+/**
+ * Internal reference page for the design foundations: colors, type, icons and images.
+ * Not linked from the site and marked noindex. Delete it once it's no longer useful.
+ */
+import { Font, Image } from 'astro:assets';
+import '@styles/global.css';
+
+import Arrow from '@assets/icons/arrow.svg';
+import ClientWork from '@assets/icons/client-work.svg';
+import Close from '@assets/icons/close.svg';
+import ExternalLink from '@assets/icons/external-link.svg';
+import Logo from '@assets/icons/logo.svg';
+import Menu from '@assets/icons/menu.svg';
+import Mobi from '@assets/icons/mobi.svg';
+import NextJs from '@assets/icons/nextjs.svg';
+import ReactIcon from '@assets/icons/react.svg';
+import Return from '@assets/icons/return.svg';
+import Valdera from '@assets/icons/valdera.svg';
+import mobiPreview from '@assets/images/mobi-preview.png';
+import portrait from '@assets/images/portrait.png';
+
+const colors = [
+  'bg',
+  'text',
+  'text-muted',
+  'accent',
+  'accent-faded',
+  'chip-bg',
+  'chip-text',
+  'brand-mobi',
+  'brand-valdera',
+  'brand-client-work',
+];
+
+const typeRoles = [
+  ['display', 'Full Stack'],
+  ['tagline', 'Zero to Product'],
+  ['nav', 'Education'],
+  ['work-title', 'Staff Software Engineer'],
+  ['greeting', "Hey! I'm Winston Liao"],
+  ['transition', 'Design → Engineering'],
+  ['site-name', 'Winston Liao'],
+  ['work-date', '2022 - 2025'],
+  ['work-role', 'Frontend Engineering Team Lead'],
+  ['link', 'mobi.ai'],
+  ['chip', 'React'],
+  ['body', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'],
+];
+
+const uiIcons = [
+  ['logo', Logo],
+  ['menu', Menu],
+  ['close', Close],
+  ['external-link', ExternalLink],
+  ['return', Return],
+] as const;
+
+const brands = [
+  ['mobi', Mobi, true],
+  ['valdera', Valdera, false],
+  ['client-work', ClientWork, false],
+] as const;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <Font cssVariable="--font-inter" preload />
+    <title>Styleguide · Winston Liao</title>
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="title">Foundations</h1>
+
+      <section>
+        <h2 class="label">Color</h2>
+        <ul class="swatches" role="list">
+          {colors.map((c) => (
+            <li>
+              <span class="swatch" style={`background: var(--color-${c})`} />
+              <code>--color-{c}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="label">Type (resize the window to see the mobile sizes)</h2>
+        <ul class="type" role="list">
+          {typeRoles.map(([role, sample]) => (
+            <li>
+              <code>--text-{role}</code>
+              <span style={`font-size: var(--text-${role})`}>{sample}</span>
+            </li>
+          ))}
+          <li>
+            <code>italic + inline asterisk</code>
+            <span style="font-size: var(--text-tagline)">
+              <em>Full</em>
+              <span class="accent">*</span> Stack
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="label">UI icons (currentColor)</h2>
+        <ul class="icons" role="list">
+          {uiIcons.map(([name, Icon]) => (
+            <li>
+              <Icon aria-hidden="true" />
+              <code>{name}</code>
+            </li>
+          ))}
+          <li class="muted">
+            <ExternalLink aria-hidden="true" />
+            <code>muted</code>
+          </li>
+          <li class="wide">
+            <Arrow aria-hidden="true" />
+            <code>arrow</code>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="label">Brand tiles (active, then inactive)</h2>
+        <ul class="icons" role="list">
+          {brands.map(([name, Icon]) => (
+            <li>
+              <span class="tile" style={`background: var(--color-brand-${name})`}>
+                <Icon aria-hidden="true" />
+              </span>
+              <code>{name}</code>
+            </li>
+          ))}
+          {brands.map(([name, Icon]) => (
+            <li>
+              <span class="tile inactive" style={`background: var(--color-brand-${name})`}>
+                <Icon aria-hidden="true" />
+              </span>
+              <code>{name}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="label">Tech chips</h2>
+        <ul class="chips" role="list">
+          <li class="chip">
+            React <ReactIcon aria-hidden="true" class="chip-icon" />
+          </li>
+          <li class="chip">
+            Next.JS <NextJs aria-hidden="true" class="chip-icon" />
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="label">Images</h2>
+        <div class="images">
+          <Image src={mobiPreview} alt="Mobi website preview" width={720} />
+          <Image src={portrait} alt="Portrait of Winston Liao" width={480} class="photo" />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .page {
+    max-width: 75rem;
+    margin-inline: auto;
+    padding: var(--space-48) var(--layout-page-inline);
+    display: grid;
+    gap: var(--space-64);
+  }
+  .title {
+    font-size: var(--size-48);
+  }
+  .label {
+    font-size: var(--size-14);
+    color: var(--color-text-muted);
+    margin-block-end: var(--space-16);
+  }
+  code {
+    font-size: var(--size-12);
+    color: var(--color-text-muted);
+  }
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-24);
+  }
+  .swatches li,
+  .icons li {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-8);
+  }
+  .swatch {
+    width: var(--space-64);
+    height: var(--space-64);
+    border-radius: var(--radius-tile);
+    outline: 1px solid var(--color-chip-bg);
+  }
+  .type {
+    display: grid;
+    gap: var(--space-24);
+  }
+  .type li {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .type li:first-child span {
+    line-height: var(--leading-display);
+  }
+  .accent {
+    color: var(--color-accent);
+  }
+  .icons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-32);
+  }
+  .icons svg {
+    width: var(--icon-button);
+    height: auto;
+  }
+  .muted {
+    color: var(--color-text-muted);
+  }
+  .wide svg {
+    width: 18rem;
+  }
+  .tile {
+    display: grid;
+    width: var(--icon-tile);
+    height: var(--icon-tile);
+    padding: var(--space-8);
+    border-radius: var(--radius-tile);
+  }
+  .tile svg {
+    width: 100%;
+    height: 100%;
+  }
+  .tile.inactive {
+    mix-blend-mode: var(--tile-inactive-blend);
+    opacity: var(--tile-inactive-opacity);
+  }
+  .chips {
+    display: flex;
+    gap: var(--space-16);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-6);
+    height: 3rem;
+    padding-inline: var(--space-16);
+    border-radius: var(--radius-pill);
+    background: var(--color-chip-bg);
+    color: var(--color-chip-text);
+    font-size: var(--text-chip);
+  }
+  .chip-icon {
+    height: 1em;
+    width: auto;
+  }
+  .images {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--space-48);
+  }
+  .photo {
+    border-radius: var(--radius-photo);
+  }
+</style>

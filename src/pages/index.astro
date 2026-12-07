@@ -1,5 +1,7 @@
 ---
+import { Font } from 'astro:assets';
 import { withBase } from '@utils/withBase';
+import '@styles/global.css';
 ---
 
 <html lang="en">
@@ -9,6 +11,7 @@ import { withBase } from '@utils/withBase';
     <link rel="icon" href={withBase('/favicon.ico')} />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+    <Font cssVariable="--font-inter" preload />
     <title>Winston Liao</title>
   </head>
   <body>

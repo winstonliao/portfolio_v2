@@ -23,43 +23,43 @@
 
 ## 0. Project setup and deployment
 
-- [ ] **0.1 Scaffold Astro project**
-  - [ ] `npm create astro@latest` (empty template, strict TypeScript)
-  - [ ] Add React integration: `npx astro add react`
-  - [ ] Set `tsconfig` path aliases (`@components/*`, `@styles/*`, `@content/*`)
-  - [ ] Add ESLint (with `eslint-plugin-astro`, `jsx-a11y`) and Prettier (with `prettier-plugin-astro`)
-  - [ ] Add a `typed-css-modules` or `typescript-plugin-css-modules` setup so `*.module.css` imports are typed
-- [ ] **0.2 Folder structure**
-  - [ ] `src/components/<Component>/{Component.tsx, Component.module.css, index.ts}`
-  - [ ] `src/layouts/`, `src/pages/`, `src/content/`, `src/styles/`, `src/assets/`
-- [ ] **0.3 GitHub Pages deployment**
-  - [ ] Set `site` and `base` in `astro.config.mjs` (`base` is only needed if the repo isn't `<user>.github.io`)
-  - [ ] Add `.github/workflows/deploy.yml` using `withastro/action` + `actions/deploy-pages`
-  - [ ] Enable Pages → "GitHub Actions" source in the repo settings
-  - [ ] Make sure all internal links and asset URLs go through `import.meta.env.BASE_URL` (or a `withBase()` helper)
+- [x] **0.1 Scaffold Astro project**
+  - [x] `npm create astro@latest` (empty template, strict TypeScript)
+  - [x] Add React integration: `npx astro add react`
+  - [x] Set `tsconfig` path aliases (`@components/*`, `@styles/*`, `@content/*`)
+  - [x] Add ESLint (with `eslint-plugin-astro`, `jsx-a11y`) and Prettier (with `prettier-plugin-astro`)
+  - [x] Add a `typed-css-modules` or `typescript-plugin-css-modules` setup so `*.module.css` imports are typed
+- [x] **0.2 Folder structure**
+  - [x] `src/components/<Component>/{Component.tsx, Component.module.css, index.ts}`
+  - [x] `src/layouts/`, `src/pages/`, `src/content/`, `src/styles/`, `src/assets/`
+- [x] **0.3 GitHub Pages deployment**
+  - [x] Set `site` and `base` in `astro.config.mjs` (`base` is only needed if the repo isn't `<user>.github.io`)
+  - [x] Add `.github/workflows/deploy.yml` using `withastro/action` + `actions/deploy-pages`
+  - [x] Enable Pages → "GitHub Actions" source in the repo settings
+  - [x] Make sure all internal links and asset URLs go through `import.meta.env.BASE_URL` (or a `withBase()` helper)
   - [ ] Optional: add a custom domain with a `public/CNAME` file
-- [ ] **0.4 CI checks**: run `astro check`, lint and build on every PR
+- [x] **0.4 CI checks**: run `astro check`, lint and build on every PR
 
 ## 1. Foundations (design tokens and global styles)
 
-- [ ] **1.1 Fonts**
-  - [ ] Confirm the font family and weights in Figma (it looks like Inter: regular, medium and italic)
-  - [ ] Self-host the font with `@fontsource` or files in `public/fonts`, using `font-display: swap`
-  - [ ] Preload the main weight in `<head>`
-- [ ] **1.2 Extract tokens from Figma** into `src/styles/tokens.css` as CSS custom properties
-  - [ ] Colors: text black, inactive gray, accent yellow (asterisk and name), faded yellow (decorative asterisk), Mobi orange, icon tile gray, chip background, page white, overlay scrim
-  - [ ] Type scale for each breakpoint: sidebar nav (about 72px on desktop), display heading, tagline, body, small/meta, chip label
-  - [ ] Spacing scale (the design uses 8 / 12 / 16 / 24 / 36 / 48 / 64 / 72 / 80px)
-  - [ ] Radii (photo, preview card, chip pill, icon tile) and shadows (tilted project preview)
-  - [ ] Breakpoints: `--bp-tablet` (≤1024px) and `--bp-mobile` (≤600px or so). Use media queries, since custom properties can't be used in them; document the values
-- [ ] **1.3 Global CSS**: reset, `box-sizing`, base typography, `:focus-visible` ring, `prefers-reduced-motion` defaults, a `.visually-hidden` utility
-- [ ] **1.4 Fluid type**: decide between `clamp()` fluid sizes and fixed sizes per breakpoint (the hero heading goes from about 120px to about 40px)
-- [ ] **1.5 Export assets from Figma** (Assets section)
-  - [ ] Logo mark "V/" as SVG
-  - [ ] Brand icons: Mobi, Valdera, Client Work (briefcase) as SVG
-  - [ ] UI icons: hamburger, close (×), external-link arrow, ↩ return, React and Next.js tech icons
-  - [ ] Asterisk shape as SVG (one path you can recolor)
-  - [ ] Project screenshot (Mobi) and portrait photo as high-res originals, run through `astro:assets` `<Image>`
+- [x] **1.1 Fonts**
+  - [x] Confirmed in Figma: Inter Medium (500) and Inter Medium Italic only
+  - [x] Self-hosted with Astro's built-in fonts (`fonts` in `astro.config.mjs`, Fontsource provider); files are downloaded at build time and served from the site
+  - [x] Both faces preloaded with `<Font cssVariable="--font-inter" preload />`, with metric-matched fallbacks
+- [x] **1.2 Extract tokens from Figma** into `src/styles/tokens.css`
+  - [x] Colors: text, muted text (black at 50%), accent `#FFC400`, faded accent (25%), chip background and text, brand tiles (Mobi, Valdera, Client Work), inactive tile treatment (luminosity blend, 50% opacity)
+  - [x] Raw type scale plus semantic sizes per breakpoint (`--text-display`, `--text-nav`, `--text-body`, ...)
+  - [x] Spacing scale (4 to 180px, in rem), layout widths, radii, icon sizes, motion, z-index
+  - [x] Breakpoints: mobile ≤767px, tablet 768–1279px, desktop ≥1280px; documented in `tokens.css` and exported from `src/config/breakpoints.ts`
+- [x] **1.3 Global CSS** (`src/styles/global.css`): reset, base typography, `:focus-visible` ring, reduced motion, `.visually-hidden`
+- [x] **1.4 Fluid type**: decided on fixed sizes per breakpoint so each matches its Figma frame
+- [x] **1.5 Export assets from Figma** into `src/assets/`
+  - [x] Logo, menu, close, external-link, return and arrow icons (single color, use `currentColor`)
+  - [x] Brand icons: Mobi, Valdera, Client Work
+  - [x] Tech icons: React, Next.js
+  - [x] The asterisk is the Inter Medium Italic `*` character in Figma, not a vector, so no SVG is needed
+  - [x] Mobi preview and portrait images, served through `astro:assets`
+- [x] **1.6 Styleguide page** (`/styleguide`, noindex): shows every token, icon and image for checking against Figma
 
 ## 2. Layouts
 
@@ -116,7 +116,7 @@
   - [ ] Only rendered or reachable below the desktop breakpoint
 - [ ] **3.9 `Asterisk`**
   - [ ] `variant="inline"`: small yellow superscript glyph after a word ("Full\*", "About\*")
-  - [ ] `variant="decorative"`: large faded-yellow SVG placed behind content (Hero rows, About portrait); `aria-hidden`, `pointer-events: none`
+  - [ ] `variant="decorative"`: large faded-yellow `*` glyph (Inter Medium Italic, 256/512/1024px) placed behind content (Hero rows, About portrait); `aria-hidden`, `pointer-events: none`
   - [ ] Props for size and position; z-index set so it sits behind the text
 - [ ] **3.10 `TextLink` / `ExternalLink`**
   - [ ] Icon (↗ box arrow) plus underlined label, used for "mobi.ai" and "Resume"
@@ -151,8 +151,7 @@
   - [ ] Entries: `mobi.md` (from the design), `valdera.md`, `client-work.md` (placeholders until there's copy)
   - [ ] `getStaticPaths()` builds one page per entry
 - [ ] **5.2 `ProjectPreview`**
-  - [ ] Project screenshot in a card that's tilted in perspective (`transform: perspective() rotateY/rotateX`) with a soft shadow
-  - [ ] Decide whether the tilt is baked into the exported image or done in CSS (CSS gives crisper text and allows a hover animation)
+  - [ ] The tilt and shadow are baked into the exported image, which has transparent padding; crop or offset it to match the Figma frame
   - [ ] `astro:assets` `<Image>` with `widths`/`sizes` and meaningful alt text
   - [ ] Mobile: crops or scales into a 330×189 frame (the Figma uses an oversized image clipped by its frame)
 - [ ] **5.3 `WorkMeta`**: date range, `<h1>` title ("Staff Software Engineer"), italic role ("Frontend Engineering Team Lead"), `ExternalLink`

@@ -24,6 +24,13 @@ export default defineConfig([
   astro.configs['flat/recommended'],
   astro.configs['flat/jsx-a11y-recommended'],
 
+  // Allow role="list" on unstyled lists: Safari drops list semantics when list-style is none
+  {
+    rules: {
+      'astro/jsx-a11y/no-redundant-roles': ['error', { ul: ['list'], ol: ['list'] }],
+    },
+  },
+
   // React components
   {
     files: ['**/*.{jsx,tsx}'],
@@ -34,5 +41,8 @@ export default defineConfig([
       eslintReact.configs['disable-conflict-eslint-plugin-react-hooks'],
       jsxA11y.configs.recommended,
     ],
+    rules: {
+      'jsx-a11y-x/no-redundant-roles': ['error', { ul: ['list'], ol: ['list'] }],
+    },
   },
 ]);

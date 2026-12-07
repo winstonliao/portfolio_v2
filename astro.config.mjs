@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import react from '@astrojs/react';
 
@@ -15,4 +15,17 @@ export default defineConfig({
   site,
   base,
   integrations: [react()],
+  // Downloaded at build time and served from this site (no third-party requests at runtime).
+  // The design uses Inter Medium (500) and Medium Italic only.
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Inter',
+      cssVariable: '--font-inter',
+      weights: [500],
+      styles: ['normal', 'italic'],
+      subsets: ['latin'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+  ],
 });

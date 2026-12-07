@@ -1,0 +1,149 @@
+/*
+ * Design tokens, read from the Figma file "Portfolio" (it defines no variables or styles,
+ * so these values were taken from the layers).
+ *
+ * Breakpoints (media queries can't read custom properties, so use these literals and keep
+ * them in sync with src/config/breakpoints.ts):
+ *   mobile   max-width: 767px     (Figma frame: iPhone 17, 402px)
+ *   tablet   768px to 1279px      (Figma frame: iPad Pro 12.9", 1024px)
+ *   desktop  min-width: 1280px    (Figma frame: MacBook Pro 16", 1728px)
+ *
+ * Type sizes are fixed per breakpoint (not fluid) so each one matches its Figma frame.
+ */
+
+:root {
+  /* ---------- Color ---------- */
+  --color-bg: #fff;
+  --color-text: #000;
+  --color-text-muted: rgb(0 0 0 / 50%); /* inactive nav items */
+  --color-accent: #ffc400; /* asterisks, name in the About greeting */
+  --color-accent-faded: rgb(255 196 0 / 25%); /* large decorative asterisk */
+  --color-chip-bg: #f2f2f2;
+  --color-chip-text: #555;
+
+  /* Brand tiles behind the work icons */
+  --color-brand-mobi: #ff6838;
+  --color-brand-valdera: #deff59;
+  --color-brand-client-work: #e43a14;
+
+  /* Inactive brand tiles are desaturated and faded */
+  --tile-inactive-blend: luminosity;
+  --tile-inactive-opacity: 0.5;
+
+  /* ---------- Typography ---------- */
+  /* --font-inter is defined by Astro's <Font> component (see astro.config.mjs) and
+     already includes metric-matched fallbacks */
+  --font-sans: var(--font-inter);
+  --font-weight: 500; /* the design uses Inter Medium only */
+  --leading-normal: 1.21; /* Inter's "normal" line height, which Figma uses everywhere */
+
+  /* Raw scale (px values from Figma, in rem) */
+  --size-12: 0.75rem;
+  --size-14: 0.875rem;
+  --size-16: 1rem;
+  --size-18: 1.125rem;
+  --size-24: 1.5rem;
+  --size-28: 1.75rem;
+  --size-32: 2rem;
+  --size-36: 2.25rem;
+  --size-48: 3rem;
+  --size-64: 4rem;
+  --size-72: 4.5rem;
+  --size-128: 8rem;
+
+  /* Decorative asterisk glyph sizes */
+  --size-asterisk-sm: 16rem; /* 256px */
+  --size-asterisk-md: 32rem; /* 512px */
+  --size-asterisk-lg: 64rem; /* 1024px */
+
+  /* Semantic sizes: desktop and tablet values (mobile overrides below) */
+  --text-display: var(--size-128); /* "Full* Stack Engineer" */
+  --leading-display: 1; /* 128 / 128 */
+  --text-tagline: var(--size-48); /* "Zero to Product" */
+  --text-transition: var(--size-36); /* "Design → Engineering" rows */
+  --text-site-name: var(--size-32); /* header "Winston Liao" */
+  --text-nav: var(--size-72); /* sidebar and menu overlay */
+  --text-work-date: var(--size-32);
+  --text-work-title: var(--size-48);
+  --text-work-role: var(--size-24);
+  --text-greeting: var(--size-48); /* "Hey! I'm Winston Liao" */
+  --text-link: var(--size-24); /* "mobi.ai", "Resume" */
+  --text-chip: var(--size-24);
+  --text-body: var(--size-18);
+
+  /* ---------- Spacing (values from Figma, in rem) ---------- */
+  --space-4: 0.25rem;
+  --space-6: 0.375rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-18: 1.125rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-36: 2.25rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-72: 4.5rem;
+  --space-80: 5rem;
+  --space-180: 11.25rem;
+
+  /* ---------- Layout ---------- */
+  --layout-sidebar-width: 30rem; /* 480px */
+  --layout-content-width: 45rem; /* 720px */
+  --layout-column-gap: var(--space-180);
+  --layout-page-inline: 4.8125rem; /* 77px: header inset */
+  --layout-page-block-start: 4.5625rem; /* 73px: header top */
+
+  /* ---------- Radius ---------- */
+  --radius-tile: 4px; /* brand icon tiles */
+  --radius-photo: 16px; /* portrait (8px on mobile) */
+  --radius-pill: 999px; /* tech chips */
+
+  /* ---------- Icon sizes ---------- */
+  --icon-tile: 4rem; /* 64px brand tile in the sidebar */
+  --icon-button: 4rem; /* 64px menu and close buttons */
+  --icon-link: 2rem; /* 32px external-link icon */
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---------- Layers ---------- */
+  --z-decoration: -1; /* decorative asterisks sit behind content */
+  --z-header: 10;
+  --z-overlay: 100;
+}
+
+/* Tablet: the header inset is smaller; type matches desktop */
+@media (min-width: 768px) and (max-width: 1279px) {
+  :root {
+    --layout-page-block-start: 4rem; /* 64px */
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  :root {
+    --text-display: var(--size-64);
+    --leading-display: 1.125; /* 72 / 64 */
+    --text-tagline: var(--size-32);
+    --text-transition: var(--size-18);
+    --text-nav: var(--size-36); /* menu overlay */
+    --text-work-date: var(--size-24);
+    --text-work-title: var(--size-36);
+    --text-work-role: var(--size-16);
+    --text-greeting: var(--size-28);
+    --text-link: var(--size-18);
+    --text-chip: var(--size-16);
+    --text-body: var(--size-14);
+
+    --layout-page-inline: var(--space-36);
+    --layout-page-block-start: var(--space-36);
+
+    --radius-photo: 8px;
+
+    --icon-button: 2.25rem; /* 36px */
+    --icon-link: 1.5rem; /* 24px */
+  }
+}
