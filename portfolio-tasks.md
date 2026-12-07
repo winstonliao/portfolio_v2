@@ -182,7 +182,7 @@ Positions match the Figma frames at desktop, tablet and mobile (within 1px).
   - [x] Depth: two layered `drop-shadow()` filters on a parent, so the shadow falls straight down the page rather than along the tilt; 9px corner radius at 720px wide
   - [x] Frame: 720×445 (330×189 on mobile); every length is relative to the frame's width (`cqi`), so the tilt holds at any width. Nothing clips inside the frame; the page clips at the viewport edge
   - [x] `astro:assets` `<Image>` with `widths` 720 to 2160 and `sizes`, lazy-loaded; the alt text describes the screen
-  - [ ] Optional: ease the tilt toward flat on hover or as the section scrolls into view (not done)
+  - [x] Hover: the tilt eases to 35% of its angles (`--preview-tilt-hover`) over 600ms (`--duration-tilt`), and back when the pointer leaves. Only on devices that hover, and off with reduced motion. Not done: easing it as the section scrolls into view
   - [x] Compared against the Figma mockup by overlaying it at 50% opacity: the screen's edges line up
 - [x] **5.3 `WorkMeta`**: date range (`<time>`, en dash), `<h2>` title, italic role, `ExternalLink` (icon after the label at every size). The h2 also says the company to screen readers ("Mobi: Staff Software Engineer")
 - [x] **5.4 `WorkDescription`** (now `Prose`, shared with About): rendered Markdown with prose styles. Mobile body text is 14px (`--text-body`); Figma uses 12px here, which is small to read, so check this choice
@@ -217,7 +217,7 @@ Positions match the Figma frames at desktop, tablet and mobile (within 1px), bel
   - Hover: nav items, the header name link, and the menu, close and ↩ buttons darken from black to `--color-text-hover` (75%) or from muted gray to it; work tiles brighten; external links fade their underline. All ease over `--duration-base`
   - Focus: a 2px outline in the text color, 4px outside, on every focusable element (`:focus-visible`, keyboard only). In the nav strip it's drawn just inside the links, since the scrolling strip clips anything outside it
   - Transitions: section fade-and-jump on nav clicks, strip size change, menu fade and backdrop blur, and the hero arrows' draw-in, all turned off with `prefers-reduced-motion`
-  - Not done: the optional work-preview tilt on hover (5.2)
+  - Work previews ease toward flat on hover (5.2)
 
 ## 8. Quality and launch
 

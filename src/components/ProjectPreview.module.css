@@ -12,6 +12,9 @@
   --preview-left: -1.72%;
   --preview-top: 0.54cqi;
   --preview-width: 100.24%;
+  /* Share of the tilt applied: 1 at rest, eased toward flat on hover (below) */
+  --preview-tilt: 1;
+  --preview-tilt-hover: 0.35;
 
   container-type: inline-size;
   position: relative;
@@ -40,6 +43,20 @@
   max-inline-size: none;
   border-radius: 1.25cqi; /* 9px at 720px wide */
   transform-origin: 50% 50%;
-  transform: perspective(var(--preview-perspective)) rotateX(var(--preview-rotate-x))
-    rotateY(var(--preview-rotate-y)) rotateZ(var(--preview-rotate-z));
+  transform: perspective(var(--preview-perspective))
+    rotateX(calc(var(--preview-rotate-x) * var(--preview-tilt)))
+    rotateY(calc(var(--preview-rotate-y) * var(--preview-tilt)))
+    rotateZ(calc(var(--preview-rotate-z) * var(--preview-tilt)));
+}
+
+/* On hover the screen eases most of the way toward flat, facing the reader, and back when
+   the pointer leaves. Only with a real hover (not a tap) and with motion allowed. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .image {
+    transition: transform var(--duration-tilt) var(--ease-out);
+  }
+
+  .frame:hover {
+    --preview-tilt: var(--preview-tilt-hover);
+  }
 }

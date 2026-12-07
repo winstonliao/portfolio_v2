@@ -5,7 +5,8 @@
  * The tilt was fitted to the four corners of the screen in Figma's mockup (within about 2px
  * at 720px wide). Every length is relative to the frame's width (cqi) or the image's own
  * size, so the same tilt works at any width. Adjust it per project with the --preview-*
- * custom properties (see ProjectPreview.module.css).
+ * custom properties (see ProjectPreview.module.css). On hover it eases toward flat
+ * (--preview-tilt-hover), unless reduced motion is on.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
