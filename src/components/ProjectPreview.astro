@@ -5,8 +5,9 @@
  * The tilt was fitted to the four corners of the screen in Figma's mockup (within about 2px
  * at 720px wide). Every length is relative to the frame's width (cqi) or the image's own
  * size, so the same tilt works at any width. Adjust it per project with the --preview-*
- * custom properties (see ProjectPreview.module.css). On hover it eases toward flat
- * (--preview-tilt-hover), unless reduced motion is on.
+ * custom properties (see ProjectPreview.module.css). It eases toward flat
+ * (--preview-tilt-hover) on hover, or on touch screens while it crosses the middle of the
+ * viewport, unless reduced motion is on.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -21,15 +22,27 @@ interface Props {
 const { image, alt, class: className } = Astro.props;
 ---
 
-<div class:list={[styles.frame, className]}>
-  <div class={styles.shadow}>
-    <Image
-      class={styles.image}
-      src={image}
-      alt={alt}
-      widths={[720, 1080, 1440, 2160]}
-      sizes="(min-width: 768px) 720px, calc(100vw - 72px)"
-      loading="lazy"
-    />
-  </div>
+<div class:list={[styles.frame, className]} data-preview>
+  <Image
+    class={styles.image}
+    src={image}
+    alt={alt}
+    widths={[720, 1080, 1440, 2160]}
+    sizes="(min-width: 768px) 720px, calc(100vw - 72px)"
+    loading="lazy"
+  />
 </div>
+
+<script>
+  // Marks a preview while it crosses the middle band of the viewport. Touch screens ease it
+  // toward flat then, in place of hover (see ProjectPreview.module.css).
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute('data-centered', entry.isIntersecting);
+      }
+    },
+    { rootMargin: '-35% 0px -35% 0px' },
+  );
+  document.querySelectorAll('[data-preview]').forEach((preview) => observer.observe(preview));
+</script>

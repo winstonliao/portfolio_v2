@@ -21,20 +21,20 @@
   aspect-ratio: 720 / 445;
 }
 
-/* The shadow sits on the parent so it falls straight down the page, not along the tilt */
-.shadow {
-  position: absolute;
-  inset: 0;
-  filter: drop-shadow(0 3cqi 5cqi rgb(0 0 0 / 25%)) drop-shadow(0 1cqi 1.5cqi rgb(0 0 0 / 10%));
-}
-
 @media (max-width: 767px) {
   .frame {
     aspect-ratio: 330 / 189;
   }
 }
 
+/*
+ * The shadow is drawn on the image itself: WebKit (Safari, and every browser on iOS) skips a
+ * parent's filter over a 3D-transformed child. Drawn before the tilt, it would turn with the
+ * image, so its offset is turned back by the image's rotateZ to fall straight down the page.
+ */
 .image {
+  --preview-rz: calc(var(--preview-rotate-z) * var(--preview-tilt));
+
   position: absolute;
   inset-inline-start: var(--preview-left);
   inset-block-start: var(--preview-top);
@@ -45,18 +45,35 @@
   transform-origin: 50% 50%;
   transform: perspective(var(--preview-perspective))
     rotateX(calc(var(--preview-rotate-x) * var(--preview-tilt)))
-    rotateY(calc(var(--preview-rotate-y) * var(--preview-tilt)))
-    rotateZ(calc(var(--preview-rotate-z) * var(--preview-tilt)));
+    rotateY(calc(var(--preview-rotate-y) * var(--preview-tilt))) rotateZ(var(--preview-rz));
+  filter: drop-shadow(
+      calc(3cqi * sin(var(--preview-rz))) calc(3cqi * cos(var(--preview-rz))) 5cqi rgb(0 0 0 / 25%)
+    )
+    drop-shadow(
+      calc(1cqi * sin(var(--preview-rz))) calc(1cqi * cos(var(--preview-rz))) 1.5cqi
+        rgb(0 0 0 / 10%)
+    );
 }
 
-/* On hover the screen eases most of the way toward flat, facing the reader, and back when
-   the pointer leaves. Only with a real hover (not a tap) and with motion allowed. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+/* The screen eases most of the way toward flat, facing the reader, and back again: on hover
+   with a real pointer, or on touch screens while it crosses the middle of the viewport
+   (data-centered, set by ProjectPreview.astro). Only with motion allowed. */
+@media (prefers-reduced-motion: no-preference) {
   .image {
-    transition: transform var(--duration-tilt) var(--ease-out);
+    transition:
+      transform var(--duration-tilt) var(--ease-out),
+      filter var(--duration-tilt) var(--ease-out);
   }
 
-  .frame:hover {
-    --preview-tilt: var(--preview-tilt-hover);
+  @media (hover: hover) {
+    .frame:hover {
+      --preview-tilt: var(--preview-tilt-hover);
+    }
+  }
+
+  @media (hover: none) {
+    .frame[data-centered] {
+      --preview-tilt: var(--preview-tilt-hover);
+    }
   }
 }
