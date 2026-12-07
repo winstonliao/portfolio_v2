@@ -1,0 +1,6 @@
+/* 48px on desktop and tablet, 32px on mobile (tokens) */
+.tagline {
+  font-size: var(--text-tagline);
+  font-style: italic;
+  line-height: var(--leading-normal);
+}

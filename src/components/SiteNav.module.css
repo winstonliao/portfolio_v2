@@ -17,6 +17,23 @@
   gap: var(--nav-item-gap);
 }
 
+/*
+ * Desktop sidebar: sized to its column, up to the Figma size. At 72px "Client Work" is 487px
+ * wide (tile, gap and label), a little more than the 480px column, and narrower desktop
+ * windows shrink the column further. The rail scrolls vertically, which clips sideways too,
+ * so the items scale with the sidebar's width (cqi) instead of overflowing: about 70.5px at
+ * 1728, leaving a couple of pixels for differences in text rendering between browsers. Tile,
+ * padding and gap keep Figma's proportions to the label (64 / 8 / 24 at 72px).
+ */
+.sidebar {
+  container-type: inline-size;
+
+  --nav-text: min(var(--size-72), 14.7cqi);
+  --nav-tile: calc(var(--nav-text) * 8 / 9);
+  --nav-tile-pad: calc(var(--nav-text) / 9);
+  --nav-label-gap: calc(var(--nav-text) / 3);
+}
+
 /* Mobile menu overlay: 36px labels and tiles, 36px between groups */
 @media (max-width: 767px) {
   .overlay {

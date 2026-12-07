@@ -1,0 +1,35 @@
+---
+/**
+ * One "From → To" row: the arrow fills the space between the labels, so the "to" label
+ * sits at the right edge. The arrow is hidden from screen readers, which read "Design to
+ * Engineering". Use inside TransitionList.
+ */
+import styles from './TransitionRow.module.css';
+
+interface Props {
+  from: string;
+  to: string;
+  /** Position in the list, to stagger the arrow animation */
+  index?: number;
+}
+
+const { from, to, index = 0 } = Astro.props;
+---
+
+<li class={styles.row} style={`--row-index: ${index}`}>
+  <span>{from}</span>
+  <span class={styles.arrow} aria-hidden="true">
+    <span class={styles.line}></span>
+    <svg class={styles.head} viewBox="0 0 9 14.73" fill="none">
+      <path
+        d="M1 1 7.36 7.36 1 13.73"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+  </span>
+  <span class="visually-hidden"> to </span>
+  <span>{to}</span>
+</li>

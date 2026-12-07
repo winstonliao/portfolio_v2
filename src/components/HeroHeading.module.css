@@ -1,0 +1,18 @@
+/* 128 / 128px on desktop and tablet, 64 / 72px on mobile (tokens). On desktop and tablet
+   Figma's text box is 400px for three 128px lines, centered: 8px above and below. */
+.heading {
+  padding-block: var(--space-8);
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  text-wrap: nowrap;
+}
+
+.line {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .heading {
+    padding-block: 0;
+  }
+}

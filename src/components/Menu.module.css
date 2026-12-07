@@ -27,6 +27,7 @@
   overflow-y: auto;
   background: rgb(255 255 255 / 80%);
   color: var(--color-text);
+  -webkit-backdrop-filter: blur(1.5rem); /* Safari before 18 */
   backdrop-filter: blur(1.5rem);
   opacity: 0;
   transition:

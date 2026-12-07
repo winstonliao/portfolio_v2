@@ -5,7 +5,8 @@
  *   inline       a yellow "*" after a word ("Full*"), at the surrounding text size
  *   decorative   a large faded-yellow "*" in Inter Medium Italic behind content (hero rows,
  *                About portrait). Position it with `class` or `style` from the parent, whose
- *                element needs `position: relative` and `isolation: isolate`.
+ *                element needs `position: relative`; the enclosing Section isolates it so it
+ *                stays behind that section's content. Its line box is 128px tall, as in Figma.
  *
  * Both are hidden from screen readers.
  */

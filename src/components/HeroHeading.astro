@@ -1,0 +1,24 @@
+---
+/**
+ * The page's one h1: "Full* Stack Engineer" on three lines, with "Full*" in italic and the
+ * yellow asterisk. Each line is a block, so the breaks hold at every width without <br>;
+ * screen readers read "Full Stack Engineer". The spaces between the lines are explicit
+ * ({' '}) because HTML compression drops plain whitespace between elements.
+ */
+import Asterisk from './Asterisk.astro';
+import styles from './HeroHeading.module.css';
+
+interface Props {
+  id?: string;
+}
+
+const { id } = Astro.props;
+---
+
+<h1 id={id} class={styles.heading}>
+  <em class={styles.line}>
+    Full
+    <Asterisk />
+  </em>{' '}
+  <span class={styles.line}>Stack</span> <span class={styles.line}>Engineer</span>
+</h1>

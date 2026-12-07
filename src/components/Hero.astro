@@ -1,0 +1,30 @@
+---
+/**
+ * The hero: heading, tagline and the "From → To" rows, with the large decorative asterisk
+ * behind the rows. SiteLayout places it (top of the content column on desktop; centered in
+ * the first screen above the nav strip on tablet and mobile).
+ */
+import { HERO_ID } from '@config/nav';
+import Asterisk from './Asterisk.astro';
+import HeroHeading from './HeroHeading.astro';
+import Section from './Section.astro';
+import Tagline from './Tagline.astro';
+import TransitionList, { type Transition } from './TransitionList.astro';
+import styles from './Hero.module.css';
+
+const transitions: readonly Transition[] = [
+  { from: 'Design', to: 'Engineering' },
+  { from: 'Backend', to: 'Frontend' },
+  { from: 'Hardware', to: 'Software' },
+];
+---
+
+<Section id={HERO_ID} labelledby="hero-title">
+  <div class={styles.hero}>
+    <HeroHeading id="hero-title" />
+    <Tagline>Zero to Product</Tagline>
+    <TransitionList items={transitions}>
+      <Asterisk variant="decorative" size="md" class={styles.asterisk} />
+    </TransitionList>
+  </div>
+</Section>

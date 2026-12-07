@@ -2,11 +2,12 @@
 /**
  * The whole site: one page with the hero followed by a section per nav item.
  * Section ids must match src/config/nav.ts. Content here is placeholder until
- * Tasks 4 (hero), 5 (work), 6 (about) and 7 (education, projects).
+ * Tasks 5 (work), 6 (about) and 7 (education, projects).
  */
 import SiteLayout from '@layouts/SiteLayout.astro';
+import Hero from '@components/Hero.astro';
 import Section from '@components/Section.astro';
-import { HERO_ID, sectionNav, workNav } from '@config/nav';
+import { sectionNav, workNav } from '@config/nav';
 
 const placeholderText =
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
@@ -15,12 +16,7 @@ const underConstruction = new Set(['education', 'projects']);
 ---
 
 <SiteLayout>
-  <Section id={HERO_ID} labelledby="hero-title" slot="hero">
-    <h1 id="hero-title" class="hero-title">
-      Full Stack Engineer
-    </h1>
-    <p class="hero-tagline">Zero to Product</p>
-  </Section>
+  <Hero slot="hero" />
 
   {workNav.map((item) => (
     <Section id={item.id} title={item.label}>
@@ -34,16 +30,3 @@ const underConstruction = new Set(['education', 'projects']);
     </Section>
   ))}
 </SiteLayout>
-
-<style>
-  .hero-title {
-    font-size: var(--text-display);
-    line-height: var(--leading-display);
-  }
-
-  .hero-tagline {
-    margin-block-start: var(--space-48);
-    font-size: var(--text-tagline);
-    font-style: italic;
-  }
-</style>

@@ -115,7 +115,7 @@ All in `src/components/`, styled with CSS modules (`*.module.css`). Static parts
   - [x] Color and tile changes animate (250ms)
 - [x] **3.5 `SiteNav`** (vertical)
   - [x] Work group and sections group: 8px between items, 80px between groups
-  - [x] `variant="sidebar"` (desktop) and `variant="overlay"` (menu: the same size on tablet; 36px labels and tiles with 36px between groups on mobile)
+  - [x] `variant="sidebar"` (desktop; sized to its column so "Client Work" is never cut off: about 70.5px at 1728, smaller on narrower desktop windows) and `variant="overlay"` (menu: the same size on tablet; 36px labels and tiles with 36px between groups on mobile)
   - [x] `<nav>` landmark, labeled "Main" (sidebar) or "Menu" (overlay)
 - [x] **3.6 `NavStrip`** (horizontal, tablet/mobile)
   - [x] One row with both groups, scrolling sideways with a hidden scrollbar. No scroll snap: it would fight the script that aligns the active item
@@ -150,21 +150,23 @@ All in `src/components/`, styled with CSS modules (`*.module.css`). Static parts
 
 ## 4. Hero section
 
-- [ ] **4.1 `HeroHeading`**
-  - [ ] "*Full*\* Stack Engineer": "Full" in italic with the inline yellow asterisk, on three lines
-  - [ ] The page's one `<h1>`; line breaks controlled by layout, not `<br>` if possible
-  - [ ] Responsive sizes (128px desktop and tablet, 64px mobile)
-- [ ] **4.2 `Tagline`**: italic "Zero to Product"
-- [ ] **4.3 `TransitionRow`** and **`TransitionList`**
-  - [ ] Row: `from` label, arrow line that fills the remaining space, `to` label, right-aligned
-  - [ ] Arrow as a CSS line with an SVG arrowhead, or a stretchable SVG
-  - [ ] Data: Design → Engineering, Backend → Frontend, Hardware → Software
-  - [ ] Semantics: a list, with the arrow `aria-hidden` and readable text such as "Design to Engineering"
-  - [ ] Optional: animate the arrow drawing in on load (reduced-motion safe)
-- [ ] **4.4 Hero composition**
-  - [ ] Decorative asterisk behind the rows (overlaps the left edge on desktop and mobile)
-  - [ ] Tablet/mobile: hero centered in the first screen, `NavStrip` below it
-  - [ ] Check the hero at each breakpoint against the Figma frames
+Built as `Hero.astro` with the parts below, all in `src/components/` with CSS modules. Positions inside the hero match the Figma frames to the pixel at all three breakpoints.
+
+- [x] **4.1 `HeroHeading`**
+  - [x] "*Full*\* Stack Engineer": the "Full\*" line in italic with the yellow asterisk at full size (as in Figma, not superscript), on three lines
+  - [x] The page's one `<h1>`; each line is a block, no `<br>`; screen readers read "Full Stack Engineer"
+  - [x] 128px on desktop and tablet (Figma's 400px box: 8px above and below the lines), 64px with 72px lines on mobile
+- [x] **4.2 `Tagline`**: italic "Zero to Product", 48px (32px on mobile)
+- [x] **4.3 `TransitionRow`** and **`TransitionList`**
+  - [x] Row: `from` label, arrow filling the space, `to` label at the right edge; 36px gaps (24px on mobile)
+  - [x] Arrow: a 2px CSS line with a fixed-size SVG arrowhead, so it stretches without distorting
+  - [x] Data: Design → Engineering, Backend → Frontend, Hardware → Software (in `Hero.astro`)
+  - [x] A list; the arrow is `aria-hidden` and hidden text makes each row read "Design to Engineering"
+  - [x] The arrows draw in on load, one after another; instant with reduced motion
+- [x] **4.4 Hero composition**
+  - [x] Decorative asterisk (512px; 256px on mobile) behind the rows, overlapping their left edge as in Figma; clipped at the screen edge on mobile without horizontal scrolling (`overflow-x: clip` on the page)
+  - [x] Tablet/mobile: centered in the first screen above `NavStrip`. It lines up with the content column (x 145 on tablet) instead of Figma's centered 684px column (x 170), so it starts in line with the strip
+  - [x] Checked at 1728, 1024 and 402 against the Figma frames
 
 ## 5. Work sections (Mobi, Valdera, Client Work)
 

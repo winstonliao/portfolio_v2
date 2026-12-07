@@ -72,6 +72,12 @@ export type Props = BaseProps;
   /* The header, sidebar and strip are components: the class passed to them doesn't carry this
      file's style scope, so they're styled through their scoped parents with :global(). */
 
+  /* Decorative asterisks may reach past the viewport edge (mobile hero); clip them there.
+     clip, unlike hidden, doesn't make a scroll container, so sticky positioning still works. */
+  .page {
+    overflow-x: clip;
+  }
+
   /* ---------- Sections ---------- */
   .main :global([data-section]) {
     scroll-margin-top: var(--section-scroll-margin);

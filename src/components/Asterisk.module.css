@@ -7,7 +7,7 @@
   z-index: var(--z-decoration);
   color: var(--color-accent-faded);
   font-style: italic;
-  line-height: 0.5; /* keeps the box close to the glyph, which sits high in the em box */
+  line-height: 8rem; /* Figma's 128px line box at every size; positions assume it */
   pointer-events: none;
   user-select: none;
 }

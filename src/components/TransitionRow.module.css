@@ -1,0 +1,47 @@
+/* 36px labels with 36px gaps on desktop and tablet; 18px labels with 24px gaps on mobile */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-36);
+  font-size: var(--text-transition);
+  line-height: var(--leading-normal);
+  white-space: nowrap;
+}
+
+/* A 2px line that stretches, with a fixed-size arrowhead at its end (from Figma's arrow) */
+.arrow {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-inline-size: var(--space-24);
+  transform-origin: left center;
+  animation: draw 700ms var(--ease-out) both;
+  animation-delay: calc(200ms + var(--row-index, 0) * 120ms);
+}
+
+.line {
+  flex: 1;
+  block-size: 2px;
+  margin-inline-end: -8px; /* runs under the arrowhead up to its tip */
+  background: currentColor;
+}
+
+.head {
+  flex: none;
+  inline-size: 9px;
+  block-size: 14.73px;
+}
+
+/* Draws in once on load; the global reduced-motion rule makes it instant */
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .row {
+    gap: var(--space-24);
+  }
+}
