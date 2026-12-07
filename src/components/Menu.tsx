@@ -21,10 +21,24 @@ interface MenuProps {
 
 const DESKTOP_QUERY = '(min-width: 1280px)';
 
+/** Hides the focus ring of a focused element until a key is pressed or it loses focus */
+function quietFocus(element: HTMLElement): void {
+  element.setAttribute('data-quiet-focus', '');
+  const restore = () => {
+    element.removeAttribute('data-quiet-focus');
+    element.removeEventListener('blur', restore);
+    document.removeEventListener('keydown', restore, true);
+  };
+  element.addEventListener('blur', restore);
+  document.addEventListener('keydown', restore, true);
+}
+
 export default function Menu({ children, openIcon, closeIcon }: MenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  /** Whether the last interaction inside the overlay was a tap or click (not a key) */
+  const pointerUsedRef = useRef(false);
   const dialogId = useId();
 
   const close = () => dialogRef.current?.close();
@@ -80,11 +94,23 @@ export default function Menu({ children, openIcon, closeIcon }: MenuProps) {
         className={styles.overlay}
         tabIndex={-1}
         aria-label="Menu"
+        onPointerDown={() => {
+          pointerUsedRef.current = true;
+        }}
+        onKeyDown={() => {
+          pointerUsedRef.current = false;
+        }}
         onClose={() => {
           setOpen(false);
           // The dialog only restores focus to an element that had it, and Safari doesn't
           // focus buttons on click. After a nav pick, the jump then moves focus to the section.
-          buttonRef.current?.focus();
+          const button = buttonRef.current;
+          if (!button) return;
+          button.focus();
+          // iOS browsers show a focus ring on it even when the overlay was closed with a tap.
+          // Hide the ring then, until a key is pressed or focus moves on.
+          if (pointerUsedRef.current) quietFocus(button);
+          pointerUsedRef.current = false;
         }}
       >
         <button className={styles.close} type="button" aria-label="Close menu" onClick={close}>

@@ -1,11 +1,25 @@
+/* The icons leave 14px of their 64px box empty on the right (22%); the buttons shift right
+   by that much, so the drawn lines end at the page edge like the logo starts at it */
 .button,
 .close {
+  --icon-inset: calc(var(--icon-button) * 14 / 64);
+
   display: grid;
   place-items: center;
   inline-size: var(--icon-button);
   block-size: var(--icon-button);
   color: var(--color-text);
   transition: color var(--duration-base) var(--ease-out);
+}
+
+/* Focus returns to the menu button when the overlay closes; after a tap, Menu.tsx marks
+   it so iOS browsers don't show a ring for it */
+.button[data-quiet-focus]:focus-visible {
+  outline: none;
+}
+
+.button {
+  margin-inline-end: calc(-1 * var(--icon-inset));
 }
 
 /* Hover, like the nav items (not in Figma) */
@@ -91,7 +105,7 @@
 .close {
   position: absolute;
   inset-block-start: var(--layout-page-block-start);
-  inset-inline-end: var(--layout-page-inline);
+  inset-inline-end: calc(var(--layout-page-inline) - var(--icon-inset));
 }
 
 @media (max-width: 767px) {
