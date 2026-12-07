@@ -1,77 +1,86 @@
 ---
 /**
- * Page frame shared by every site page.
+ * The single-page frame. Every section of the site lives inside it, in page order.
  *
- *   Desktop (≥1280px):  header across the top, sidebar nav on the left, content on the right.
- *   Tablet and mobile:  header, then the horizontal nav strip, then content. On the hero
- *                       page (stripPosition="bottom") the strip sits at the bottom of the
- *                       viewport and the content is centered between.
+ *   Desktop (≥1280px):  the header and sidebar nav sit in a sticky rail on the left while
+ *                       the content column scrolls on the right.
+ *   Tablet and mobile:  the header sticks to the top. The nav strip follows the hero, so it
+ *                       starts at the bottom of the first screen, then sticks under the header.
+ *
+ * Sections are marked with `data-section` and an id matching src/config/nav.ts. The section
+ * navigation script (src/scripts/sectionNav.ts) tracks which one is in view and handles
+ * nav clicks (fade out, jump, fade in).
  *
  * The header and the two navs below are minimal stand-ins; Task 3 replaces them with
  * SiteHeader, SiteNav, NavStrip and MenuOverlay.
  */
 import BaseLayout, { type Props as BaseProps } from './BaseLayout.astro';
 import Logo from '@assets/icons/logo.svg';
-import { sectionNav, workNav, type NavId } from '@config/nav';
-import { withBase } from '@utils/withBase';
+import { HERO_ID, sectionHref, sectionNav, workNav } from '@config/nav';
 
-export interface Props extends BaseProps {
-  /** Highlights the matching nav item */
-  active?: NavId;
-  /** Where the tablet/mobile nav strip goes: under the header, or pinned to the bottom (hero) */
-  stripPosition?: 'top' | 'bottom';
-}
+export type Props = BaseProps;
 
-const { active, stripPosition = 'top', ...baseProps } = Astro.props;
 const navItems = [...workNav, ...sectionNav];
 ---
 
-<BaseLayout {...baseProps}>
+<BaseLayout {...Astro.props}>
   <a class="skip-link" href="#main">
     Skip to content
   </a>
 
-  <div class="page" data-strip={stripPosition}>
-    <header class="header">
-      <!-- Stand-in for SiteHeader (Task 3.2) -->
-      <a class="home" href={withBase('/')}>
-        <Logo class="logo" aria-hidden="true" />
-        <span class="rule" aria-hidden="true"></span>
-        <span class="name">Winston Liao</span>
-      </a>
-    </header>
+  <div class="page">
+    <div class="rail">
+      <header class="header">
+        <!-- Stand-in for SiteHeader (Task 3.2) -->
+        <a class="home" href={sectionHref(HERO_ID)} data-nav-link>
+          <Logo class="logo" aria-hidden="true" />
+          <span class="rule" aria-hidden="true"></span>
+          <span class="name">Winston Liao</span>
+        </a>
+      </header>
 
-    <nav class="sidebar" aria-label="Main">
-      <!-- Stand-in for SiteNav (Task 3.5) -->
-      <ul role="list">
-        {navItems.map((item) => (
-          <li>
-            <a href={withBase(item.href)} aria-current={item.id === active ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+      <nav class="sidebar" aria-label="Main">
+        <!-- Stand-in for SiteNav (Task 3.5) -->
+        <ul role="list">
+          {navItems.map((item) => (
+            <li>
+              <a href={sectionHref(item.id)} data-nav-link>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
 
-    <nav class="strip" aria-label="Main">
-      <!-- Stand-in for NavStrip (Task 3.6) -->
-      <ul role="list">
-        {navItems.map((item) => (
-          <li>
-            <a href={withBase(item.href)} aria-current={item.id === active ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <main id="main" class="main" tabindex="-1" data-section-container>
+      <slot name="hero" />
 
-    <main id="main" class="main" tabindex="-1">
+      <nav class="strip" aria-label="Main">
+        <!-- Stand-in for NavStrip (Task 3.6) -->
+        <ul role="list" data-nav-strip>
+          {navItems.map((item) => (
+            <li>
+              <a href={sectionHref(item.id)} data-nav-link>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <slot />
     </main>
   </div>
 </BaseLayout>
+
+<script>
+  import { initNavStrip } from '@scripts/navStrip';
+  import { initSectionNav } from '@scripts/sectionNav';
+
+  initSectionNav();
+  initNavStrip();
+</script>
 
 <style>
   .skip-link {
@@ -89,54 +98,83 @@ const navItems = [...workNav, ...sectionNav];
     transform: none;
   }
 
-  .main:focus {
+  .main:focus,
+  .main :global([data-section]:focus) {
     outline: none;
   }
 
-  /* ---------- Frame ---------- */
-  .page {
-    display: grid;
-    min-height: 100dvh;
-    padding-block: var(--layout-page-block-start) var(--space-80);
-    padding-inline: var(--layout-page-inline);
-  }
-
   .header {
-    grid-area: header;
     display: flex;
     align-items: center;
+    block-size: var(--layout-header-height);
   }
 
-  .sidebar {
-    grid-area: sidebar;
+  /* ---------- Sections ---------- */
+  .main :global([data-section]) {
+    scroll-margin-top: var(--section-scroll-margin);
+    transition: opacity var(--duration-base) var(--ease-out);
   }
 
-  .strip {
-    grid-area: strip;
+  .main :global([data-section] + [data-section]) {
+    margin-block-start: var(--layout-section-gap);
   }
 
-  .main {
-    grid-area: main;
-    min-width: 0;
+  /* Every content section fills the area below the sticky header (and strip), so when one
+     lands at its start no other section is in view. lvh (the viewport with mobile browser
+     toolbars hidden) keeps the next section out of view in both toolbar states, without
+     the layout shifting as the toolbars show and hide. This also lets the last section be
+     jumped to the top. */
+  .main :global([data-section]:not(:first-child)) {
+    min-block-size: calc(100lvh - var(--section-scroll-margin));
   }
 
-  /* ---------- Desktop: sidebar + content ---------- */
+  /* Fade-out step of a nav click; the strip and sidebar stay visible */
+  .main[data-fading] :global([data-section]) {
+    opacity: 0;
+  }
+
+  /* ---------- Desktop: sticky rail + scrolling content column ---------- */
   @media (min-width: 1280px) {
     .page {
+      --section-scroll-margin: var(--layout-sticky-top);
+
+      display: grid;
       grid-template-columns:
-        var(--layout-content-offset)
-        minmax(0, var(--layout-sidebar-width))
+        minmax(0, calc(var(--layout-content-offset) + var(--layout-sidebar-width)))
         var(--layout-column-gap)
         minmax(0, var(--layout-content-width));
-      grid-template-rows: auto 1fr;
-      grid-template-areas:
-        'header header header header'
-        '. sidebar . main';
-      align-content: start;
+      padding-inline: var(--layout-page-inline);
+    }
+
+    .rail {
+      grid-column: 1;
+      align-self: start;
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100dvh;
+      padding-block-start: var(--layout-page-block-start);
+      overflow-y: auto;
+      scrollbar-width: none;
     }
 
     .header {
       margin-block-end: var(--layout-header-gap);
+    }
+
+    .sidebar {
+      margin-inline-start: var(--layout-content-offset);
+      padding-block-end: var(--space-48);
+    }
+
+    .main {
+      grid-column: 3;
+      padding-block: var(--layout-sticky-top) var(--space-80);
+    }
+
+    /* The hero fills the first screen so the next section starts below the fold. (The hidden
+       strip sits between them, so the hero gets no section gap after it.) */
+    .main :global([data-section]:first-child) {
+      min-block-size: calc(100svh - var(--layout-sticky-top));
     }
 
     .strip {
@@ -144,65 +182,58 @@ const navItems = [...workNav, ...sectionNav];
     }
   }
 
-  /* ---------- Tablet and mobile: one column ---------- */
+  /* ---------- Tablet and mobile: sticky header, strip after the hero ---------- */
   @media (max-width: 1279px) {
-    /*
-     * Three columns: page gutters on either side of a centered content column.
-     * The header spans gutter to gutter; the strip runs from the content edge to the
-     * right edge of the screen so it can scroll off it.
-     */
     .page {
-      padding-inline: 0;
-      grid-template-columns:
-        [full-start] minmax(var(--layout-page-inline), 1fr)
-        [content-start] minmax(0, var(--layout-content-width))
-        [content-end] minmax(var(--layout-page-inline), 1fr)
-        [full-end];
-      grid-template-rows: auto auto 1fr;
-      grid-template-areas: none;
-      align-content: start;
+      --section-scroll-margin: calc(
+        var(--layout-sticky-top) + var(--layout-strip-height) + var(--layout-strip-gap)
+      );
+      /* Left edge of the centered content column */
+      --content-inset: max(var(--layout-page-inline), (100% - var(--layout-content-width)) / 2);
     }
 
-    .header {
-      grid-area: 1 / full;
+    .rail {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: var(--z-header);
+      padding-block: var(--layout-page-block-start) var(--layout-header-gap);
       padding-inline: var(--layout-page-inline);
-      margin-block-end: var(--layout-header-gap);
+      background: var(--color-bg);
     }
 
     .sidebar {
       display: none;
     }
 
-    .strip {
-      grid-area: 2 / content-start / auto / full-end;
-      margin-block-end: var(--layout-strip-gap);
-    }
-
     .main {
-      grid-area: 3 / content;
+      padding-block-end: var(--space-80);
     }
 
-    /* Hero: header at the top, content centered, strip pinned to the bottom */
-    .page[data-strip='bottom'] {
-      grid-template-rows: auto 1fr auto;
-      align-content: stretch;
-      padding-block-end: var(--layout-page-block-start);
+    .main :global([data-section]) {
+      max-inline-size: var(--layout-content-width);
+      margin-inline: var(--content-inset);
     }
 
-    .page[data-strip='bottom'] .main {
-      grid-row: 2;
+    /* The hero and the strip below it fill the first screen exactly, so nothing past the
+       hero shows at the top of the page. svh is the viewport with mobile browser toolbars
+       showing, as they are when the page opens. */
+    .main :global([data-section]:first-child) {
+      display: grid;
+      align-content: center;
+      min-block-size: calc(
+        100svh - var(--layout-sticky-top) - var(--layout-strip-height) - var(--layout-strip-gap)
+      );
     }
 
-    .page[data-strip='bottom'] .strip {
-      grid-row: 3;
-    }
-
-    .page[data-strip='bottom'] .main {
-      align-self: center;
-    }
-
-    .page[data-strip='bottom'] .strip {
-      margin-block: var(--layout-strip-gap) 0;
+    /* Starts below the hero, then sticks under the header. Runs off the right edge. */
+    .strip {
+      position: sticky;
+      inset-block-start: var(--layout-sticky-top);
+      z-index: var(--z-header);
+      margin-block-start: 0;
+      margin-inline-start: var(--content-inset);
+      padding-block-end: var(--layout-strip-gap);
+      background: var(--color-bg);
     }
   }
 
@@ -242,11 +273,19 @@ const navItems = [...workNav, ...sectionNav];
 
   .strip ul {
     display: flex;
+    align-items: center;
     gap: var(--space-24);
+    block-size: var(--layout-strip-height);
     overflow-x: auto;
     scrollbar-width: none;
     font-size: var(--size-36);
     white-space: nowrap;
+  }
+
+  /* Room after the last item so it can scroll to the left edge (width set by navStrip.ts) */
+  .strip ul::after {
+    content: '';
+    flex: 0 0 var(--strip-end-space, 0px);
   }
 
   @media (max-width: 767px) {
@@ -258,10 +297,11 @@ const navItems = [...workNav, ...sectionNav];
   .sidebar a,
   .strip a {
     color: var(--color-text-muted);
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
-  .sidebar a[aria-current='page'],
-  .strip a[aria-current='page'] {
+  .sidebar a[aria-current],
+  .strip a[aria-current] {
     color: var(--color-text);
   }
 </style>

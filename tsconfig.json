@@ -12,7 +12,8 @@
       "@content/*": ["./src/content/*"],
       "@assets/*": ["./src/assets/*"],
       "@config/*": ["./src/config/*"],
-      "@utils/*": ["./src/utils/*"]
+      "@utils/*": ["./src/utils/*"],
+      "@scripts/*": ["./src/scripts/*"]
     },
     // Editor-only: gives autocomplete and errors for class names in *.module.css imports
     "plugins": [{ "name": "typescript-plugin-css-modules" }]

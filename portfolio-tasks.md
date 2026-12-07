@@ -6,18 +6,28 @@
 
 ---
 
-## Design summary (what the Figma contains)
+## Design summary
 
-| Screen | Desktop | Tablet / Mobile |
+**Single-page site.** All content lives on one page, in this order: Hero, Mobi, Valdera, Client Work, Education, Projects, About. The behavior is the same at every breakpoint:
+
+- **Scrolling** moves through all the sections without clicking. The nav item for the section in view becomes active; on the hero no item is active.
+- **Clicking a nav item** fades the content out, jumps to that section while it's invisible, and fades it back in. With reduced motion turned on, it jumps without the fade.
+- **The URL hash** follows the active section (`#mobi`, `#about`), so a link can open the page at a section.
+
+| Part | Desktop | Tablet / Mobile |
 |---|---|---|
-| **Hero** (`/`) | Header (logo, rule, name). Left sidebar nav. Right column: "Full\* Stack Engineer", "Zero to Product", three "X → Y" rows, large faded yellow asterisk | Header with hamburger. Hero centered. Nav becomes a horizontal strip pinned near the bottom and overflowing the screen |
-| **Work** (e.g. `/work/mobi`) | Sidebar with the active item (black text, colored icon). Right column: tilted project screenshot, date range, title, italic role, external link, tech tags, description | Horizontal nav strip at the top, then the same detail stacked |
-| **About** (`/about`) | Sidebar with "About\*" active. Right: portrait, big yellow asterisk behind it, "*Hey!* I'm **Winston Liao**" with the name in yellow, bio, Resume link | Nav strip scrolled to the active "About\*", with a ↩ icon (probably "scroll back to start"), then stacked content |
-| **Menu overlay** | n/a | Full-screen white overlay, blurred page behind, close (×) button, vertical nav list like the desktop sidebar |
+| **Frame** | Header and sidebar nav stay in place on the left; the content column scrolls | Header stays at the top. The nav strip sits at the bottom of the hero screen, then sticks under the header once you scroll past the hero |
+| **Hero** | "Full\* Stack Engineer", "Zero to Product", three "X → Y" rows, large faded yellow asterisk | Same, centered in the first screen above the strip |
+| **Work sections** (Mobi, Valdera, Client Work) | Tilted project screenshot, date range, title, italic role, external link, tech tags, description | Same, stacked |
+| **Education, Projects** | "Under construction" placeholder | Same |
+| **About** | Portrait, big yellow asterisk behind it, "*Hey!* I'm **Winston Liao**" with the name in yellow, bio, Resume link | Same, stacked |
+| **Menu overlay** | n/a | Full-screen white overlay, blurred page behind, close (×) button, vertical nav list. Picking an item closes it and runs the fade-and-jump |
 
-**Recurring motifs:** a yellow asterisk (inline accent and large decorative shape), italic emphasis words, Inter-style sans serif, gray for inactive items and black for active ones, square brand-icon tiles.
+The Figma file shows these as separate screens (Hero, Work, About, Menu Overlay); on the site they're sections of one page.
 
-**Note:** the Figma file defines **no variables or styles** (`get_variable_defs` returned nothing), so every token has to be read off the layers by hand (task 1.2).
+**Recurring motifs:** a yellow asterisk (inline accent and large decorative shape), italic emphasis words, Inter Medium, gray for inactive items and black for active ones, square brand-icon tiles.
+
+**Note:** the Figma file defines **no variables or styles**, so every token was read off the layers by hand (task 1.2).
 
 ---
 
@@ -64,22 +74,30 @@
 ## 2. Layouts
 
 - [x] **2.1 `BaseLayout.astro`**
-  - [x] `<html lang>`, charset, viewport, title (`<page> · Winston Liao`) and description props, `noindex` option
+  - [x] `<html lang>`, charset, viewport, title and description props, `noindex` option
   - [x] Open Graph and Twitter meta, canonical URL (includes the GitHub Pages base path), SVG favicon from the logo mark (switches to white in dark mode)
   - [x] Imports global CSS and the Inter font, with a `head` slot for page extras
-- [x] **2.2 `SiteLayout.astro`** (wraps every page)
-  - [x] Desktop: sidebar (480px) and content (720px) under the header; matches the 1728px frame exactly and narrows fluidly down to 1280px
-  - [x] Tablet/mobile: one centered column; the nav strip sits under the header and bleeds off the right edge, or (`stripPosition="bottom"`) pins to the bottom with the hero content centered
-  - [x] `active` prop highlights the current nav item with `aria-current="page"`
+- [x] **2.2 `SiteLayout.astro`** (the single-page frame)
+  - [x] Desktop: header and sidebar in a sticky left rail (header at 77, 73; sidebar at 174, 200); content column scrolls on the right (720px, sections land at y 200)
+  - [x] Tablet/mobile: sticky header with a white background; the strip comes after the hero and sticks under the header (y 204 tablet, 108 mobile)
+  - [x] Hero fills the first screen so the strip starts at the bottom (desktop: the next section starts below the fold)
+  - [x] Sections get `scroll-margin-top` so a jump lands them below the sticky header and strip (y 296 tablet, 161 mobile, as in Figma)
+  - [x] The last section is at least one screen tall, so every section can be jumped to the top
   - [x] Skip-to-content link
   - [x] Nav items live in `src/config/nav.ts`
-  - [ ] Optional: Astro View Transitions (`<ClientRouter />`) so the sidebar persists between pages
-  - Note: the header and navs in `SiteLayout` are stand-ins until Task 3 replaces them. The tablet/mobile strip will move down to the Figma position once the header has its menu button.
+  - Note: the header and navs are stand-ins until Task 3 replaces them. The strip uses one size for now; the larger hero size is part of 3.6.
+- [x] **2.3 Section navigation script** (`src/scripts/sectionNav.ts`, plain TypeScript, no framework)
+  - [x] Scroll tracking: the section whose top passes a line 30% of the way down the area below the sticky header is active; at the bottom of the page the last section is active
+  - [x] Sets `aria-current="true"` on every nav link for the active section (sidebar, strip and overlay at once)
+  - [x] Updates the URL hash with `history.replaceState` (no history entry per scroll); the hero clears it
+  - [x] Click on a nav link: fade the content out (250ms), jump to the section, fade it in; no fade with reduced motion; focus moves to the section for keyboard and screen reader users
+  - [x] Fires `sectionchange` (active section changed) and `sectionnavigate` (a jump is starting) events for components such as NavStrip and MenuOverlay
+  - [x] Opening the page with a hash (`#about`) lands on that section with the right item active
 
 ## 3. Shared components
 
 - [ ] **3.1 `Logo`**
-  - [ ] Inline SVG "V/" mark with an accessible name, linking to `/`
+  - [ ] Inline SVG "V/" mark with an accessible name, linking to the top of the page
   - [ ] Size props for desktop (64×38) and mobile (47×28)
 - [ ] **3.2 `SiteHeader`**
   - [ ] Layout: Logo, short horizontal rule (64px), "Winston Liao"
@@ -90,20 +108,20 @@
   - [ ] Square tile with a centered SVG; sizes 64 / 48 / 36 / 24px
   - [ ] States: inactive (gray tile, gray glyph) and active (brand color tile, e.g. Mobi orange)
 - [ ] **3.4 `NavItem`**
-  - [ ] Props: `label`, `href`, `icon?`, `active`, `size: 'lg' | 'md' | 'sm'`
+  - [ ] Props: `label`, `href` (a section hash), `icon?`, `size: 'lg' | 'md' | 'sm'`; active state comes from `aria-current`, set by the section navigation script
   - [ ] States: default (gray), hover and focus (darker or black, define with the design), active (black, colored icon)
   - [ ] Active "About" gets a yellow superscript asterisk (`About*`); decide whether every active item gets one or only About
-  - [ ] `aria-current="page"` when active
+  - [ ] Color and icon changes animate smoothly as the active section changes while scrolling
 - [ ] **3.5 `SiteNav`** (vertical, desktop sidebar and menu overlay)
   - [ ] Two groups: **Work** (Mobi, Valdera, Client Work, with icons) and **Sections** (Education, Projects, About, text only), with a larger gap between the groups
   - [ ] Nav data lives in one typed config (`src/config/nav.ts`) shared by `SiteNav`, `NavStrip` and `MenuOverlay`
   - [ ] Uses the `<nav aria-label="Main">` landmark
 - [ ] **3.6 `NavStrip`** (horizontal, tablet/mobile)
   - [ ] One row with both groups, overflowing horizontally (`overflow-x: auto`, hidden scrollbar, scroll snap)
-  - [ ] On load, scroll the active item into view at the left edge; this needs a small React island or an inline script
+  - [x] When the active section changes, scroll the strip so the active item is at the left edge, in line with the content (`src/scripts/navStrip.ts`, done with the stand-in strip). It moves only on a change, not while the page scrolls; the hero returns it to the start. Space after the last item lets About reach the edge too
   - [ ] ↩ "return" button shown next to the active item when it isn't the first; clicking it smooth-scrolls the strip back to the start (`scrollTo({ left: 0 })`, instant when `prefers-reduced-motion` is set)
   - [ ] Give the ↩ button an `aria-label` such as "Scroll navigation to start"
-  - [ ] Hero variant: large size, pinned near the bottom of the viewport; Work/About variant: small size, under the header
+  - [ ] Large size while it sits at the bottom of the hero, small size once it sticks under the header (Figma shows both)
   - [ ] Keep it keyboard reachable; the links stay normal `<a>` elements
 - [ ] **3.7 `MenuButton`** (React island)
   - [ ] Hamburger icon that becomes a close (×) icon; 64px on tablet, 36px on mobile
@@ -113,7 +131,7 @@
   - [ ] Shows `SiteNav` at the large size on tablet and the medium size on mobile, with the close button top-right
   - [ ] Built on the native `<dialog>` element (`showModal()`) for the focus trap, Esc to close, and inert background
   - [ ] Lock body scroll while open and return focus to `MenuButton` on close
-  - [ ] Close when a link is clicked
+  - [ ] Picking an item closes the overlay, then runs the fade-and-jump to that section
   - [ ] Open/close animation (fade and blur) that respects `prefers-reduced-motion`
   - [ ] Only rendered or reachable below the desktop breakpoint
 - [ ] **3.9 `Asterisk`**
@@ -127,13 +145,14 @@
 - [ ] **3.11 `Tag` / `TagList`**
   - [ ] Pill chip: label plus optional tech icon (React, Next.js)
   - [ ] `TagList` wraps with consistent gaps; rendered as `<ul>`
+- [ ] **3.12 `Section`**: wrapper for each page section (`<section id aria-labelledby>`), with the heading that names it and consistent spacing between sections
 
-## 4. Hero page (`src/pages/index.astro`)
+## 4. Hero section
 
 - [ ] **4.1 `HeroHeading`**
   - [ ] "*Full*\* Stack Engineer": "Full" in italic with the inline yellow asterisk, on three lines
-  - [ ] One `<h1>`; line breaks controlled by layout, not `<br>` if possible
-  - [ ] Responsive sizes (about 120px desktop and tablet, about 40px mobile)
+  - [ ] The page's one `<h1>`; line breaks controlled by layout, not `<br>` if possible
+  - [ ] Responsive sizes (128px desktop and tablet, 64px mobile)
 - [ ] **4.2 `Tagline`**: italic "Zero to Product"
 - [ ] **4.3 `TransitionRow`** and **`TransitionList`**
   - [ ] Row: `from` label, arrow line that fills the remaining space, `to` label, right-aligned
@@ -143,58 +162,55 @@
   - [ ] Optional: animate the arrow drawing in on load (reduced-motion safe)
 - [ ] **4.4 Hero composition**
   - [ ] Decorative asterisk behind the rows (overlaps the left edge on desktop and mobile)
-  - [ ] Tablet/mobile: hero centered, `NavStrip` at the bottom
+  - [ ] Tablet/mobile: hero centered in the first screen, `NavStrip` below it
   - [ ] Check the hero at each breakpoint against the Figma frames
 
-## 5. Work detail pages (`src/pages/work/[slug].astro`)
+## 5. Work sections (Mobi, Valdera, Client Work)
 
 - [ ] **5.1 Content collection** `src/content/work/`
-  - [ ] Zod schema: `slug`, `company`, `icon`, `brandColor`, `dateRange` (start and end years), `title`, `role`, `link` ({ label, url }), `tags[]`, `preview` image, `body` (markdown description)
+  - [ ] Zod schema: `id`, `company`, `icon`, `brandColor`, `order`, `dateRange` (start and end years), `title`, `role`, `link` ({ label, url }), `tags[]`, `preview` image, `body` (markdown description)
   - [ ] Entries: `mobi.md` (from the design), `valdera.md`, `client-work.md` (placeholders until there's copy)
-  - [ ] `getStaticPaths()` builds one page per entry
+  - [ ] The page renders one `WorkSection` per entry, in order
 - [ ] **5.2 `ProjectPreview`**
   - [ ] The tilt and shadow are baked into the exported image, which has transparent padding; crop or offset it to match the Figma frame
   - [ ] `astro:assets` `<Image>` with `widths`/`sizes` and meaningful alt text
   - [ ] Mobile: crops or scales into a 330×189 frame (the Figma uses an oversized image clipped by its frame)
-- [ ] **5.3 `WorkMeta`**: date range, `<h1>` title ("Staff Software Engineer"), italic role ("Frontend Engineering Team Lead"), `ExternalLink`
+- [ ] **5.3 `WorkMeta`**: date range, `<h2>` title ("Staff Software Engineer"), italic role ("Frontend Engineering Team Lead"), `ExternalLink`
 - [ ] **5.4 `WorkDescription`**: rendered markdown body with tokenized prose styles
-- [ ] **5.5 Composition**: Preview → Meta → TagList → Description, vertical stack about 720px max width; check against the desktop, tablet and mobile frames
-- [ ] **5.6 Active state**: the sidebar or strip highlights the matching work item with its brand-colored icon
+- [ ] **5.5 `WorkSection` composition**: Preview → Meta → TagList → Description, vertical stack about 720px max width; check against the desktop, tablet and mobile frames
 
-## 6. About page (`src/pages/about.astro`)
+## 6. About section
 
 - [ ] **6.1 `Portrait`**: rounded-corner photo (480×360 desktop, 240×180 mobile) using `<Image>` with alt text
-- [ ] **6.2 `Greeting`**: `<h1>` "*Hey!* I'm <span>Winston Liao</span>", with "Hey!" in italic and the name in accent yellow. Use the `--color-accent` token so the color can be changed later in one place
+- [ ] **6.2 `Greeting`**: `<h2>` "*Hey!* I'm <span>Winston Liao</span>", with "Hey!" in italic and the name in accent yellow. Use the `--color-accent` token so the color can be changed later in one place
 - [ ] **6.3 `Bio`**: paragraph(s) from a content file
 - [ ] **6.4 Resume link**: `ExternalLink` to `/resume.pdf` in `public/`
-- [ ] **6.5 Composition**: large decorative `Asterisk` top-right behind the portrait and greeting; "About\*" active in the nav
+- [ ] **6.5 Composition**: large decorative `Asterisk` top-right behind the portrait and greeting
 
-## 7. Placeholder pages and open items
+## 7. Placeholder sections and open items
 
-- [ ] **7.1 `UnderConstruction` component**
-  - [ ] Shows the message "Under construction" in the content column, styled with the existing type tokens (optionally with the inline `Asterisk` accent)
-  - [ ] Takes a `title` prop so each page gets its own `<h1>` and `<title>`
-- [ ] **7.2 Education page** (`src/pages/education.astro`): `SiteLayout` with "Education" active in the nav, content is `UnderConstruction`
-- [ ] **7.3 Projects page** (`src/pages/projects.astro`): `SiteLayout` with "Projects" active in the nav, content is `UnderConstruction`
-- [ ] **7.4 Valdera and Client Work**: assume they reuse the Work template; get copy and screenshots
+- [ ] **7.1 `UnderConstruction` component**: shows "Under construction" in the content column, styled with the existing type tokens (optionally with the inline `Asterisk` accent)
+- [ ] **7.2 Education section**: `UnderConstruction`
+- [ ] **7.3 Projects section**: `UnderConstruction`
+- [ ] **7.4 Valdera and Client Work**: reuse the Work section; get copy and screenshots
 - [ ] **7.5 Desktop menu overlay**: none in the design (the sidebar is always visible on desktop); confirm none is needed
 - [ ] **7.6 404 page** (`src/pages/404.astro`): GitHub Pages serves it automatically
 - [ ] **7.7 Hover and focus states, transitions**: the design shows only static states; define them
 
 ## 8. Quality and launch
 
-- [ ] **8.1 Responsive QA**: compare each page at 1728 / 1024 / 402px with Figma, and check the in-between widths (1280, 768, 375)
+- [ ] **8.1 Responsive QA**: compare each section at 1728 / 1024 / 402px with Figma, and check the in-between widths (1280, 768, 375)
 - [ ] **8.2 Accessibility**
-  - [ ] Keyboard pass: sidebar, strip, menu overlay, links
-  - [ ] Screen reader pass: landmarks, headings, `aria-current`, decorative SVGs hidden
+  - [ ] Keyboard pass: sidebar, strip, menu overlay, links, focus after a fade-and-jump
+  - [ ] Screen reader pass: landmarks, section headings, `aria-current`, decorative SVGs hidden
   - [ ] Color contrast audit: gray inactive nav text (the yellow accent is deferred until you pick a compliant color)
   - [ ] axe or Lighthouse a11y pass (expect the yellow accent contrast warning until the color is replaced)
 - [ ] **8.3 Performance**
-  - [ ] Ship almost no JS: only `MenuButton`/`MenuOverlay` and the `NavStrip` scroll logic are islands
-  - [ ] Optimized responsive images (AVIF/WebP), font subsetting
+  - [ ] Ship little JS: the section navigation script, `MenuButton`/`MenuOverlay` and the `NavStrip` scroll logic
+  - [ ] Optimized responsive images (AVIF/WebP), lazy-load images below the hero, font subsetting
   - [ ] Lighthouse performance ≥ 95 on mobile
-- [ ] **8.4 SEO**: per-page titles and descriptions, OG image, `@astrojs/sitemap`, `robots.txt`
-- [ ] **8.5 Tests (optional)**: Vitest + Testing Library for `MenuOverlay` and `NavItem` behavior; Playwright smoke test for navigation and the menu at mobile width
+- [ ] **8.4 SEO**: page title and description, OG image, `@astrojs/sitemap`, `robots.txt`
+- [ ] **8.5 Tests (optional)**: Vitest for the section navigation logic; Playwright smoke test for scroll tracking, fade-and-jump and the menu at mobile width
 - [ ] **8.6 Launch**: deploy through the Actions workflow, check the live URL, the base paths and the 404 page
 
 ---
@@ -202,9 +218,10 @@
 ### Suggested build order
 1. Setup and deploy pipeline (0), so you deploy a "hello world" on day one
 2. Tokens, fonts and assets (1)
-3. Layouts, Logo, SiteHeader, NavIcon, NavItem, SiteNav (2, 3.1–3.5): the desktop shell
-4. Hero (4)
-5. Work template and content collection (5)
-6. About (6)
-7. Tablet/mobile: NavStrip, MenuButton, MenuOverlay (3.6–3.8)
-8. Placeholder pages and remaining items (7), then QA and launch (8)
+3. Single-page frame and section navigation script (2.2, 2.3)
+4. Logo, SiteHeader, NavIcon, NavItem, SiteNav, Section (3.1–3.5, 3.12): the desktop shell
+5. Hero (4)
+6. Work section and content collection (5)
+7. About (6)
+8. Tablet/mobile: NavStrip, MenuButton, MenuOverlay (3.6–3.8)
+9. Placeholder sections and remaining items (7), then QA and launch (8)

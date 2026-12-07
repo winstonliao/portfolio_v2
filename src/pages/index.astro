@@ -1,9 +1,66 @@
 ---
+/**
+ * The whole site: one page with the hero followed by a section per nav item.
+ * Section ids must match src/config/nav.ts. Content here is placeholder until
+ * Tasks 4 (hero), 5 (work), 6 (about) and 7 (education, projects).
+ */
 import SiteLayout from '@layouts/SiteLayout.astro';
+import { HERO_ID, sectionNav, workNav } from '@config/nav';
+
+const placeholderText =
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
+
+const underConstruction = new Set(['education', 'projects']);
 ---
 
-<SiteLayout stripPosition="bottom">
-  <!-- Hero content arrives in Task 4 -->
-  <h1>Full Stack Engineer</h1>
-  <p>Zero to Product</p>
+<SiteLayout>
+  <section id={HERO_ID} data-section aria-labelledby="hero-title" slot="hero">
+    <h1 id="hero-title" class="hero-title">
+      Full Stack Engineer
+    </h1>
+    <p class="hero-tagline">Zero to Product</p>
+  </section>
+
+  {workNav.map((item) => (
+    <section id={item.id} data-section aria-labelledby={`${item.id}-title`}>
+      <div class="placeholder-image" />
+      <h2 id={`${item.id}-title`} class="section-title">
+        {item.label}
+      </h2>
+      <p>{placeholderText}</p>
+    </section>
+  ))}
+
+  {sectionNav.map((item) => (
+    <section id={item.id} data-section aria-labelledby={`${item.id}-title`}>
+      <h2 id={`${item.id}-title`} class="section-title">
+        {item.label}
+      </h2>
+      <p>{underConstruction.has(item.id) ? 'Under construction' : placeholderText}</p>
+    </section>
+  ))}
 </SiteLayout>
+
+<style>
+  .hero-title {
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+  }
+
+  .hero-tagline {
+    margin-block-start: var(--space-48);
+    font-size: var(--text-tagline);
+    font-style: italic;
+  }
+
+  .section-title {
+    margin-block: var(--space-48) var(--space-18);
+    font-size: var(--text-work-title);
+  }
+
+  .placeholder-image {
+    aspect-ratio: 720 / 445;
+    border-radius: var(--radius-photo);
+    background: var(--color-chip-bg);
+  }
+</style>
