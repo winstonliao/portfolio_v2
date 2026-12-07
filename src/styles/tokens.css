@@ -131,6 +131,7 @@
   /* ---------- Motion ---------- */
   --duration-fast: 150ms;
   --duration-base: 250ms;
+  --duration-slow: 375ms; /* menu overlay open and close */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* ---------- Layers ---------- */
@@ -142,8 +143,10 @@
 /* Tablet: the header inset is smaller; type matches desktop */
 @media (min-width: 768px) and (max-width: 1279px) {
   :root {
-    --layout-page-block-start: 4rem; /* 64px */
-    --layout-header-gap: 4.75rem; /* 76px */
+    /* Header bar 136px tall: a third shorter than Figma's 204 (64 + 64 + 76), taken from the
+       space above and below the 64px menu button */
+    --layout-page-block-start: 2rem; /* 32px */
+    --layout-header-gap: 2.5rem; /* 40px */
     --layout-header-height: 4rem; /* 64px: the menu button */
     --layout-section-gap: 8rem;
   }
@@ -166,8 +169,9 @@
     --text-body: var(--size-14);
 
     --layout-page-inline: var(--space-36);
-    --layout-page-block-start: var(--space-36);
-    --layout-header-gap: var(--space-36);
+    /* Header bar 72px tall: a third shorter than Figma's 108 (36 + 36 + 36) */
+    --layout-page-block-start: var(--space-18);
+    --layout-header-gap: var(--space-18);
     --layout-header-height: 2.25rem; /* 36px: the menu button */
     --layout-strip-height: 1.8125rem; /* 29px */
     --layout-strip-gap: var(--space-16);

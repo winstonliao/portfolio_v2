@@ -33,6 +33,10 @@ export default function Menu({ children, openIcon, closeIcon }: MenuProps) {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     dialog.showModal();
+    // showModal() focuses the first control, the close button, and iOS browsers draw a focus
+    // ring on it even after a tap. Focus the dialog itself instead; Tab still reaches the
+    // close button and the links, and Esc closes.
+    dialog.focus();
     setOpen(true);
   }
 
@@ -74,6 +78,7 @@ export default function Menu({ children, openIcon, closeIcon }: MenuProps) {
         ref={dialogRef}
         id={dialogId}
         className={styles.overlay}
+        tabIndex={-1}
         aria-label="Menu"
         onClose={() => {
           setOpen(false);

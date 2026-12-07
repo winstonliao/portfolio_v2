@@ -10,8 +10,8 @@
   filter: var(--tile-inactive-filter);
   opacity: var(--tile-inactive-opacity);
   transition:
-    filter var(--duration-base) var(--ease-out),
-    opacity var(--duration-base) var(--ease-out);
+    filter var(--nav-duration, var(--duration-base)) var(--ease-out),
+    opacity var(--nav-duration, var(--duration-base)) var(--ease-out);
 }
 
 .icon {

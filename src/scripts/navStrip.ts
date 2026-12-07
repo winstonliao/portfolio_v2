@@ -2,9 +2,10 @@
  * Behavior of the horizontal nav strip (tablet/mobile, see NavStrip.astro).
  *
  * - Keeps the active item in line with the start of the page content (the list's start
- *   padding). The list spans the full width, so the item before it stays visible. The strip only moves when the active section changes (the `sectionchange`
- *   event from sectionNav.ts), never while the page scrolls, so a visitor can still scroll
- *   it by hand in between. On the hero it returns to the start.
+ *   padding). The list spans the full width, so the item before it stays visible. The strip
+ *   only moves when the active section changes (the `sectionchange` event from
+ *   sectionNav.ts), gliding to the new item over GLIDE_MS, never while the page scrolls, so
+ *   a visitor can still scroll it by hand in between. On the hero it returns to the start.
  * - Marks the strip `data-stuck` once it sticks under the header (small size) and removes
  *   it while it sits at the bottom of the hero (large size).
  * - Marks the list `data-at-start` when it's scrolled to the start; the ↩ button at the end
@@ -20,6 +21,10 @@ import type { SectionChangeDetail } from './sectionNav';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+/** How long the strip glides to a newly active item: slower than the browser's smooth
+ *  scroll, so the move reads alongside the item's color change (--duration-slow) */
+const GLIDE_MS = 600;
+
 export function initNavStrip(): void {
   const foundList = document.querySelector<HTMLElement>('[data-nav-strip]');
   const foundNav = foundList?.closest<HTMLElement>('[data-strip]');
@@ -31,8 +36,27 @@ export function initNavStrip(): void {
   /** The list's start padding: where the first item starts and the active item is kept */
   const inset = () => parseFloat(getComputedStyle(list).paddingInlineStart) || 0;
   const activeLink = () => links().find((link) => link.hasAttribute('aria-current'));
-  const behavior = (smooth: boolean): ScrollBehavior =>
-    smooth && !reducedMotion.matches ? 'smooth' : 'instant';
+
+  let glideFrame = 0;
+
+  function stopGlide(): void {
+    if (glideFrame) cancelAnimationFrame(glideFrame);
+    glideFrame = 0;
+  }
+
+  /** Scrolls the list to `left` over GLIDE_MS, easing out (fast start, gentle stop) */
+  function glideTo(left: number): void {
+    stopGlide();
+    const start = list.scrollLeft;
+    const distance = left - start;
+    const startTime = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / GLIDE_MS);
+      list.scrollLeft = start + distance * (1 - (1 - progress) ** 3);
+      glideFrame = progress < 1 ? requestAnimationFrame(step) : 0;
+    };
+    glideFrame = requestAnimationFrame(step);
+  }
 
   /**
    * Room after the last item, so even the last one can be scrolled to the left edge.
@@ -53,8 +77,16 @@ export function initNavStrip(): void {
     // offsetLeft is in layout pixels, like scrollLeft, so the hero scale doesn't skew it.
     // It includes the list's start padding, which the active item is kept in line with.
     const left = link ? link.offsetLeft - inset() : 0;
-    if (Math.abs(left - list.scrollLeft) < 1) return;
-    list.scrollTo({ left, behavior: behavior(smooth) });
+    if (Math.abs(left - list.scrollLeft) < 1) {
+      stopGlide();
+      return;
+    }
+    if (smooth && !reducedMotion.matches) {
+      glideTo(left);
+    } else {
+      stopGlide();
+      list.scrollTo({ left, behavior: 'instant' });
+    }
   }
 
   function updateStuck(): void {
@@ -82,6 +114,10 @@ export function initNavStrip(): void {
     }
   });
   list.addEventListener('scroll', updateAtStart, { passive: true });
+  // A visitor scrolling the strip by hand takes over from a glide in progress
+  for (const type of ['pointerdown', 'wheel', 'touchstart'] as const) {
+    list.addEventListener(type, stopGlide, { passive: true });
+  }
 
   let scrollFrame = 0;
   window.addEventListener(

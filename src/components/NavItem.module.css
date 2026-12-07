@@ -6,7 +6,7 @@
   line-height: var(--leading-normal);
   white-space: nowrap;
   color: var(--color-text-muted);
-  transition: color var(--duration-base) var(--ease-out);
+  transition: color var(--nav-duration, var(--duration-base)) var(--ease-out);
 }
 
 .item:hover {
@@ -22,4 +22,12 @@
 .textOnly[aria-current] .label::after {
   content: '*' / '';
   color: var(--color-accent);
+  /* Fades in as the item becomes active (it's added then, so it starts from @starting-style) */
+  transition: opacity var(--nav-duration, var(--duration-base)) var(--ease-out);
+}
+
+@starting-style {
+  .textOnly[aria-current] .label::after {
+    opacity: 0;
+  }
 }

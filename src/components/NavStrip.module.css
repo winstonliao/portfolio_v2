@@ -14,6 +14,9 @@
   --strip-group-gap: var(--space-80);
   --strip-return-size: 2rem;
   --strip-hero-scale: 2;
+  /* Active item changes (label color, tile color, asterisk) ease more slowly here than in
+     the sidebar, in step with the strip's glide to the new item */
+  --nav-duration: var(--duration-slow);
   /* Where the first item starts and where the active item is kept; set by the layout */
   --strip-inset: 0px;
 

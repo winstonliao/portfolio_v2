@@ -36,15 +36,19 @@
   overflow-y: auto;
   background: transparent;
   color: var(--color-text);
+  /* The content comes into focus as it fades in, and blurs out as it fades away */
   opacity: 0;
+  filter: blur(0.75rem);
   transition:
-    opacity var(--duration-base) var(--ease-out),
-    overlay var(--duration-base) allow-discrete,
-    display var(--duration-base) allow-discrete;
+    opacity var(--duration-slow) var(--ease-out),
+    filter var(--duration-slow) var(--ease-out),
+    overlay var(--duration-slow) allow-discrete,
+    display var(--duration-slow) allow-discrete;
 }
 
 .overlay[open] {
   opacity: 1;
+  filter: blur(0);
 }
 
 .overlay::backdrop {
@@ -52,11 +56,11 @@
   -webkit-backdrop-filter: blur(0); /* Safari before 18 */
   backdrop-filter: blur(0);
   transition:
-    background-color var(--duration-base) var(--ease-out),
-    -webkit-backdrop-filter var(--duration-base) var(--ease-out),
-    backdrop-filter var(--duration-base) var(--ease-out),
-    overlay var(--duration-base) allow-discrete,
-    display var(--duration-base) allow-discrete;
+    background-color var(--duration-slow) var(--ease-out),
+    -webkit-backdrop-filter var(--duration-slow) var(--ease-out),
+    backdrop-filter var(--duration-slow) var(--ease-out),
+    overlay var(--duration-slow) allow-discrete,
+    display var(--duration-slow) allow-discrete;
 }
 
 .overlay[open]::backdrop {
@@ -68,6 +72,7 @@
 @starting-style {
   .overlay[open] {
     opacity: 0;
+    filter: blur(0.75rem);
   }
 
   .overlay[open]::backdrop {
@@ -75,6 +80,11 @@
     -webkit-backdrop-filter: blur(0);
     backdrop-filter: blur(0);
   }
+}
+
+/* The dialog takes focus when it opens (see Menu.tsx); it needs no ring of its own */
+.overlay:focus {
+  outline: none;
 }
 
 /* Same spot as the menu button it replaces */
