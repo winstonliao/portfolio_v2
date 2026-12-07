@@ -8,4 +8,4 @@ title: M.S. Mechanical Engineering
 focus: Mechatronics Depth
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+I specialized in mechatronics, which combines mechanical, electrical, and software engineering. I learned to build embedded systems and integrate them with physical systems, often for robotics. Topics included finite state machines, analog and digital circuit design, communication protocols, and embedded toolchains. I programmed in C and designed circuits in KiCad. During my master’s, I was also a teaching assistant for ME170, the senior-year mechanical engineering capstone, and ME218: Smart Product Design, the graduate-level mechatronics course series.

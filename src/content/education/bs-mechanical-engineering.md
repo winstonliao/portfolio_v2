@@ -8,4 +8,4 @@ title: B.S. Mechanical Engineering
 focus: Product Realization Depth
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+My product realization depth covered CNC and manual machining, injection molding, welding, woodworking, and silversmithing. I worked mainly in SolidWorks, using CAD to design parts and CAM to program their machining. I also modeled internal combustion engines and hydrogen fuel cells in MATLAB. Beyond mechanical engineering, I took substantial computer science coursework covering computer organization and systems, C and assembly programming, and game development.

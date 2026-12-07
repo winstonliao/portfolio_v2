@@ -80,6 +80,8 @@ const education = defineCollection({
         /** "Summer 2019" */
         period: z.string(),
         role: z.string(),
+        /** The company's site, shown under the role */
+        link: z.object({ label: z.string(), url: z.url() }).optional(),
       }),
     ]),
 });

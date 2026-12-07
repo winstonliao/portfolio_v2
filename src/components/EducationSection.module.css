@@ -82,6 +82,13 @@
   font-style: italic;
 }
 
+/* An internship's link: body size, smaller than the work sections' links, to sit under the
+   16px role (14px on mobile), with the icon in proportion (24px at 18px) */
+.link {
+  --link-text: var(--text-body);
+  --icon-link: 1.33em;
+}
+
 @media (max-width: 767px) {
   .school {
     gap: var(--space-12);
