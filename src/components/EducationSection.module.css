@@ -1,0 +1,93 @@
+/* Figma (desktop only): 48px between the school heading and each item, 18px between the
+   lines inside an item. Smaller screens follow the work sections: the same spacing, with
+   the type scaled down on mobile through the tokens. */
+.education {
+  display: grid;
+  gap: var(--space-48);
+}
+
+.item,
+.meta {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-18);
+  line-height: var(--leading-normal);
+}
+
+/* Logo and name; the logo is 1.5 times the name's size (54px at 36px) */
+.school,
+.internship {
+  font-size: var(--text-education-heading);
+  line-height: var(--leading-normal);
+}
+
+.school {
+  display: flex;
+  align-items: center;
+  gap: var(--space-18);
+}
+
+.logo {
+  flex: none;
+  block-size: 1.5em;
+  inline-size: auto;
+}
+
+/* "Amazon | Summer 2019": a 2px rule, 30px tall at 36px, 24px either side (16px on mobile).
+   Each part has the rule in the space before it; the row is pulled left by that space and
+   clipped, so the first part on each line, including "Summer 2019" when it wraps on a
+   narrow screen, has no rule. Once it wraps, the period also gets smaller (18px on mobile,
+   still above body size); the script in EducationSection sets data-wrapped. */
+.internship {
+  --divider-space: calc(2 * var(--space-24) + 2px);
+
+  overflow-x: clip;
+}
+
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-inline-start: calc(-1 * var(--divider-space));
+}
+
+.part {
+  position: relative;
+  margin-inline-start: var(--divider-space);
+}
+
+.part::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--divider-space) / -2 - 1px);
+  inline-size: 2px;
+  block-size: 0.83em;
+  margin-block: auto;
+  background: var(--color-text);
+}
+
+.period {
+  color: var(--color-text-muted);
+}
+
+/* Kept on its own line, or the smaller size could fit it back beside the company */
+.internship[data-wrapped] .period {
+  flex-basis: calc(100% - var(--divider-space)); /* the full row, less its leading space */
+  font-size: var(--text-internship-period-wrapped);
+}
+
+.role {
+  font-size: var(--text-internship-role);
+  font-style: italic;
+}
+
+@media (max-width: 767px) {
+  .school {
+    gap: var(--space-12);
+  }
+
+  .internship {
+    --divider-space: calc(2 * var(--space-16) + 2px);
+  }
+}

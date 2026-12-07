@@ -3,9 +3,14 @@
  *
  * work: one Markdown file per work section in src/content/work/. The file name is the entry
  * id and must match a work nav id in src/config/nav.ts (mobi, valdera, client-work), which
- * also sets the order, label and brand color. The Markdown body is the description.
+ * also sets the order, label and brand color. The Markdown body is the description. Set
+ * `underConstruction: true` to show just the heading and an "Under construction" note.
  *
  * about: one file, src/content/about/about.md. The Markdown body is the bio.
+ *
+ * education: one Markdown file per item in src/content/education/, shown in `order`. A
+ * `school` item is a heading (logo and name) for the degrees and internships after it; a
+ * `degree` or `internship` item's Markdown body is its description.
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
@@ -17,6 +22,8 @@ const work = defineCollection({
     z.object({
       /** Years shown above the title; leave `end` out for a current role */
       dates: z.object({ start: z.number().int(), end: z.number().int().optional() }).optional(),
+      /** Show the section heading and "Under construction" in place of the rest */
+      underConstruction: z.boolean().default(false),
       title: z.string(),
       role: z.string().optional(),
       link: z.object({ label: z.string(), url: z.url() }).optional(),
@@ -41,9 +48,40 @@ const about = defineCollection({
       /** Shown in the accent color in the greeting */
       name: z.string(),
       portrait: z.object({ image: image(), alt: z.string() }),
-      /** Path of the resume PDF in public/, without a leading slash (the site base is added) */
+      /** File name of the resume PDF in src/assets/docs/ */
       resume: z.string().optional(),
     }),
 });
 
-export const collections = { work, about };
+const education = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/education' }),
+  schema: ({ image }) =>
+    z.discriminatedUnion('kind', [
+      z.object({
+        kind: z.literal('school'),
+        order: z.number(),
+        name: z.string(),
+        /** Shown beside the name, so it's decorative; trim any transparent padding */
+        logo: image().optional(),
+      }),
+      z.object({
+        kind: z.literal('degree'),
+        order: z.number(),
+        dates: z.object({ start: z.number().int(), end: z.number().int().optional() }),
+        /** "M.S. Mechanical Engineering" */
+        title: z.string(),
+        /** Italic line under the title, e.g. the depth or concentration */
+        focus: z.string().optional(),
+      }),
+      z.object({
+        kind: z.literal('internship'),
+        order: z.number(),
+        company: z.string(),
+        /** "Summer 2019" */
+        period: z.string(),
+        role: z.string(),
+      }),
+    ]),
+});
+
+export const collections = { work, about, education };

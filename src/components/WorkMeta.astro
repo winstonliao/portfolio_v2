@@ -1,22 +1,29 @@
 ---
 /**
- * Date range, title (the section's h2), italic role and the external link of a work section.
- * The h2 also carries the company name for screen readers ("Mobi: Staff Software Engineer"),
- * since visually only the nav names it.
+ * Date range, title, italic role and the external link of a work section, also used for
+ * degrees in the Education section.
+ *
+ * In a work section the title is the section's h2, and it also carries the company name for
+ * screen readers ("Mobi: Staff Software Engineer"), since visually only the nav names it.
+ * Degrees pass `level={3}` and no company.
  */
 import ExternalLink from './ExternalLink.astro';
 import styles from './WorkMeta.module.css';
 
 interface Props {
-  company: string;
-  titleId: string;
+  /** Read before the title by screen readers only */
+  company?: string;
+  titleId?: string;
+  /** Heading level of the title (default 2) */
+  level?: 2 | 3;
   title: string;
   role?: string;
   dates?: { start: number; end?: number };
   link?: { label: string; url: string };
 }
 
-const { company, titleId, title, role, dates, link } = Astro.props;
+const { company, titleId, title, role, dates, link, level = 2 } = Astro.props;
+const Heading = `h${level}` as const;
 ---
 
 <div class={styles.meta}>
@@ -27,10 +34,10 @@ const { company, titleId, title, role, dates, link } = Astro.props;
       {dates.end ? <time datetime={String(dates.end)}>{dates.end}</time> : 'Present'}
     </p>
   )}
-  <h2 id={titleId} class={styles.title}>
-    <span class="visually-hidden">{company}: </span>
+  <Heading id={titleId} class={styles.title}>
+    {company && <span class="visually-hidden">{company}: </span>}
     {title}
-  </h2>
+  </Heading>
   {role && <p class={styles.role}>{role}</p>}
   {link && (
     <ExternalLink class={styles.link} href={link.url}>

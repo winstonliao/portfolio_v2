@@ -195,16 +195,22 @@ Positions match the Figma frames at desktop, tablet and mobile (within 1px), bel
 - [x] **6.1 `Portrait`**: 4:3 rounded-corner photo, 480×360 (240×180 on mobile), `<Image>` with `widths` 240 to 960 and `sizes`, lazy-loaded. The image and its alt text are in the content file
 - [x] **6.2 `Greeting`**: `<h2>` "*Hey!* I’m Winston Liao", with "Hey!" in italic and the name in `--color-accent`; 48px (28px on mobile). It names the section
 - [x] **6.3 Bio**: the Markdown body of `src/content/about/about.md` (an `about` collection with `name`, `portrait` and `resume`), shown with `Prose`, the body-copy component shared with the work sections (renamed from `WorkDescription`). The bio is still Figma's lorem ipsum
-- [ ] **6.4 Resume link**: `ExternalLink` (icon after the label; 24px icon and 18px label on mobile) to `resume.pdf`, with the site base added. **`public/resume.pdf` doesn't exist yet**, so the link is broken until it's added
+- [x] **6.4 Resume link**: `ExternalLink` (icon after the label; 24px icon and 18px label on mobile), opening in a new tab, to the PDF named in `about.md` (`resume: WinstonLiaoResume.pdf`, in `src/assets/docs/`). The build copies it to `/_astro/` with a content hash in the name and the site base in the link, so a new version replaces the old one without caching problems. To update it, replace the file (or add a new one and change the name in `about.md`)
 - [x] **6.5 Composition**: portrait → greeting + bio (12px apart) → resume link, 48px between groups. The 1024px decorative asterisk (512px on mobile) sits behind the portrait's lower right and the greeting, as in Figma
 - [x] The space above section content moved from `WorkSection` to `SiteLayout`, so About (and the placeholder sections) get it too; otherwise the fade under the tablet/mobile strip would cover the top of the portrait
 
 ## 7. Placeholder sections and open items
 
-- [x] **7.1 `UnderConstruction` component**: a muted "Under construction" line with the inline yellow `Asterisk`, at the work-role size (24px, 16px on mobile). Not in Figma
-- [x] **7.2 Education section**: section heading + `UnderConstruction`
+- [x] **7.1 `UnderConstruction` component** (Projects, and Client Work for now): a muted "Under construction" line with the inline yellow `Asterisk`, at the work-role size (24px, 16px on mobile). Not in Figma
+- [x] **7.2 Education section** (`EducationSection`): built from Figma's desktop frame. The content is in an `education` collection (`src/content/education/`), one Markdown file per item in `order`:
+  - A `school` item is the heading: logo and name at 36px, with the logo at 1.5 times the name's size (54px). It's the section's h2
+  - `degree` items reuse `WorkMeta` (date 32px, title 48px as an h3, italic focus 24px) with the description below
+  - `internship` items show "Amazon | Summer 2019" at 36px, with the period in the muted gray and a 2px rule between them, then an italic 16px role. If the line doesn't fit at full size (on phones under about 400px wide), "Summer 2019" moves to its own line at 18px (24px on larger screens), still above body size, and the rule is hidden. A small script checks the fit as the width changes; without JS the line just wraps at full size
+  - Spacing: 48px between items and 18px between lines inside an item, as in the work sections
+  - Smaller screens follow the work sections: tablet matches desktop. On mobile the date, title and focus use the work sizes (24, 36 and 16px), the school name, company and period 28px, the internship role 14px and the logo 42px
+  - The descriptions are still lorem ipsum. The Stanford logo was trimmed to its edges (its transparent padding removed)
 - [x] **7.3 Projects section**: section heading + `UnderConstruction`
-- [ ] **7.4 Valdera and Client Work**: the sections already use `WorkSection`; they need copy (dates, title, role, link, tags, description) and screenshots in `src/content/work/valdera.md` and `client-work.md`. **Waiting on content**
+- [ ] **7.4 Valdera and Client Work**: the sections already use `WorkSection`; they need copy (dates, title, role, link, tags, description) and screenshots in `src/content/work/valdera.md` and `client-work.md`. **Waiting on content**. Meanwhile Client Work is marked `underConstruction: true`, which shows its heading and the "Under construction" note, like Projects; remove the flag once its copy is in
 - [x] **7.5 Desktop menu overlay**: none needed. The sidebar is always visible at 1280px and up; the menu button is hidden there, the overlay's React island only loads below 1280px, and an open overlay closes when the window grows to desktop
 - [x] **7.6 404 page** (`src/pages/404.astro`): the logo linking home, "Page not found*", a short line and a link back to the home page, with the decorative asterisk; `noindex`. Links use `withBase`, so they work under a project-site path. Built as `dist/404.html`, which GitHub Pages serves for missing paths
 - [x] **7.7 Hover and focus states, transitions** (none in Figma):
@@ -233,7 +239,7 @@ Positions match the Figma frames at desktop, tablet and mobile (within 1px), bel
   - [x] `robots.txt` (`src/pages/robots.txt.ts`), pointing at the sitemap. Crawlers only read it at a domain's root, so it does nothing on a GitHub Pages project site; it will work on a custom domain
   - [ ] OG image: none yet. Pages fall back to a `summary` card with no picture; `BaseLayout` already takes an `image` once one is made (1200×630)
 - [ ] **8.5 Tests (optional)**: not started. Vitest for the section navigation logic; a Playwright smoke test for scroll tracking, fade-and-jump and the menu at mobile width
-- [x] **8.6 Launch**: deployed through the Actions workflow. The live URL, base paths, icons and 404 page work. `resume.pdf` returns 404 until it's added (6.4)
+- [x] **8.6 Launch**: deployed through the Actions workflow. The live URL, base paths, icons and 404 page work. The resume link works once this change is deployed (6.4)
 
 ---
 

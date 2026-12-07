@@ -2,9 +2,12 @@
 /**
  * The About section (Task 6): portrait, greeting, bio and resume link, with the large
  * decorative asterisk behind them. Content comes from src/content/about/about.md.
+ *
+ * The resume is a PDF in src/assets/docs/, named in the content file. The build copies it to
+ * /_astro/ with a content hash in its name (so a new version is never served stale from a
+ * cache), and the link points there, with the site base included.
  */
 import { render, type CollectionEntry } from 'astro:content';
-import { withBase } from '@utils/withBase';
 import Asterisk from './Asterisk.astro';
 import ExternalLink from './ExternalLink.astro';
 import Greeting from './Greeting.astro';
@@ -22,7 +25,14 @@ const { id, entry } = Astro.props;
 const { name, portrait, resume } = entry.data;
 const titleId = `${id}-title`;
 const { Content } = await render(entry);
-const resumeHref = resume && withBase(resume);
+
+const docs = import.meta.glob<string>('/src/assets/docs/*.pdf', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+const resumeHref = resume && docs[`/src/assets/docs/${resume}`];
+if (resume && !resumeHref) throw new Error(`Missing src/assets/docs/${resume}`);
 ---
 
 <Section id={id} labelledby={titleId}>

@@ -71,6 +71,10 @@
   --text-work-date: var(--size-32);
   --text-work-title: var(--size-48);
   --text-work-role: var(--size-24);
+  --text-education-heading: var(--size-36); /* school name, internship line */
+  --text-internship-role: var(--size-16);
+  /* "Summer 2019" when it wraps below the company; on one line it matches the company */
+  --text-internship-period-wrapped: var(--size-24);
   --text-greeting: var(--size-48); /* "Hey! I'm Winston Liao" */
   --text-link: var(--size-24); /* "mobi.ai", "Resume" */
   --text-chip: var(--size-24);
@@ -166,6 +170,9 @@
     --text-work-date: var(--size-24);
     --text-work-title: var(--size-36);
     --text-work-role: var(--size-16);
+    --text-education-heading: var(--size-28);
+    --text-internship-role: var(--size-14);
+    --text-internship-period-wrapped: var(--size-18);
     --text-greeting: var(--size-28);
     --text-link: var(--size-18);
     --text-chip: var(--size-16);

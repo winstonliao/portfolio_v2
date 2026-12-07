@@ -1,0 +1,110 @@
+---
+/**
+ * The Education section: a school heading (logo and name), then its degrees and internships,
+ * each with a description. Items come from the `education` collection (src/content/education/),
+ * in `order`.
+ *
+ * Headings: the first school name is the section's h2 (with "Education:" for screen readers);
+ * degrees and internships are h3s. Degrees use WorkMeta, the work sections' date, title and
+ * italic-role block.
+ *
+ * An internship's "Company | Period" line wraps on a narrow screen. When it does, the script
+ * below marks the heading with data-wrapped and the period gets smaller. Without JS it just
+ * wraps at full size.
+ */
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Prose from './Prose.astro';
+import Section from './Section.astro';
+import WorkMeta from './WorkMeta.astro';
+import styles from './EducationSection.module.css';
+
+interface Props {
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+const titleId = `${id}-title`;
+
+const entries = (await getCollection('education')).sort((a, b) => a.data.order - b.data.order);
+const items = await Promise.all(
+  entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+);
+const firstSchool = entries.find((entry) => entry.data.kind === 'school');
+---
+
+<Section id={id} labelledby={firstSchool ? titleId : undefined}>
+  <div class={styles.education}>
+    {items.map(({ entry, Content }) => {
+      const { data } = entry;
+      if (data.kind === 'school') {
+        const isFirst = entry === firstSchool;
+        return (
+          <h2 id={isFirst ? titleId : undefined} class={styles.school}>
+            {isFirst && <span class="visually-hidden">{label}: </span>}
+            {data.logo && (
+              <Image class={styles.logo} src={data.logo} alt="" height={108} loading="lazy" />
+            )}
+            {data.name}
+          </h2>
+        );
+      }
+      return (
+        <article class={styles.item}>
+          {data.kind === 'degree' ? (
+            <WorkMeta level={3} title={data.title} role={data.focus} dates={data.dates} />
+          ) : (
+            <div class={styles.meta}>
+              <h3 class={styles.internship} data-internship>
+                <span class={styles.parts}>
+                  <span class={styles.part} data-part>
+                    {data.company}
+                  </span>
+                  <span class:list={[styles.part, styles.period]} data-part>
+                    <span class="visually-hidden">, </span>
+                    {data.period}
+                  </span>
+                </span>
+              </h3>
+              <p class={styles.role}>{data.role}</p>
+            </div>
+          )}
+          <Prose>
+            <Content />
+          </Prose>
+        </article>
+      );
+    })}
+  </div>
+</Section>
+
+<script>
+  // Whether each "Company | Period" line would wrap at full size. The mark is removed
+  // before measuring, so the check is the same whatever the current size, and setting it
+  // again doesn't change the width being watched (the section's).
+  const headings = document.querySelectorAll<HTMLElement>('[data-internship]');
+
+  function update(heading: HTMLElement) {
+    delete heading.dataset.wrapped;
+    const [first, ...rest] = heading.querySelectorAll<HTMLElement>('[data-part]');
+    if (!first) return;
+    const firstBottom = first.getBoundingClientRect().bottom;
+    if (rest.some((part) => part.getBoundingClientRect().top >= firstBottom - 1)) {
+      heading.dataset.wrapped = '';
+    }
+  }
+
+  const updateAll = () => headings.forEach(update);
+
+  if (headings.length > 0) {
+    // The section, not the heading's own block, which shrinks to fit its text
+    const observer = new ResizeObserver(updateAll);
+    const sections = new Set(
+      [...headings].map((heading) => heading.closest('[data-section]') ?? heading),
+    );
+    sections.forEach((section) => observer.observe(section));
+    // Text widths change once the web font loads
+    void document.fonts.ready.then(updateAll);
+  }
+</script>
