@@ -56,8 +56,8 @@
 }
 
 /* The screen eases most of the way toward flat, facing the reader, and back again: on hover
-   with a real pointer, or on touch screens while it crosses the middle of the viewport
-   (data-centered, set by ProjectPreview.astro). Only with motion allowed. */
+   with a real pointer, or on touch screens once it has scrolled up past 65% of the viewport
+   (data-scrolled, set by ProjectPreview.astro). Only with motion allowed. */
 @media (prefers-reduced-motion: no-preference) {
   .image {
     transition:
@@ -72,7 +72,7 @@
   }
 
   @media (hover: none) {
-    .frame[data-centered] {
+    .frame[data-scrolled] {
       --preview-tilt: var(--preview-tilt-hover);
     }
   }

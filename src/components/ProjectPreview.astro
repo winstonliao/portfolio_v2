@@ -6,8 +6,8 @@
  * at 720px wide). Every length is relative to the frame's width (cqi) or the image's own
  * size, so the same tilt works at any width. Adjust it per project with the --preview-*
  * custom properties (see ProjectPreview.module.css). It eases toward flat
- * (--preview-tilt-hover) on hover, or on touch screens while it crosses the middle of the
- * viewport, unless reduced motion is on.
+ * (--preview-tilt-hover) on hover, or on touch screens once it scrolls up past 65% of the
+ * viewport (and back when scrolled back down below it), unless reduced motion is on.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -34,15 +34,19 @@ const { image, alt, class: className } = Astro.props;
 </div>
 
 <script>
-  // Marks a preview while it crosses the middle band of the viewport. Touch screens ease it
-  // toward flat then, in place of hover (see ProjectPreview.module.css).
+  // Marks a preview once its top has scrolled above the line 65% down the viewport, and
+  // unmarks it when it's scrolled back below. So it flattens while scrolling down and tilts
+  // again while scrolling up. Touch screens use this in place of hover (see
+  // ProjectPreview.module.css).
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        entry.target.toggleAttribute('data-centered', entry.isIntersecting);
+        // Out of the zone above the line, it's either still below it or scrolled off the top
+        const above = entry.isIntersecting || entry.boundingClientRect.bottom <= 0;
+        entry.target.toggleAttribute('data-scrolled', above);
       }
     },
-    { rootMargin: '-35% 0px -35% 0px' },
+    { rootMargin: '0px 0px -35% 0px' },
   );
   document.querySelectorAll('[data-preview]').forEach((preview) => observer.observe(preview));
 </script>
