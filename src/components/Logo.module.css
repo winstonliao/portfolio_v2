@@ -1,0 +1,22 @@
+.logo {
+  flex: none;
+  block-size: auto;
+}
+
+.lg {
+  inline-size: 4rem; /* 64px */
+}
+
+.sm {
+  inline-size: 2.95rem; /* 47px */
+}
+
+.responsive {
+  inline-size: 4rem;
+}
+
+@media (max-width: 767px) {
+  .responsive {
+    inline-size: 2.95rem;
+  }
+}

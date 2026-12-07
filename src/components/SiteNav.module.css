@@ -1,0 +1,29 @@
+/* Sizes from Figma: 72px labels, 64px tiles, 8px between items, 80px between groups */
+.nav {
+  --nav-text: var(--size-72);
+  --nav-tile: 4rem;
+  --nav-tile-pad: var(--space-8);
+  --nav-label-gap: var(--space-24);
+  --nav-item-gap: var(--space-8);
+  --nav-group-gap: var(--space-80);
+
+  display: grid;
+  gap: var(--nav-group-gap);
+}
+
+.group {
+  display: grid;
+  justify-items: start;
+  gap: var(--nav-item-gap);
+}
+
+/* Mobile menu overlay: 36px labels and tiles, 36px between groups */
+@media (max-width: 767px) {
+  .overlay {
+    --nav-text: var(--size-36);
+    --nav-tile: 2.25rem;
+    --nav-tile-pad: var(--space-4);
+    --nav-label-gap: var(--space-12);
+    --nav-group-gap: var(--space-36);
+  }
+}

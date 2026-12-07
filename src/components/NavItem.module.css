@@ -1,0 +1,25 @@
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nav-label-gap, var(--space-24));
+  font-size: var(--nav-text, var(--text-nav));
+  line-height: var(--leading-normal);
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.item:hover {
+  color: var(--color-text-hover);
+}
+
+.item[aria-current] {
+  color: var(--color-text);
+}
+
+/* Yellow asterisk after the active text-only item ("About*"). The empty alt text keeps
+   screen readers from announcing "star". */
+.textOnly[aria-current] .label::after {
+  content: '*' / '';
+  color: var(--color-accent);
+}

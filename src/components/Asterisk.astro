@@ -1,0 +1,31 @@
+---
+/**
+ * The yellow asterisk motif.
+ *
+ *   inline       a yellow "*" after a word ("Full*"), at the surrounding text size
+ *   decorative   a large faded-yellow "*" in Inter Medium Italic behind content (hero rows,
+ *                About portrait). Position it with `class` or `style` from the parent, whose
+ *                element needs `position: relative` and `isolation: isolate`.
+ *
+ * Both are hidden from screen readers.
+ */
+import styles from './Asterisk.module.css';
+
+interface Props {
+  variant?: 'inline' | 'decorative';
+  /** Decorative glyph size: 256 / 512 / 1024px */
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+  style?: string;
+}
+
+const { variant = 'inline', size = 'sm', class: className, style } = Astro.props;
+---
+
+<span
+  class:list={[styles[variant], variant === 'decorative' && styles[size], className]}
+  style={style}
+  aria-hidden="true"
+>
+  *
+</span>

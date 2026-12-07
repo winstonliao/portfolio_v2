@@ -1,0 +1,30 @@
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--nav-tile, 4rem);
+  block-size: var(--nav-tile, 4rem);
+  padding: var(--nav-tile-pad, var(--space-8));
+  border-radius: var(--radius-tile);
+  background: var(--tile-color);
+  filter: var(--tile-inactive-filter);
+  opacity: var(--tile-inactive-opacity);
+  transition:
+    filter var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+
+.icon {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+:global(a:hover) > .tile {
+  opacity: 0.75;
+}
+
+.active,
+:global([aria-current]) > .tile {
+  filter: none;
+  opacity: 1;
+}

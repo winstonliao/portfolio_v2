@@ -96,56 +96,57 @@ The Figma file shows these as separate screens (Hero, Work, About, Menu Overlay)
 
 ## 3. Shared components
 
-- [ ] **3.1 `Logo`**
-  - [ ] Inline SVG "V/" mark with an accessible name, linking to the top of the page
-  - [ ] Size props for desktop (64×38) and mobile (47×28)
-- [ ] **3.2 `SiteHeader`**
-  - [ ] Layout: Logo, short horizontal rule (64px), "Winston Liao"
-  - [ ] Tablet: also a `MenuButton` on the right edge
-  - [ ] Mobile: Logo and `MenuButton` only (the rule and name are hidden)
-  - [ ] Uses the `<header>` landmark
-- [ ] **3.3 `NavIcon`** (brand icon tile)
-  - [ ] Square tile with a centered SVG; sizes 64 / 48 / 36 / 24px
-  - [ ] States: inactive (gray tile, gray glyph) and active (brand color tile, e.g. Mobi orange)
-- [ ] **3.4 `NavItem`**
-  - [ ] Props: `label`, `href` (a section hash), `icon?`, `size: 'lg' | 'md' | 'sm'`; active state comes from `aria-current`, set by the section navigation script
-  - [ ] States: default (gray), hover and focus (darker or black, define with the design), active (black, colored icon)
-  - [ ] Active "About" gets a yellow superscript asterisk (`About*`); decide whether every active item gets one or only About
-  - [ ] Color and icon changes animate smoothly as the active section changes while scrolling
-- [ ] **3.5 `SiteNav`** (vertical, desktop sidebar and menu overlay)
-  - [ ] Two groups: **Work** (Mobi, Valdera, Client Work, with icons) and **Sections** (Education, Projects, About, text only), with a larger gap between the groups
-  - [ ] Nav data lives in one typed config (`src/config/nav.ts`) shared by `SiteNav`, `NavStrip` and `MenuOverlay`
-  - [ ] Uses the `<nav aria-label="Main">` landmark
-- [ ] **3.6 `NavStrip`** (horizontal, tablet/mobile)
-  - [ ] One row with both groups, overflowing horizontally (`overflow-x: auto`, hidden scrollbar, scroll snap)
-  - [x] When the active section changes, scroll the strip so the active item is at the left edge, in line with the content (`src/scripts/navStrip.ts`, done with the stand-in strip). It moves only on a change, not while the page scrolls; the hero returns it to the start. Space after the last item lets About reach the edge too
-  - [ ] ↩ "return" button shown next to the active item when it isn't the first; clicking it smooth-scrolls the strip back to the start (`scrollTo({ left: 0 })`, instant when `prefers-reduced-motion` is set)
-  - [ ] Give the ↩ button an `aria-label` such as "Scroll navigation to start"
-  - [ ] Large size while it sits at the bottom of the hero, small size once it sticks under the header (Figma shows both)
-  - [ ] Keep it keyboard reachable; the links stay normal `<a>` elements
-- [ ] **3.7 `MenuButton`** (React island)
-  - [ ] Hamburger icon that becomes a close (×) icon; 64px on tablet, 36px on mobile
-  - [ ] `aria-expanded`, `aria-controls`, and a label that says what it does ("Open menu" / "Close menu")
-- [ ] **3.8 `MenuOverlay`** (React island, `client:load` or `client:idle`)
-  - [ ] Full-screen white panel with a `backdrop-filter: blur()` layer over the page
-  - [ ] Shows `SiteNav` at the large size on tablet and the medium size on mobile, with the close button top-right
-  - [ ] Built on the native `<dialog>` element (`showModal()`) for the focus trap, Esc to close, and inert background
-  - [ ] Lock body scroll while open and return focus to `MenuButton` on close
-  - [ ] Picking an item closes the overlay, then runs the fade-and-jump to that section
-  - [ ] Open/close animation (fade and blur) that respects `prefers-reduced-motion`
-  - [ ] Only rendered or reachable below the desktop breakpoint
-- [ ] **3.9 `Asterisk`**
-  - [ ] `variant="inline"`: small yellow superscript glyph after a word ("Full\*", "About\*")
-  - [ ] `variant="decorative"`: large faded-yellow `*` glyph (Inter Medium Italic, 256/512/1024px) placed behind content (Hero rows, About portrait); `aria-hidden`, `pointer-events: none`
-  - [ ] Props for size and position; z-index set so it sits behind the text
-- [ ] **3.10 `TextLink` / `ExternalLink`**
-  - [ ] Icon (↗ box arrow) plus underlined label, used for "mobi.ai" and "Resume"
-  - [ ] External links get `target="_blank" rel="noopener noreferrer"` and hidden text saying they open in a new tab
-  - [ ] Hover and focus states
-- [ ] **3.11 `Tag` / `TagList`**
-  - [ ] Pill chip: label plus optional tech icon (React, Next.js)
-  - [ ] `TagList` wraps with consistent gaps; rendered as `<ul>`
-- [ ] **3.12 `Section`**: wrapper for each page section (`<section id aria-labelledby>`), with the heading that names it and consistent spacing between sections
+All in `src/components/`, styled with CSS modules (`*.module.css`). Static parts are Astro components; the menu is the only React island.
+
+- [x] **3.1 `Logo`**: the "V/" mark, 64×38 (desktop, tablet) and 47×28 (mobile); `size` prop (`lg`, `sm`, `responsive`). Decorative; the header link around it carries the name
+- [x] **3.2 `SiteHeader`**
+  - [x] Logo, 64px rule and "Winston Liao" in one link to the top of the page
+  - [x] Tablet and mobile: menu button on the right edge; hidden on desktop
+  - [x] Mobile: the rule is hidden and the name is visually hidden (still read by screen readers)
+  - [x] `<header>` landmark
+- [x] **3.3 `NavIcon`** (brand tile)
+  - [x] Square tile with a centered icon; size comes from the parent (`--nav-tile`: 64 / 48 / 36 / 24px)
+  - [x] Inactive: grayscale at 50% opacity. Active: full brand color. Follows the link's `aria-current`, or the `active` prop
+  - Note: Figma uses a luminosity blend for inactive tiles; `grayscale()` looks the same on the white page and can animate (token `--tile-inactive-filter`)
+- [x] **3.4 `NavItem`**
+  - [x] Props: `item` (from `src/config/nav.ts`). The tile shows for work items. Size comes from the parent through `--nav-*` custom properties instead of a size prop, since the strip changes size as the page scrolls
+  - [x] States: default (50% black), hover (75% black, new token `--color-text-hover`; Figma has no hover state), active (black, colored tile)
+  - [x] Active text-only items (Education, Projects, About) get the yellow asterisk; work items get their colored tile instead (Figma shows "Mobi" active with no asterisk)
+  - [x] Color and tile changes animate (250ms)
+- [x] **3.5 `SiteNav`** (vertical)
+  - [x] Work group and sections group: 8px between items, 80px between groups
+  - [x] `variant="sidebar"` (desktop) and `variant="overlay"` (menu: the same size on tablet; 36px labels and tiles with 36px between groups on mobile)
+  - [x] `<nav>` landmark, labeled "Main" (sidebar) or "Menu" (overlay)
+- [x] **3.6 `NavStrip`** (horizontal, tablet/mobile)
+  - [x] One row with both groups, scrolling sideways with a hidden scrollbar. No scroll snap: it would fight the script that aligns the active item
+  - [x] The strip spans the full width; its first item starts in line with the content (start padding that scrolls away), so the item before the active one stays visible on the left
+  - [x] When the active section changes, scroll the strip so the active item is in line with the content (`src/scripts/navStrip.ts`). It moves only on a change, not while the page scrolls; the hero returns it to the start. Space after the last item lets About reach the edge too
+  - [x] ↩ button at the end of the strip, after About, shown whenever the strip isn't at its start; it smooth-scrolls the strip back (instant with reduced motion)
+  - [x] The ↩ button is labeled "Scroll navigation to start"
+  - [x] Large size at the bottom of the hero, small size once it sticks under the header. The large size is drawn by scaling the list 2× (Figma's large size is about twice the small one), so the strip's layout height never changes and the page doesn't jump
+  - [x] Links stay normal `<a>` elements in the tab order
+- [x] **3.7 `MenuButton`** (in `Menu.tsx`, React island hydrated only below the desktop breakpoint with `client:media`)
+  - [x] Hamburger button, 64px on tablet and 36px on mobile; the overlay's × button sits in the same spot
+  - [x] `aria-expanded`, `aria-controls` and the label "Open menu"; the × is labeled "Close menu"
+- [x] **3.8 `MenuOverlay`** (in `Menu.tsx`)
+  - [x] Full-screen white panel (80% opacity) with a 24px backdrop blur over the page. Figma's exact overlay values couldn't be read (Figma's MCP rate limit was reached), so these are estimates to check
+  - [x] Shows `SiteNav` (`overlay` variant) at (128, 256) on tablet and (36, 128) on mobile, as in Figma
+  - [x] Native `<dialog>` with `showModal()`: focus trap, Esc to close, inert page behind
+  - [x] Page scroll locked while open; focus goes back to the menu button on close
+  - [x] Picking an item closes the overlay, then runs the fade-and-jump to that section
+  - [x] Fades and blurs in and out (`@starting-style`; browsers without it open without the animation); reduced motion turns the animation off
+  - [x] Only reachable below the desktop breakpoint; it closes if the window grows to desktop
+- [x] **3.9 `Asterisk`**
+  - [x] `variant="inline"`: yellow "*" at the surrounding text size (the "About*" nav item uses the same style through CSS)
+  - [x] `variant="decorative"`: faded-yellow Inter Medium Italic "*" at 256 / 512 / 1024px (`size` sm / md / lg), positioned by the parent with `class` or `style`; `aria-hidden`, no pointer events, behind the content
+- [x] **3.10 `ExternalLink`**
+  - [x] Box-arrow icon plus underlined label; `iconPosition` `end` ("mobi.ai ↗") or `start` (Resume)
+  - [x] Opens in a new tab (`rel="noopener noreferrer"`) and says so in hidden text
+  - [x] Hover: the underline fades out
+- [x] **3.11 `Tag` / `TagList`**
+  - [x] Pill chip with a label and an optional React or Next.js icon
+  - [x] `TagList` is a wrapping `<ul>` with an optional accessible name
+- [x] **3.12 `Section`**: `<section id data-section aria-labelledby>`; `title` renders the h2, or `labelledby` points at a heading in the slot. Spacing and landing positions stay in SiteLayout
 
 ## 4. Hero section
 

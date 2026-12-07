@@ -1,0 +1,25 @@
+.inline {
+  color: var(--color-accent);
+}
+
+.decorative {
+  position: absolute;
+  z-index: var(--z-decoration);
+  color: var(--color-accent-faded);
+  font-style: italic;
+  line-height: 0.5; /* keeps the box close to the glyph, which sits high in the em box */
+  pointer-events: none;
+  user-select: none;
+}
+
+.sm {
+  font-size: var(--size-asterisk-sm);
+}
+
+.md {
+  font-size: var(--size-asterisk-md);
+}
+
+.lg {
+  font-size: var(--size-asterisk-lg);
+}

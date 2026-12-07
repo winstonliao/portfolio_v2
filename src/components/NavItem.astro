@@ -1,0 +1,36 @@
+---
+/**
+ * One nav link: a brand tile (work items) and the label.
+ *
+ * States: default (gray), hover (darker gray), active (black). Active comes from
+ * aria-current, which the section navigation script sets on every link to the section in
+ * view, so the same item is active in the sidebar, the strip and the menu overlay. Active
+ * text-only items (Education, Projects, About) get a yellow asterisk; work items get their
+ * colored tile instead, as in Figma.
+ *
+ * Size comes from the parent through custom properties:
+ *   --nav-text         label size
+ *   --nav-label-gap    space between tile and label
+ *   --nav-tile, --nav-tile-pad   tile size and padding (see NavIcon)
+ */
+import { sectionHref, type SectionNavItem, type WorkNavItem } from '@config/nav';
+import NavIcon from './NavIcon.astro';
+import styles from './NavItem.module.css';
+
+interface Props {
+  item: WorkNavItem | SectionNavItem;
+  class?: string;
+}
+
+const { item, class: className } = Astro.props;
+const work = 'brandColor' in item ? item : undefined;
+---
+
+<a
+  class:list={[styles.item, !work && styles.textOnly, className]}
+  href={sectionHref(item.id)}
+  data-nav-link
+>
+  {work && <NavIcon id={work.id} color={work.brandColor} />}
+  <span class={styles.label}>{item.label}</span>
+</a>

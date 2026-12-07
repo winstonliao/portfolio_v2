@@ -1,0 +1,35 @@
+---
+/**
+ * A section of the single page. Marks it for the section navigation script and names it
+ * by its heading.
+ *
+ * Give `title` to render a standard h2, or `labelledby` with the id of a heading in the slot.
+ * Spacing between sections and the jump landing position come from SiteLayout.
+ */
+import styles from './Section.module.css';
+
+interface Props {
+  /** Element id; must match the nav item id in src/config/nav.ts */
+  id: string;
+  title?: string;
+  labelledby?: string;
+  class?: string;
+}
+
+const { id, title, labelledby, class: className } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<section
+  id={id}
+  class:list={[styles.section, className]}
+  aria-labelledby={labelledby ?? (title ? titleId : undefined)}
+  data-section
+>
+  {title && (
+    <h2 id={titleId} class={styles.title}>
+      {title}
+    </h2>
+  )}
+  <slot />
+</section>

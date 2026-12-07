@@ -1,0 +1,71 @@
+.button,
+.close {
+  display: grid;
+  place-items: center;
+  inline-size: var(--icon-button);
+  block-size: var(--icon-button);
+  color: var(--color-text);
+}
+
+.button :global(svg),
+.close :global(svg) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Full-screen white panel over a blurred page. Fades and blurs in and out. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 16rem 8rem 4rem; /* tablet: nav at (128, 256) as in Figma */
+  border: 0;
+  overflow-y: auto;
+  background: rgb(255 255 255 / 80%);
+  color: var(--color-text);
+  backdrop-filter: blur(1.5rem);
+  opacity: 0;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    backdrop-filter var(--duration-base) var(--ease-out),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.overlay[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .overlay[open] {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+}
+
+/* The dialog covers the page itself, so the native backdrop stays clear */
+.overlay::backdrop {
+  background: transparent;
+}
+
+/* Same spot as the menu button it replaces */
+.close {
+  position: absolute;
+  inset-block-start: var(--layout-page-block-start);
+  inset-inline-end: var(--layout-page-inline);
+}
+
+@media (max-width: 767px) {
+  .overlay {
+    padding: 8rem var(--layout-page-inline) var(--space-36); /* nav at (36, 128) */
+  }
+}
+
+/* Lock page scrolling while the menu is open */
+:global(html[data-menu-open]) {
+  overflow: hidden;
+}

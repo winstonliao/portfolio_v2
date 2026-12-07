@@ -16,6 +16,7 @@
   --color-bg: #fff;
   --color-text: #000;
   --color-text-muted: rgb(0 0 0 / 50%); /* inactive nav items */
+  --color-text-hover: rgb(0 0 0 / 75%); /* nav items on hover (not in Figma) */
   --color-accent: #ffc400; /* asterisks, name in the About greeting */
   --color-accent-faded: rgb(255 196 0 / 25%); /* large decorative asterisk */
   --color-chip-bg: #f2f2f2;
@@ -26,8 +27,9 @@
   --color-brand-valdera: #deff59;
   --color-brand-client-work: #e43a14;
 
-  /* Inactive brand tiles are desaturated and faded */
-  --tile-inactive-blend: luminosity;
+  /* Inactive brand tiles are desaturated and faded. Figma uses a luminosity blend; on the
+     white page grayscale() looks the same and, unlike a blend mode, can animate. */
+  --tile-inactive-filter: grayscale(1);
   --tile-inactive-opacity: 0.5;
 
   /* ---------- Typography ---------- */

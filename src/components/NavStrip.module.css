@@ -1,0 +1,103 @@
+/*
+ * Small size (stuck under the header), from Figma:
+ *   tablet  36px labels and tiles, 24px between items, 80px between groups, 32px ↩
+ *   mobile  24px labels and tiles, 16px between items, 64px between groups, 24px ↩
+ * The large size at the bottom of the hero is twice that (72 / 48px in Figma), drawn by
+ * scaling the list so the strip's layout height never changes while the page scrolls.
+ */
+.strip {
+  --nav-text: var(--size-36);
+  --nav-tile: 2.25rem;
+  --nav-tile-pad: var(--space-6);
+  --nav-label-gap: var(--space-12);
+  --strip-item-gap: var(--space-24);
+  --strip-group-gap: var(--space-80);
+  --strip-return-size: 2rem;
+  --strip-hero-scale: 2;
+  /* Where the first item starts and where the active item is kept; set by the layout */
+  --strip-inset: 0px;
+
+  /* The scaled list runs off the right edge; clip it there without blocking it upward */
+  overflow-x: clip;
+}
+
+@media (max-width: 767px) {
+  .strip {
+    --nav-text: var(--size-24);
+    --nav-tile: 1.5rem;
+    --nav-tile-pad: var(--space-4);
+    --nav-label-gap: var(--space-8);
+    --strip-item-gap: var(--space-16);
+    --strip-group-gap: var(--space-64);
+    --strip-return-size: 1.5rem;
+  }
+}
+
+.list {
+  position: relative; /* offset parent for navStrip.ts measurements */
+  display: flex;
+  align-items: center;
+  gap: var(--strip-item-gap);
+  block-size: var(--layout-strip-height);
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Scale from the first item's start, so the hero size keeps it in line with the content */
+  transform-origin: var(--strip-inset) bottom;
+}
+
+/* Scrolls away with the items, so the item before the active one shows in this space.
+   (Two classes, to win over the global list reset, ul[role='list'] { padding: 0 }.) */
+.strip .list {
+  padding-inline-start: var(--strip-inset);
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Large size while the strip sits at the bottom of the hero */
+.strip:not([data-stuck]) .list {
+  transform: scale(var(--strip-hero-scale));
+}
+
+/* Animate the size change only after the first measurement, so a page opened mid-way
+   doesn't shrink the strip on load */
+.strip[data-ready] .list {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* Room after the last item so it can scroll to the left edge (width set by navStrip.ts) */
+.list::after {
+  content: '';
+  flex: 0 0 var(--strip-end-space, 0px);
+}
+
+.item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--strip-item-gap);
+}
+
+.groupStart {
+  margin-inline-start: calc(var(--strip-group-gap) - var(--strip-item-gap));
+}
+
+/* Hidden (but keeping its space, so the list's width doesn't change) while the list is at
+   its start, where it would do nothing */
+.return {
+  flex: none;
+  visibility: hidden;
+  inline-size: var(--strip-return-size);
+  block-size: var(--strip-return-size);
+  color: var(--color-text);
+}
+
+.return svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.list:not([data-at-start]) .return {
+  visibility: visible;
+}

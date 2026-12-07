@@ -1,0 +1,36 @@
+---
+/**
+ * Square brand tile with a centered icon, for the work nav items.
+ *
+ * Inactive: desaturated and faded. Active: full brand color. Inside a nav link the state
+ * follows the link's aria-current (set by the section navigation script); `active` forces it
+ * for static use, such as the styleguide.
+ *
+ * Size comes from the parent: --nav-tile (64 / 48 / 36 / 24px) and --nav-tile-pad.
+ */
+import type { WorkNavId } from '@config/nav';
+import ClientWork from '@assets/icons/client-work.svg';
+import Mobi from '@assets/icons/mobi.svg';
+import Valdera from '@assets/icons/valdera.svg';
+import styles from './NavIcon.module.css';
+
+interface Props {
+  id: WorkNavId;
+  /** CSS color for the tile, e.g. var(--color-brand-mobi) */
+  color: string;
+  active?: boolean;
+}
+
+const icons = { mobi: Mobi, valdera: Valdera, 'client-work': ClientWork } as const;
+
+const { id, color, active = false } = Astro.props;
+const Icon = icons[id];
+---
+
+<span
+  class:list={[styles.tile, active && styles.active]}
+  style={`--tile-color: ${color}`}
+  aria-hidden="true"
+>
+  <Icon class={styles.icon} />
+</span>

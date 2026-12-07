@@ -1,0 +1,19 @@
+/* Figma (mobile): 16px label, 12px side padding, 36px tall, icon 4px after the label */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0.53em 0.75em;
+  border-radius: var(--radius-pill);
+  background: var(--color-chip-bg);
+  color: var(--color-chip-text);
+  font-size: var(--text-chip);
+  line-height: var(--leading-normal);
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  inline-size: auto;
+  block-size: 1em;
+}

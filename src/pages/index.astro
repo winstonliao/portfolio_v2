@@ -5,6 +5,7 @@
  * Tasks 4 (hero), 5 (work), 6 (about) and 7 (education, projects).
  */
 import SiteLayout from '@layouts/SiteLayout.astro';
+import Section from '@components/Section.astro';
 import { HERO_ID, sectionNav, workNav } from '@config/nav';
 
 const placeholderText =
@@ -14,30 +15,23 @@ const underConstruction = new Set(['education', 'projects']);
 ---
 
 <SiteLayout>
-  <section id={HERO_ID} data-section aria-labelledby="hero-title" slot="hero">
+  <Section id={HERO_ID} labelledby="hero-title" slot="hero">
     <h1 id="hero-title" class="hero-title">
       Full Stack Engineer
     </h1>
     <p class="hero-tagline">Zero to Product</p>
-  </section>
+  </Section>
 
   {workNav.map((item) => (
-    <section id={item.id} data-section aria-labelledby={`${item.id}-title`}>
-      <div class="placeholder-image" />
-      <h2 id={`${item.id}-title`} class="section-title">
-        {item.label}
-      </h2>
+    <Section id={item.id} title={item.label}>
       <p>{placeholderText}</p>
-    </section>
+    </Section>
   ))}
 
   {sectionNav.map((item) => (
-    <section id={item.id} data-section aria-labelledby={`${item.id}-title`}>
-      <h2 id={`${item.id}-title`} class="section-title">
-        {item.label}
-      </h2>
+    <Section id={item.id} title={item.label}>
       <p>{underConstruction.has(item.id) ? 'Under construction' : placeholderText}</p>
-    </section>
+    </Section>
   ))}
 </SiteLayout>
 
@@ -51,16 +45,5 @@ const underConstruction = new Set(['education', 'projects']);
     margin-block-start: var(--space-48);
     font-size: var(--text-tagline);
     font-style: italic;
-  }
-
-  .section-title {
-    margin-block: var(--space-48) var(--space-18);
-    font-size: var(--text-work-title);
-  }
-
-  .placeholder-image {
-    aspect-ratio: 720 / 445;
-    border-radius: var(--radius-photo);
-    background: var(--color-chip-bg);
   }
 </style>

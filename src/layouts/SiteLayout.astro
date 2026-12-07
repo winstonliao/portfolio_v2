@@ -11,16 +11,14 @@
  * navigation script (src/scripts/sectionNav.ts) tracks which one is in view and handles
  * nav clicks (fade out, jump, fade in).
  *
- * The header and the two navs below are minimal stand-ins; Task 3 replaces them with
- * SiteHeader, SiteNav, NavStrip and MenuOverlay.
+ * The menu button and overlay live in SiteHeader (tablet and mobile only).
  */
 import BaseLayout, { type Props as BaseProps } from './BaseLayout.astro';
-import Logo from '@assets/icons/logo.svg';
-import { HERO_ID, sectionHref, sectionNav, workNav } from '@config/nav';
+import NavStrip from '@components/NavStrip.astro';
+import SiteHeader from '@components/SiteHeader.astro';
+import SiteNav from '@components/SiteNav.astro';
 
 export type Props = BaseProps;
-
-const navItems = [...workNav, ...sectionNav];
 ---
 
 <BaseLayout {...Astro.props}>
@@ -30,45 +28,13 @@ const navItems = [...workNav, ...sectionNav];
 
   <div class="page">
     <div class="rail">
-      <header class="header">
-        <!-- Stand-in for SiteHeader (Task 3.2) -->
-        <a class="home" href={sectionHref(HERO_ID)} data-nav-link>
-          <Logo class="logo" aria-hidden="true" />
-          <span class="rule" aria-hidden="true"></span>
-          <span class="name">Winston Liao</span>
-        </a>
-      </header>
-
-      <nav class="sidebar" aria-label="Main">
-        <!-- Stand-in for SiteNav (Task 3.5) -->
-        <ul role="list">
-          {navItems.map((item) => (
-            <li>
-              <a href={sectionHref(item.id)} data-nav-link>
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <SiteHeader class="header" />
+      <SiteNav variant="sidebar" class="sidebar" />
     </div>
 
     <main id="main" class="main" tabindex="-1" data-section-container>
       <slot name="hero" />
-
-      <nav class="strip" aria-label="Main">
-        <!-- Stand-in for NavStrip (Task 3.6) -->
-        <ul role="list" data-nav-strip>
-          {navItems.map((item) => (
-            <li>
-              <a href={sectionHref(item.id)} data-nav-link>
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
+      <NavStrip class="strip" />
       <slot />
     </main>
   </div>
@@ -103,11 +69,8 @@ const navItems = [...workNav, ...sectionNav];
     outline: none;
   }
 
-  .header {
-    display: flex;
-    align-items: center;
-    block-size: var(--layout-header-height);
-  }
+  /* The header, sidebar and strip are components: the class passed to them doesn't carry this
+     file's style scope, so they're styled through their scoped parents with :global(). */
 
   /* ---------- Sections ---------- */
   .main :global([data-section]) {
@@ -157,11 +120,11 @@ const navItems = [...workNav, ...sectionNav];
       scrollbar-width: none;
     }
 
-    .header {
+    .rail :global(.header) {
       margin-block-end: var(--layout-header-gap);
     }
 
-    .sidebar {
+    .rail :global(.sidebar) {
       margin-inline-start: var(--layout-content-offset);
       padding-block-end: var(--space-48);
     }
@@ -177,7 +140,7 @@ const navItems = [...workNav, ...sectionNav];
       min-block-size: calc(100svh - var(--layout-sticky-top));
     }
 
-    .strip {
+    .main :global(.strip) {
       display: none;
     }
   }
@@ -201,7 +164,7 @@ const navItems = [...workNav, ...sectionNav];
       background: var(--color-bg);
     }
 
-    .sidebar {
+    .rail :global(.sidebar) {
       display: none;
     }
 
@@ -220,88 +183,24 @@ const navItems = [...workNav, ...sectionNav];
     .main :global([data-section]:first-child) {
       display: grid;
       align-content: center;
+      /* Room for the strip's large size, which reaches up into the hero */
+      padding-block-end: var(--layout-strip-height);
       min-block-size: calc(
         100svh - var(--layout-sticky-top) - var(--layout-strip-height) - var(--layout-strip-gap)
       );
     }
 
-    /* Starts below the hero, then sticks under the header. Runs off the right edge. */
-    .strip {
+    /* Starts below the hero, then sticks under the header. Spans the full width so items
+       scrolled past stay visible on the left; its first item starts in line with the content. */
+    .main :global(.strip) {
+      --strip-inset: var(--content-inset);
+
       position: sticky;
       inset-block-start: var(--layout-sticky-top);
       z-index: var(--z-header);
       margin-block-start: 0;
-      margin-inline-start: var(--content-inset);
       padding-block-end: var(--layout-strip-gap);
       background: var(--color-bg);
     }
-  }
-
-  /* ---------- Stand-in header and nav styling (replaced in Task 3) ---------- */
-  .home {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-24);
-    font-size: var(--text-site-name);
-  }
-
-  .logo {
-    width: 4rem;
-    height: auto;
-  }
-
-  .rule {
-    width: 4rem;
-    border-block-start: 1px solid currentColor;
-  }
-
-  @media (max-width: 767px) {
-    .logo {
-      width: 2.95rem; /* 47px */
-    }
-    .rule,
-    .name {
-      display: none;
-    }
-  }
-
-  .sidebar ul {
-    display: grid;
-    gap: var(--space-8);
-    font-size: var(--text-nav);
-  }
-
-  .strip ul {
-    display: flex;
-    align-items: center;
-    gap: var(--space-24);
-    block-size: var(--layout-strip-height);
-    overflow-x: auto;
-    scrollbar-width: none;
-    font-size: var(--size-36);
-    white-space: nowrap;
-  }
-
-  /* Room after the last item so it can scroll to the left edge (width set by navStrip.ts) */
-  .strip ul::after {
-    content: '';
-    flex: 0 0 var(--strip-end-space, 0px);
-  }
-
-  @media (max-width: 767px) {
-    .strip ul {
-      font-size: var(--size-24);
-    }
-  }
-
-  .sidebar a,
-  .strip a {
-    color: var(--color-text-muted);
-    transition: color var(--duration-fast) var(--ease-out);
-  }
-
-  .sidebar a[aria-current],
-  .strip a[aria-current] {
-    color: var(--color-text);
   }
 </style>

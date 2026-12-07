@@ -1,0 +1,10 @@
+.section {
+  position: relative;
+  isolation: isolate; /* keeps decorative asterisks behind this section's content only */
+}
+
+.title {
+  margin-block-end: var(--space-18);
+  font-size: var(--text-work-title);
+  line-height: var(--leading-normal);
+}

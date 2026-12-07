@@ -1,0 +1,28 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--text-link);
+  line-height: var(--leading-normal);
+}
+
+.end .icon {
+  order: 1;
+}
+
+.icon {
+  flex: none;
+  inline-size: var(--icon-link);
+  block-size: var(--icon-link);
+}
+
+.label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.link:hover .label {
+  text-decoration-color: transparent;
+}

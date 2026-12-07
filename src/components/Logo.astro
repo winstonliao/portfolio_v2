@@ -1,0 +1,18 @@
+---
+/**
+ * The "V/" mark. Decorative here: the link around it (SiteHeader) carries the name.
+ * Sizes from Figma: 64×38 (desktop, tablet) and 47×28 (mobile). `responsive` switches
+ * between them at the mobile breakpoint.
+ */
+import LogoSvg from '@assets/icons/logo.svg';
+import styles from './Logo.module.css';
+
+interface Props {
+  size?: 'lg' | 'sm' | 'responsive';
+  class?: string;
+}
+
+const { size = 'responsive', class: className } = Astro.props;
+---
+
+<LogoSvg class:list={[styles.logo, styles[size], className]} aria-hidden="true" />

@@ -1,0 +1,25 @@
+---
+/**
+ * Pill chip for a technology: label plus an optional icon. Use inside TagList.
+ */
+import NextJs from '@assets/icons/nextjs.svg';
+import ReactIcon from '@assets/icons/react.svg';
+import styles from './Tag.module.css';
+
+export type TagIcon = 'react' | 'nextjs';
+
+interface Props {
+  label: string;
+  icon?: TagIcon;
+}
+
+const icons = { react: ReactIcon, nextjs: NextJs } as const;
+
+const { label, icon } = Astro.props;
+const Icon = icon ? icons[icon] : undefined;
+---
+
+<span class={styles.tag}>
+  {label}
+  {Icon && <Icon class={styles.icon} aria-hidden="true" />}
+</span>

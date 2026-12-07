@@ -1,0 +1,37 @@
+---
+/**
+ * Vertical nav with two groups: Work (with brand tiles) and the other sections.
+ *
+ *   sidebar   desktop rail (72px labels, 64px tiles)
+ *   overlay   inside the menu overlay: the sidebar size on tablet, 36px on mobile
+ */
+import { sectionNav, workNav } from '@config/nav';
+import NavItem from './NavItem.astro';
+import styles from './SiteNav.module.css';
+
+interface Props {
+  variant: 'sidebar' | 'overlay';
+  /** Accessible name of the nav landmark */
+  label?: string;
+  class?: string;
+}
+
+const { variant, label = 'Main', class: className } = Astro.props;
+---
+
+<nav class:list={[styles.nav, styles[variant], className]} aria-label={label}>
+  <ul class={styles.group} role="list">
+    {workNav.map((item) => (
+      <li>
+        <NavItem item={item} />
+      </li>
+    ))}
+  </ul>
+  <ul class={styles.group} role="list">
+    {sectionNav.map((item) => (
+      <li>
+        <NavItem item={item} />
+      </li>
+    ))}
+  </ul>
+</nav>

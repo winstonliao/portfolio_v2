@@ -1,0 +1,29 @@
+---
+/**
+ * Wrapping list of Tags.
+ */
+import Tag, { type TagIcon } from './Tag.astro';
+import styles from './TagList.module.css';
+
+export interface TagData {
+  label: string;
+  icon?: TagIcon;
+}
+
+interface Props {
+  tags: readonly TagData[];
+  /** Accessible name for the list, e.g. "Technologies" */
+  label?: string;
+  class?: string;
+}
+
+const { tags, label, class: className } = Astro.props;
+---
+
+<ul class:list={[styles.list, className]} role="list" aria-label={label}>
+  {tags.map((tag) => (
+    <li>
+      <Tag {...tag} />
+    </li>
+  ))}
+</ul>
