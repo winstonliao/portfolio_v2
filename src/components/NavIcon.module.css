@@ -19,8 +19,10 @@
   block-size: 100%;
 }
 
-:global(a:hover) > .tile {
-  opacity: 0.75;
+@media (hover: hover) {
+  :global(a:hover) > .tile {
+    opacity: 0.75;
+  }
 }
 
 .active,

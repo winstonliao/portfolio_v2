@@ -9,8 +9,10 @@
   transition: color var(--nav-duration, var(--duration-base)) var(--ease-out);
 }
 
-.item:hover {
-  color: var(--color-text-hover);
+@media (hover: hover) {
+  .item:hover {
+    color: var(--color-text-hover);
+  }
 }
 
 .item[aria-current] {

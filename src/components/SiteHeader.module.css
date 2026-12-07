@@ -15,8 +15,10 @@
 }
 
 /* Hover, like the nav items (not in Figma) */
-.home:hover {
-  color: var(--color-text-hover);
+@media (hover: hover) {
+  .home:hover {
+    color: var(--color-text-hover);
+  }
 }
 
 .rule {

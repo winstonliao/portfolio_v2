@@ -106,14 +106,25 @@ export default function Menu({ children, openIcon, closeIcon }: MenuProps) {
           // focus buttons on click. After a nav pick, the jump then moves focus to the section.
           const button = buttonRef.current;
           if (!button) return;
-          button.focus();
           // iOS browsers show a focus ring on it even when the overlay was closed with a tap.
-          // Hide the ring then, until a key is pressed or focus moves on.
-          if (pointerUsedRef.current) quietFocus(button);
+          // Then ask for focus without a ring (focusVisible, where supported) and also hide
+          // the ring in CSS, until a key is pressed or focus moves on.
+          const tapped = pointerUsedRef.current;
+          if (tapped) quietFocus(button);
+          button.focus({ preventScroll: true, focusVisible: !tapped } as FocusOptions);
           pointerUsedRef.current = false;
         }}
       >
-        <button className={styles.close} type="button" aria-label="Close menu" onClick={close}>
+        <button
+          className={styles.close}
+          type="button"
+          aria-label="Close menu"
+          onClick={(event) => {
+            // detail counts taps and clicks; it's 0 when Enter or Space pressed the button
+            pointerUsedRef.current = event.detail > 0;
+            close();
+          }}
+        >
           {closeIcon}
         </button>
         <div className={styles.nav}>{children}</div>

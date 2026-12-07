@@ -97,8 +97,10 @@
   transition: color var(--duration-base) var(--ease-out);
 }
 
-.return:hover {
-  color: var(--color-text-hover);
+@media (hover: hover) {
+  .return:hover {
+    color: var(--color-text-hover);
+  }
 }
 
 .return svg {

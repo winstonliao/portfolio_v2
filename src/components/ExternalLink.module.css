@@ -23,6 +23,8 @@
   transition: text-decoration-color var(--duration-fast) var(--ease-out);
 }
 
-.link:hover .label {
-  text-decoration-color: transparent;
+@media (hover: hover) {
+  .link:hover .label {
+    text-decoration-color: transparent;
+  }
 }

@@ -9,11 +9,14 @@
   inline-size: var(--icon-button);
   block-size: var(--icon-button);
   color: var(--color-text);
+  /* No gray flash on tap in iOS browsers */
+  -webkit-tap-highlight-color: transparent;
   transition: color var(--duration-base) var(--ease-out);
 }
 
 /* Focus returns to the menu button when the overlay closes; after a tap, Menu.tsx marks
    it so iOS browsers don't show a ring for it */
+.button[data-quiet-focus]:focus,
 .button[data-quiet-focus]:focus-visible {
   outline: none;
 }
@@ -23,9 +26,11 @@
 }
 
 /* Hover, like the nav items (not in Figma) */
-.button:hover,
-.close:hover {
-  color: var(--color-text-hover);
+@media (hover: hover) {
+  .button:hover,
+  .close:hover {
+    color: var(--color-text-hover);
+  }
 }
 
 .button :global(svg),

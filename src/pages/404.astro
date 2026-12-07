@@ -47,8 +47,10 @@ const home = withBase('/');
     transition: color var(--duration-base) var(--ease-out);
   }
 
-  .home:hover {
-    color: var(--color-text-hover);
+  @media (hover: hover) {
+    .home:hover {
+      color: var(--color-text-hover);
+    }
   }
 
   /* The hero's type sizes, in the same column width */
@@ -80,8 +82,10 @@ const home = withBase('/');
     transition: text-decoration-color var(--duration-fast) var(--ease-out);
   }
 
-  .link:hover {
-    text-decoration-color: transparent;
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-color: transparent;
+    }
   }
 
   /* Behind the heading, running off to the right */
