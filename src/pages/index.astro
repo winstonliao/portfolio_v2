@@ -2,10 +2,11 @@
 /**
  * The whole site: one page with the hero followed by a section per nav item.
  * Section ids must match src/config/nav.ts. Work sections come from the `work` content
- * collection (src/content/work/); the rest is placeholder until Tasks 6 (about) and
- * 7 (education, projects).
+ * collection (src/content/work/), About from src/content/about/about.md; education and
+ * projects are placeholders until Task 7.
  */
 import SiteLayout from '@layouts/SiteLayout.astro';
+import AboutSection from '@components/AboutSection.astro';
 import Hero from '@components/Hero.astro';
 import Section from '@components/Section.astro';
 import WorkSection from '@components/WorkSection.astro';
@@ -21,10 +22,8 @@ const work = await Promise.all(
   }),
 );
 
-const placeholderText =
-  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
-
-const underConstruction = new Set(['education', 'projects']);
+const about = await getEntry('about', 'about');
+if (!about) throw new Error('Missing src/content/about/about.md');
 ---
 
 <SiteLayout>
@@ -34,9 +33,13 @@ const underConstruction = new Set(['education', 'projects']);
     <WorkSection item={item} entry={entry} />
   ))}
 
-  {sectionNav.map((item) => (
-    <Section id={item.id} title={item.label}>
-      <p>{underConstruction.has(item.id) ? 'Under construction' : placeholderText}</p>
-    </Section>
-  ))}
+  {sectionNav.map((item) =>
+    item.id === 'about' ? (
+      <AboutSection id={item.id} entry={about} />
+    ) : (
+      <Section id={item.id} title={item.label}>
+        <p>Under construction</p>
+      </Section>
+    ),
+  )}
 </SiteLayout>

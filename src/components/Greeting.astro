@@ -1,0 +1,18 @@
+---
+/**
+ * The About heading: "Hey! I'm Winston Liao", with "Hey!" in italic and the name in the
+ * accent color (--color-accent).
+ */
+import styles from './Greeting.module.css';
+
+interface Props {
+  id?: string;
+  name: string;
+}
+
+const { id, name } = Astro.props;
+---
+
+<h2 id={id} class={styles.greeting}>
+  <em>Hey!</em> I’m <span class={styles.name}>{name}</span>
+</h2>

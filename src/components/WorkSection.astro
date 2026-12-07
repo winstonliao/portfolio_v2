@@ -8,7 +8,7 @@ import type { WorkNavItem } from '@config/nav';
 import ProjectPreview from './ProjectPreview.astro';
 import Section from './Section.astro';
 import TagList from './TagList.astro';
-import WorkDescription from './WorkDescription.astro';
+import Prose from './Prose.astro';
 import WorkMeta from './WorkMeta.astro';
 import styles from './WorkSection.module.css';
 
@@ -36,9 +36,9 @@ const { Content } = await render(entry);
     />
     <div class={styles.details}>
       {tags.length > 0 && <TagList tags={tags} label="Technologies" />}
-      <WorkDescription>
+      <Prose>
         <Content />
-      </WorkDescription>
+      </Prose>
     </div>
   </div>
 </Section>

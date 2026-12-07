@@ -4,6 +4,8 @@
  * work: one Markdown file per work section in src/content/work/. The file name is the entry
  * id and must match a work nav id in src/config/nav.ts (mobi, valdera, client-work), which
  * also sets the order, label and brand color. The Markdown body is the description.
+ *
+ * about: one file, src/content/about/about.md. The Markdown body is the bio.
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
@@ -32,4 +34,16 @@ const work = defineCollection({
     }),
 });
 
-export const collections = { work };
+const about = defineCollection({
+  loader: glob({ pattern: 'about.md', base: './src/content/about' }),
+  schema: ({ image }) =>
+    z.object({
+      /** Shown in the accent color in the greeting */
+      name: z.string(),
+      portrait: z.object({ image: image(), alt: z.string() }),
+      /** Path of the resume PDF in public/, without a leading slash (the site base is added) */
+      resume: z.string().optional(),
+    }),
+});
+
+export const collections = { work, about };

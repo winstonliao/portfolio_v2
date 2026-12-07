@@ -1,0 +1,9 @@
+/* 48px (28px on mobile, from --text-greeting) */
+.greeting {
+  font-size: var(--text-greeting);
+  line-height: var(--leading-normal);
+}
+
+.name {
+  color: var(--color-accent);
+}

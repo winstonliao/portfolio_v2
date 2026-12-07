@@ -1,0 +1,43 @@
+---
+/**
+ * The About section (Task 6): portrait, greeting, bio and resume link, with the large
+ * decorative asterisk behind them. Content comes from src/content/about/about.md.
+ */
+import { render, type CollectionEntry } from 'astro:content';
+import Asterisk from './Asterisk.astro';
+import ExternalLink from './ExternalLink.astro';
+import Greeting from './Greeting.astro';
+import Portrait from './Portrait.astro';
+import Prose from './Prose.astro';
+import Section from './Section.astro';
+import styles from './AboutSection.module.css';
+
+interface Props {
+  id: string;
+  entry: CollectionEntry<'about'>;
+}
+
+const { id, entry } = Astro.props;
+const { name, portrait, resume } = entry.data;
+const titleId = `${id}-title`;
+const { Content } = await render(entry);
+const resumeHref = resume && `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${resume}`;
+---
+
+<Section id={id} labelledby={titleId}>
+  <div class={styles.about}>
+    <Asterisk variant="decorative" size="lg" class={styles.asterisk} />
+    <Portrait image={portrait.image} alt={portrait.alt} />
+    <div class={styles.intro}>
+      <Greeting id={titleId} name={name} />
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
+    {resumeHref && (
+      <ExternalLink class={styles.resume} href={resumeHref} iconPosition="start">
+        Resume
+      </ExternalLink>
+    )}
+  </div>
+</Section>

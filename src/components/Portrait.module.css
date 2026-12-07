@@ -1,0 +1,14 @@
+.portrait {
+  inline-size: 30rem; /* 480px */
+  max-inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+}
+
+@media (max-width: 767px) {
+  .portrait {
+    inline-size: 15rem; /* 240px */
+  }
+}

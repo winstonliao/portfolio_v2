@@ -1,0 +1,39 @@
+/* Figma: 48px between portrait, greeting + bio, and the resume link; 12px between the
+   greeting and the bio. Positioned so the asterisk can be placed against it. */
+.about {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-48);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-12);
+}
+
+/* Figma's link row is 42px tall around the 32px icon */
+.resume {
+  min-block-size: 2.625rem;
+}
+
+/* Behind the portrait's lower right and the greeting, running off to the right. Its 128px
+   line box starts 272px right of and 337px below the top of the section content. */
+.asterisk {
+  inset-inline-start: 17rem;
+  inset-block-start: 21.0625rem;
+}
+
+@media (max-width: 767px) {
+  /* Smaller icon with the 18px label (--text-link) */
+  .resume {
+    --icon-link: var(--space-24);
+  }
+
+  /* Half size: 143px right, 174px down */
+  .asterisk {
+    font-size: var(--size-asterisk-md);
+    inset-inline-start: 8.9375rem;
+    inset-block-start: 10.875rem;
+  }
+}
