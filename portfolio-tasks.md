@@ -11,7 +11,7 @@
 **Single-page site.** All content lives on one page, in this order: Hero, Mobi, Valdera, Client Work, Education, Projects, About. The behavior is the same at every breakpoint:
 
 - **Scrolling** moves through all the sections without clicking. The nav item for the section in view becomes active; on the hero no item is active.
-- **Clicking a nav item** fades the content out, jumps to that section while it's invisible, and fades it back in. With reduced motion turned on, it jumps without the fade.
+- **Clicking a nav item** fades and blurs the content out, jumps to that section while it's invisible, then fades it back in more slowly as it comes into focus. With reduced motion turned on, it jumps without the fade.
 - **The URL hash** follows the active section (`#mobi`, `#about`), so a link can open the page at a section.
 
 | Part | Desktop | Tablet / Mobile |
@@ -91,7 +91,7 @@ The Figma file shows these as separate screens (Hero, Work, About, Menu Overlay)
   - [x] Scroll tracking: the section whose top passes a line 30% of the way down the area below the sticky header is active; at the bottom of the page the last section is active
   - [x] Sets `aria-current="true"` on every nav link for the active section (sidebar, strip and overlay at once)
   - [x] Updates the URL hash with `history.replaceState` (no history entry per scroll); the hero clears it
-  - [x] Click on a nav link: fade the content out (250ms), jump to the section, fade it in; no fade with reduced motion; focus moves to the section for keyboard and screen reader users
+  - [x] Click on a nav link: fade and blur the content out (250ms), jump to the section, fade it in and bring it into focus (600ms, `--duration-reveal`); no fade with reduced motion; focus moves to the section for keyboard and screen reader users
   - [x] Fires `sectionchange` (active section changed) and `sectionnavigate` (a jump is starting) events for components such as NavStrip and MenuOverlay
   - [x] Opening the page with a hash (`#about`) lands on that section with the right item active
 
@@ -124,7 +124,7 @@ All in `src/components/`, styled with CSS modules (`*.module.css`). Static parts
   - [x] When the active section changes, scroll the strip so the active item is in line with the content (`src/scripts/navStrip.ts`). It moves only on a change, not while the page scrolls; the hero returns it to the start. Space after the last item lets About reach the edge too
   - [x] ↩ button at the end of the strip, after About, shown whenever the strip isn't at its start; it smooth-scrolls the strip back (instant with reduced motion)
   - [x] The ↩ button is labeled "Scroll navigation to start"
-  - [x] Large size at the bottom of the hero, small size once it sticks under the header. The large size is drawn by scaling the list 2× (Figma's large size is about twice the small one), so the strip's layout height never changes and the page doesn't jump. The scale follows the scroll position: it shrinks over the last stretch before the strip sticks (`--strip-scale`, set by `navStrip.ts`), so the large list, which grows upward, never reaches past the header
+  - [x] Large size at the bottom of the hero, small size once it sticks under the header. The large size is drawn by scaling the list 2× (Figma's large size is about twice the small one), so the strip's layout height never changes and the page doesn't jump. The scale follows the scroll position: it shrinks evenly over the last third of the viewport height before the strip sticks (`SHRINK_SHARE`; `--strip-scale`, set by `navStrip.ts`), so the large list, which grows upward, never reaches past the header
   - [x] Links stay normal `<a>` elements in the tab order
 - [x] **3.7 `MenuButton`** (in `Menu.tsx`, React island hydrated only below the desktop breakpoint with `client:media`)
   - [x] Hamburger button, 64px on tablet and 36px on mobile; the overlay's × button sits in the same spot

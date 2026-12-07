@@ -9,8 +9,9 @@
  * - Marks the strip `data-stuck` once it sticks under the header and removes it while it
  *   sits at the bottom of the hero.
  * - Sizes the strip from the scroll position (--strip-scale): large (HERO_SCALE) at the
- *   bottom of the hero, shrinking over the last stretch before it sticks, so the large
- *   list, which grows upward, never reaches past the header's bottom edge; small once stuck.
+ *   bottom of the hero, shrinking evenly over the last SHRINK_SHARE of the viewport's
+ *   height before it sticks; small once stuck. The large list, which grows upward, never
+ *   reaches past the header's bottom edge.
  * - Marks the list `data-at-start` when it's scrolled to the start; the ↩ button at the end
  *   of the list shows otherwise. It goes to the first item's section, like clicking it.
  *
@@ -30,6 +31,9 @@ const GLIDE_MS = 600;
 
 /** The strip's size at the bottom of the hero, relative to its stuck size */
 const HERO_SCALE = 2;
+
+/** How much scrolling the strip shrinks over, as a share of the viewport's height */
+const SHRINK_SHARE = 1 / 4;
 
 export function initNavStrip(): void {
   const foundList = document.querySelector<HTMLElement>('[data-nav-strip]');
@@ -99,8 +103,12 @@ export function initNavStrip(): void {
    * The list is scaled from its bottom edge, so at scale s it reaches (s - 1) × its height
    * above its own top. The strip's top padding sits under the header's bottom padding, so
    * the list's top is level with the header's bottom edge once stuck, and `distance` (how
-   * far the strip still is from sticking) above it before then. Capping the scale at
-   * 1 + distance / height keeps the list's top at or below the header's bottom edge.
+   * far the strip still is from sticking) above it before then.
+   *
+   * The scale falls evenly from HERO_SCALE to 1 over the last `span` of that distance. A
+   * span of at least (HERO_SCALE - 1) × the list's height keeps the list's top at or below
+   * the header's bottom edge. It's no longer than the distance at the top of the page, so
+   * the strip still starts at full size when the hero is short.
    */
   function updateStuck(): void {
     const stickyTop = parseFloat(getComputedStyle(nav).top);
@@ -108,7 +116,17 @@ export function initNavStrip(): void {
     const distance = nav.getBoundingClientRect().top - stickyTop;
     nav.toggleAttribute('data-stuck', distance <= 1);
     const height = list.offsetHeight;
-    const scale = height > 0 ? Math.min(HERO_SCALE, Math.max(1, 1 + distance / height)) : 1;
+    if (height === 0 || distance <= 0) {
+      nav.style.setProperty('--strip-scale', '1');
+      return;
+    }
+    // Until it sticks, the strip moves with the page, so this is its distance at the top
+    const distanceAtTop = distance + window.scrollY;
+    const span = Math.max(
+      (HERO_SCALE - 1) * height,
+      Math.min(window.innerHeight * SHRINK_SHARE, distanceAtTop),
+    );
+    const scale = 1 + (HERO_SCALE - 1) * Math.min(1, distance / span);
     nav.style.setProperty('--strip-scale', String(scale));
   }
 
