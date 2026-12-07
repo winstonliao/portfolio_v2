@@ -2,6 +2,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import { externalLinks } from './src/plugins/externalLinks';
 
@@ -16,7 +17,11 @@ const base = process.env.BASE_PATH || '/';
 export default defineConfig({
   site,
   base,
-  integrations: [react()],
+  // sitemap-index.xml, without the 404 page and the noindex styleguide
+  integrations: [
+    react(),
+    sitemap({ filter: (page) => !/\/(404|styleguide)\/?$/.test(new URL(page).pathname) }),
+  ],
   // Links to other sites in the Markdown content open in a new tab
   markdown: {
     processor: satteri({ hastPlugins: [externalLinks] }),

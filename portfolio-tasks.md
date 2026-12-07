@@ -215,19 +215,25 @@ Positions match the Figma frames at desktop, tablet and mobile (within 1px), bel
 
 ## 8. Quality and launch
 
-- [ ] **8.1 Responsive QA**: compare each section at 1728 / 1024 / 402px with Figma, and check the in-between widths (1280, 768, 375)
-- [ ] **8.2 Accessibility**
-  - [ ] Keyboard pass: sidebar, strip, menu overlay, links, focus after a fade-and-jump
-  - [ ] Screen reader pass: landmarks, section headings, `aria-current`, decorative SVGs hidden
-  - [ ] Color contrast audit: gray inactive nav text (the yellow accent is deferred until you pick a compliant color)
-  - [ ] axe or Lighthouse a11y pass (expect the yellow accent contrast warning until the color is replaced)
-- [ ] **8.3 Performance**
-  - [ ] Ship little JS: the section navigation script, `MenuButton`/`MenuOverlay` and the `NavStrip` scroll logic
-  - [ ] Optimized responsive images (AVIF/WebP), lazy-load images below the hero, font subsetting
-  - [ ] Lighthouse performance ≥ 95 on mobile
-- [ ] **8.4 SEO**: page title and description, OG image, `@astrojs/sitemap`, `robots.txt`
-- [ ] **8.5 Tests (optional)**: Vitest for the section navigation logic; Playwright smoke test for scroll tracking, fade-and-jump and the menu at mobile width
-- [ ] **8.6 Launch**: deploy through the Actions workflow, check the live URL, the base paths and the 404 page
+- [x] **8.1 Responsive QA**: checked at 1728, 1280, 1024, 768 and 375px with no sideways scrolling. Two fixes:
+  - At 1280px the hero heading ran past its column. Its size now also follows the column width (`23.5cqi`)
+  - At 768×1024 the hero didn't fit the first screen. Its gap shrinks to 48px on tablet screens up to 1100px tall
+- [x] **8.2 Accessibility**
+  - [x] Keyboard and screen reader structure: one `h1`, an `h2` naming each section, labelled landmarks, the skip link, `aria-current` on the nav, every control named, decorative SVGs hidden, alt text on images
+  - [x] Contrast: small gray text (under 24px) now uses `--color-text-subtle` (black at 60%, 5.7:1 on white). This covers "Under construction" and the 404 text
+  - [ ] Yellow accent contrast: the only remaining failure, deferred until a compliant color is picked
+  - [x] Lighthouse accessibility: 96, with the yellow accent the only finding
+- [x] **8.3 Performance** (Lighthouse, mobile): performance 99, best practices 100. LCP 2.0s, TBT 0ms, CLS 0
+  - [x] JS: the site script is about 4KB, the menu island 2KB, and the React runtime 212KB, which loads only below 1280px
+  - [x] Images: WebP from `<Image>`, with `widths` and `sizes`, lazy-loaded below the hero
+  - [x] Fonts: two Latin-subset woff2 files, about 25KB each, preloaded
+- [ ] **8.4 SEO**: score 100
+  - [x] Title, description, canonical URL and Open Graph and Twitter tags (in `BaseLayout`)
+  - [x] `@astrojs/sitemap`, linked from the `<head>`. It leaves out the 404 page and the `noindex` styleguide, so it lists only the home page
+  - [x] `robots.txt` (`src/pages/robots.txt.ts`), pointing at the sitemap. Crawlers only read it at a domain's root, so it does nothing on a GitHub Pages project site; it will work on a custom domain
+  - [ ] OG image: none yet. Pages fall back to a `summary` card with no picture; `BaseLayout` already takes an `image` once one is made (1200×630)
+- [ ] **8.5 Tests (optional)**: not started. Vitest for the section navigation logic; a Playwright smoke test for scroll tracking, fade-and-jump and the menu at mobile width
+- [x] **8.6 Launch**: deployed through the Actions workflow. The live URL, base paths, icons and 404 page work. `resume.pdf` returns 404 until it's added (6.4)
 
 ---
 

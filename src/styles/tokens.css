@@ -16,6 +16,9 @@
   --color-bg: #fff;
   --color-text: #000;
   --color-text-muted: rgb(0 0 0 / 50%); /* inactive nav items */
+  --color-text-subtle: rgb(
+    0 0 0 / 60%
+  ); /* secondary text under 24px: 5.7:1 on white (50% is 3.95:1) */
   --color-text-hover: rgb(0 0 0 / 75%); /* nav items on hover (not in Figma) */
   --color-accent: #ffc400; /* asterisks, name in the About greeting */
   --color-accent-faded: rgb(255 196 0 / 25%); /* large decorative asterisk */

@@ -1,7 +1,8 @@
 ---
 /**
  * The About heading: "Hey! I'm Winston Liao", with "Hey!" in italic and the name in the
- * accent color (--color-accent).
+ * accent color (--color-accent). Screen readers hear "About: " first, so the section reads
+ * like the others in a list of headings.
  */
 import styles from './Greeting.module.css';
 
@@ -14,5 +15,6 @@ const { id, name } = Astro.props;
 ---
 
 <h2 id={id} class={styles.greeting}>
+  <span class="visually-hidden">About: </span>
   <em>Hey!</em> I’m <span class={styles.name}>{name}</span>
 </h2>

@@ -2,7 +2,10 @@
    Figma's text box is 400px for three 128px lines, centered: 8px above and below. */
 .heading {
   padding-block: var(--space-8);
-  font-size: var(--text-display);
+  /* "Engineer" is about 4.24 times the font size wide, so 23.5% of the hero's width keeps
+     it inside a narrow column (about 1280-1400px windows, where the column is under 543px).
+     At the design widths the token size is the smaller one and applies. */
+  font-size: min(var(--text-display), 23.5cqi);
   line-height: var(--leading-display);
   text-wrap: nowrap;
 }

@@ -3,6 +3,8 @@
   display: grid;
   gap: var(--space-72);
   max-inline-size: 42.75rem; /* 684px */
+  /* The heading scales with this width when the column is narrower than it needs */
+  container-type: inline-size;
 }
 
 /* Centered on the rows' lower half and overlapping the left edge, as in Figma. Positions are
@@ -17,6 +19,14 @@
   .asterisk {
     inset-inline-start: -9.1875rem; /* 147px */
     inset-block-start: 10rem; /* 160px */
+  }
+}
+
+/* Tablets shorter than Figma's 1366px frame (iPad mini upright is 1024px): the hero and the
+   strip below it must still fit the first screen, so the gaps tighten to the mobile 48px */
+@media (min-width: 768px) and (max-width: 1279px) and (max-height: 1100px) {
+  .hero {
+    gap: var(--space-48);
   }
 }
 
