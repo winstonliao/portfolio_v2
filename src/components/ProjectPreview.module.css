@@ -22,7 +22,7 @@
 .shadow {
   position: absolute;
   inset: 0;
-  filter: drop-shadow(0 3cqi 5cqi rgb(0 0 0 / 50%)) drop-shadow(0 1cqi 1.5cqi rgb(0 0 0 / 25%));
+  filter: drop-shadow(0 3cqi 5cqi rgb(0 0 0 / 25%)) drop-shadow(0 1cqi 1.5cqi rgb(0 0 0 / 10%));
 }
 
 @media (max-width: 767px) {

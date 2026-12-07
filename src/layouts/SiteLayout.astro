@@ -95,9 +95,6 @@ export type Props = BaseProps;
      jumped to the top. */
   .main :global([data-section]:not(:first-child)) {
     min-block-size: calc(100lvh - var(--section-scroll-margin));
-    /* Room above the content once a section lands: keeps the tilted work previews and the
-       About portrait clear of the sticky header, and of the fade under the strip */
-    padding-block-start: var(--space-96);
   }
 
   /* Fade-out step of a nav click; the strip and sidebar stay visible */
@@ -184,6 +181,13 @@ export type Props = BaseProps;
     .main :global([data-section]) {
       max-inline-size: var(--layout-content-width);
       margin-inline: var(--content-inset);
+    }
+
+    /* Room above the content once a section lands, clear of the fade under the strip (it
+       would cover the top of the work previews and the About portrait). Desktop has no
+       strip, so its content starts right at the landing line, as in Figma. */
+    .main :global([data-section]:not(:first-child)) {
+      padding-block-start: var(--space-96);
     }
 
     /* The hero and the strip below it fill the first screen exactly, so nothing past the

@@ -33,7 +33,7 @@ const { company, titleId, title, role, dates, link } = Astro.props;
   </h2>
   {role && <p class={styles.role}>{role}</p>}
   {link && (
-    <ExternalLink class={styles.link} href={link.url} iconPosition="start" iconPositionMobile="end">
+    <ExternalLink class={styles.link} href={link.url}>
       {link.label}
     </ExternalLink>
   )}

@@ -10,16 +10,6 @@
   order: 1;
 }
 
-@media (max-width: 767px) {
-  .startMobile .icon {
-    order: 0;
-  }
-
-  .endMobile .icon {
-    order: 1;
-  }
-}
-
 .icon {
   flex: none;
   inline-size: var(--icon-link);

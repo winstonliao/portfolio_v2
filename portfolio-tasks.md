@@ -184,7 +184,7 @@ Positions match the Figma frames at desktop, tablet and mobile (within 1px).
   - [x] `astro:assets` `<Image>` with `widths` 720 to 2160 and `sizes`, lazy-loaded; the alt text describes the screen
   - [ ] Optional: ease the tilt toward flat on hover or as the section scrolls into view (not done)
   - [x] Compared against the Figma mockup by overlaying it at 50% opacity: the screen's edges line up
-- [x] **5.3 `WorkMeta`**: date range (`<time>`, en dash), `<h2>` title, italic role, `ExternalLink` (icon before the label on desktop and tablet, after it on mobile, as in Figma). The h2 also says the company to screen readers ("Mobi: Staff Software Engineer")
+- [x] **5.3 `WorkMeta`**: date range (`<time>`, en dash), `<h2>` title, italic role, `ExternalLink` (icon after the label at every size). The h2 also says the company to screen readers ("Mobi: Staff Software Engineer")
 - [x] **5.4 `WorkDescription`** (now `Prose`, shared with About): rendered Markdown with prose styles. Mobile body text is 14px (`--text-body`); Figma uses 12px here, which is small to read, so check this choice
 - [x] **5.5 `WorkSection` composition**: Preview → Meta → TagList → Description; 48px between groups, 24px between tags and description (16px on mobile). Tags are 48px pills with 24px labels (36px and 16px on mobile), as in Figma
 
@@ -195,7 +195,7 @@ Positions match the Figma frames at desktop, tablet and mobile (within 1px), bel
 - [x] **6.1 `Portrait`**: 4:3 rounded-corner photo, 480×360 (240×180 on mobile), `<Image>` with `widths` 240 to 960 and `sizes`, lazy-loaded. The image and its alt text are in the content file
 - [x] **6.2 `Greeting`**: `<h2>` "*Hey!* I’m Winston Liao", with "Hey!" in italic and the name in `--color-accent`; 48px (28px on mobile). It names the section
 - [x] **6.3 Bio**: the Markdown body of `src/content/about/about.md` (an `about` collection with `name`, `portrait` and `resume`), shown with `Prose`, the body-copy component shared with the work sections (renamed from `WorkDescription`). The bio is still Figma's lorem ipsum
-- [ ] **6.4 Resume link**: `ExternalLink` (icon first; 24px icon and 18px label on mobile) to `resume.pdf`, with the site base added. **`public/resume.pdf` doesn't exist yet**, so the link is broken until it's added
+- [ ] **6.4 Resume link**: `ExternalLink` (icon after the label; 24px icon and 18px label on mobile) to `resume.pdf`, with the site base added. **`public/resume.pdf` doesn't exist yet**, so the link is broken until it's added
 - [x] **6.5 Composition**: portrait → greeting + bio (12px apart) → resume link, 48px between groups. The 1024px decorative asterisk (512px on mobile) sits behind the portrait's lower right and the greeting, as in Figma
 - [x] The space above section content moved from `WorkSection` to `SiteLayout`, so About (and the placeholder sections) get it too; otherwise the fade under the tablet/mobile strip would cover the top of the portrait
 

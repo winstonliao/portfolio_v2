@@ -2,6 +2,8 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 import react from '@astrojs/react';
+import { satteri } from '@astrojs/markdown-satteri';
+import { externalLinks } from './src/plugins/externalLinks';
 
 // On GitHub Actions, the deploy workflow sets SITE and BASE_PATH from
 // actions/configure-pages, so the right values are used for either a user site
@@ -15,6 +17,10 @@ export default defineConfig({
   site,
   base,
   integrations: [react()],
+  // Links to other sites in the Markdown content open in a new tab
+  markdown: {
+    processor: satteri({ hastPlugins: [externalLinks] }),
+  },
   // Downloaded at build time and served from this site (no third-party requests at runtime).
   // The design uses Inter Medium (500) and Medium Italic only.
   fonts: [

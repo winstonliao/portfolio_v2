@@ -18,12 +18,14 @@
     "validate": "npm run format:check && npm run lint && npm run check && npm run build"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/react": "^7.1.9",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "astro": "^7.4.14",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "satteri": "^0.11.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

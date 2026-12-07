@@ -11,17 +11,14 @@ interface Props {
   href: string;
   /** Icon before or after the label */
   iconPosition?: 'start' | 'end';
-  /** Overrides iconPosition on mobile (the work sections put it first on larger screens only) */
-  iconPositionMobile?: 'start' | 'end';
   class?: string;
 }
 
-const { href, iconPosition = 'end', iconPositionMobile, class: className } = Astro.props;
-const mobileClass = iconPositionMobile && styles[`${iconPositionMobile}Mobile`];
+const { href, iconPosition = 'end', class: className } = Astro.props;
 ---
 
 <a
-  class:list={[styles.link, styles[iconPosition], mobileClass, className]}
+  class:list={[styles.link, styles[iconPosition], className]}
   href={href}
   target="_blank"
   rel="noopener noreferrer"
