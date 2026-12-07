@@ -33,8 +33,9 @@ declare global {
 /** Distance below the section landing line that still counts as "in view", as a share of the
  *  remaining viewport. Smaller values switch later while scrolling down. */
 const ACTIVE_LINE_RATIO = 0.3;
-/** Fallback when the fade's transitionend never arrives (e.g. a hidden tab) */
-const FADE_TIMEOUT_MS = 600;
+/** Fallback when the fade's transitionend never arrives (e.g. a hidden tab). Longer than
+ *  both steps (--duration-base out, --duration-reveal in). */
+const FADE_TIMEOUT_MS = 1000;
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 

@@ -84,7 +84,10 @@ export type Props = BaseProps;
   /* ---------- Sections ---------- */
   .main :global([data-section]) {
     scroll-margin-top: var(--section-scroll-margin);
-    transition: opacity var(--duration-base) var(--ease-out);
+    /* Coming back in after a nav click: a slower fade, coming into focus */
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      filter var(--duration-reveal) var(--ease-out);
   }
 
   /* The minimum space between sections. ~ rather than +, since a component's <script> can
@@ -110,9 +113,14 @@ export type Props = BaseProps;
     padding-block-end: var(--layout-section-gap);
   }
 
-  /* Fade-out step of a nav click; the strip and sidebar stay visible */
+  /* Fade-out step of a nav click: the sections blur as they fade away. The strip and
+     sidebar stay visible. */
   .main[data-fading] :global([data-section]) {
     opacity: 0;
+    filter: blur(0.75rem);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      filter var(--duration-base) var(--ease-out);
   }
 
   /* ---------- Desktop: sticky rail + scrolling content column ---------- */

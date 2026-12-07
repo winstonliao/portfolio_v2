@@ -140,6 +140,7 @@
   --duration-base: 250ms;
   --duration-slow: 375ms; /* menu overlay open and close */
   --duration-tilt: 600ms; /* work preview easing toward flat on hover */
+  --duration-reveal: 600ms; /* sections coming into focus after a nav click */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* ---------- Layers ---------- */
