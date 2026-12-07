@@ -159,6 +159,23 @@ export type Props = BaseProps;
       );
       /* Left edge of the centered content column */
       --content-inset: max(var(--layout-page-inline), (100% - var(--layout-content-width)) / 2);
+
+      /* "Glass" for a bar that content scrolls under (the header over the hero, the stuck
+         strip after it): a white-to-transparent gradient over 50% white, blurring what's
+         behind, with a faint lit line along the bottom (an inset shadow, so it adds no
+         height) and a soft glow a few pixels to either side of it */
+      --glass-background: linear-gradient(var(--color-bg), transparent) rgb(255 255 255 / 50%);
+      --glass-blur: blur(1.5rem);
+      --glass-edge:
+        inset 0 -1px 0 rgb(255 255 255 / 40%), inset 0 -3px 3px -2px rgb(255 255 255 / 20%),
+        0 1px 3px rgb(255 255 255 / 20%);
+      /* A brighter, wider version for the header, which sits over the busier hero */
+      --glass-edge-strong:
+        inset 0 -1px 0 rgb(255 255 255 / 85%), inset 0 -4px 4px -2px rgb(255 255 255 / 30%),
+        0 1px 5px rgb(255 255 255 / 40%);
+      /* The same shadows, invisible, so a bar can fade its edge in and out */
+      --glass-edge-none:
+        inset 0 -1px 0 transparent, inset 0 -3px 3px -2px transparent, 0 1px 3px transparent;
     }
 
     .rail {
@@ -167,7 +184,22 @@ export type Props = BaseProps;
       z-index: var(--z-header);
       padding-block: var(--layout-page-block-start) var(--layout-header-gap);
       padding-inline: var(--layout-page-inline);
-      background: var(--color-bg);
+      /* Glass while the hero scrolls under it */
+      background: var(--glass-background);
+      -webkit-backdrop-filter: var(--glass-blur) saturate(180%); /* Safari before 18 */
+      backdrop-filter: var(--glass-blur) saturate(180%);
+      box-shadow: var(--glass-edge-strong);
+      transition:
+        background-color var(--duration-base) var(--ease-out),
+        box-shadow var(--duration-base) var(--ease-out);
+    }
+
+    /* Once the hero has scrolled past entirely (the strip has stuck under the header and
+       takes over the glass), the header turns plain white with no edge. The gradient over it
+       is white at the top and clear below, so only the base color needs to change. */
+    .page:has(:global(.strip[data-stuck])) .rail {
+      background-color: var(--color-bg);
+      box-shadow: var(--glass-edge-none);
     }
 
     .rail :global(.sidebar) {
@@ -183,8 +215,7 @@ export type Props = BaseProps;
       margin-inline: var(--content-inset);
     }
 
-    /* Room above the content once a section lands, clear of the fade under the strip (it
-       would cover the top of the work previews and the About portrait). Desktop has no
+    /* Room above the content once a section lands, below the stuck strip. Desktop has no
        strip, so its content starts right at the landing line, as in Figma. */
     .main :global([data-section]:not(:first-child)) {
       padding-block-start: var(--space-96);
@@ -199,7 +230,7 @@ export type Props = BaseProps;
       /* Room for the strip's large size, which reaches up into the hero */
       padding-block-end: var(--layout-strip-height);
       min-block-size: calc(
-        100svh - var(--layout-sticky-top) - var(--layout-strip-height) - var(--layout-strip-gap)
+        100svh - var(--layout-sticky-top) - var(--layout-strip-height) - 2 * var(--layout-strip-gap)
       );
     }
 
@@ -209,37 +240,26 @@ export type Props = BaseProps;
       --strip-inset: var(--content-inset);
 
       position: sticky;
-      inset-block-start: var(--layout-sticky-top);
+      /* Its top padding tucks under the header's bottom padding, so the items stick at the
+         same place whatever the padding; the strip paints over the header there */
+      inset-block-start: calc(var(--layout-sticky-top) - var(--layout-strip-gap));
       z-index: var(--z-header);
       margin-block-start: 0;
-      padding-block-end: var(--layout-strip-gap);
+      padding-block: var(--layout-strip-gap);
       background: var(--color-bg);
+      box-shadow: var(--glass-edge-none);
+      transition:
+        background-color var(--duration-base) var(--ease-out),
+        box-shadow var(--duration-base) var(--ease-out);
     }
 
-    /* A fade below the stuck strip, so content scrolling under it doesn't meet a hard edge.
-       Hidden while the strip sits at the bottom of the hero, where nothing scrolls under it. */
-    .main :global(.strip)::after {
-      content: '';
-      position: absolute;
-      inset-block-start: 100%;
-      inset-inline: 0;
-      block-size: var(--layout-strip-fade);
-      /* Eased rather than linear, so the fade has no visible edge at either end */
-      background: linear-gradient(
-        var(--color-bg),
-        color-mix(in srgb, var(--color-bg) 85%, transparent) 20%,
-        color-mix(in srgb, var(--color-bg) 60%, transparent) 40%,
-        color-mix(in srgb, var(--color-bg) 32%, transparent) 60%,
-        color-mix(in srgb, var(--color-bg) 12%, transparent) 80%,
-        transparent
-      );
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity var(--duration-base) var(--ease-out);
-    }
-
-    .main :global(.strip[data-stuck])::after {
-      opacity: 1;
+    /* Once stuck, content scrolls under the strip: it turns to glass. At the bottom of the
+       hero it stays plain white. */
+    .main :global(.strip[data-stuck]) {
+      background: var(--glass-background);
+      -webkit-backdrop-filter: var(--glass-blur) saturate(180%);
+      backdrop-filter: var(--glass-blur) saturate(180%);
+      box-shadow: var(--glass-edge);
     }
   }
 

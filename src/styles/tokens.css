@@ -105,8 +105,9 @@
   --layout-header-gap: 5.5rem; /* 88px from header to content */
   --layout-header-height: 2.4375rem; /* 39px: one line of the site name */
   --layout-strip-height: 2.75rem; /* 44px: one line of the tablet nav strip */
-  --layout-strip-gap: var(--space-16); /* solid space below the nav strip (tablet/mobile) */
-  --layout-strip-fade: 6rem; /* fade below the stuck nav strip (tablet/mobile) */
+  --layout-strip-gap: var(
+    --space-24
+  ); /* nav strip padding, above and below its items (tablet/mobile) */
   --layout-section-gap: 12.5rem; /* 200px between sections */
 
   /*
@@ -169,8 +170,7 @@
     --layout-header-gap: var(--space-36);
     --layout-header-height: 2.25rem; /* 36px: the menu button */
     --layout-strip-height: 1.8125rem; /* 29px */
-    --layout-strip-gap: var(--space-8);
-    --layout-strip-fade: var(--space-48);
+    --layout-strip-gap: var(--space-16);
     --layout-section-gap: 6rem;
 
     --radius-photo: 8px;
