@@ -1,0 +1,6 @@
+/* Not in Figma: the work role size (24px, 16px on mobile), muted like inactive nav items */
+.note {
+  font-size: var(--text-work-role);
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+}

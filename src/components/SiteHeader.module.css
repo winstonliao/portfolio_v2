@@ -11,6 +11,12 @@
   gap: var(--space-24);
   font-size: var(--text-site-name);
   line-height: var(--leading-normal);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+/* Hover, like the nav items (not in Figma) */
+.home:hover {
+  color: var(--color-text-hover);
 }
 
 .rule {

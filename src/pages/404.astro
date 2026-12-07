@@ -1,0 +1,111 @@
+---
+/**
+ * Not found page. GitHub Pages serves 404.html for any path that doesn't exist.
+ * Kept apart from the single-page layout: no section nav, just the header mark, a short
+ * message and a link home. Links use withBase so they work under a project-site path.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Asterisk from '@components/Asterisk.astro';
+import Logo from '@components/Logo.astro';
+import { withBase } from '@utils/withBase';
+
+const home = withBase('/');
+---
+
+<BaseLayout title="Page not found" noindex>
+  <div class="page">
+    <header>
+      <a class="home" href={home}>
+        <Logo />
+        <span class="visually-hidden">Winston Liao, home</span>
+      </a>
+    </header>
+
+    <main class="main">
+      <Asterisk variant="decorative" size="md" class="asterisk" />
+      <h1 class="title">
+        Page not found
+        <Asterisk />
+      </h1>
+      <p class="text">This page doesn’t exist, or it has moved.</p>
+      <a class="link" href={home}>
+        Back to the home page
+      </a>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    min-block-size: 100dvh;
+    padding: var(--layout-page-block-start) var(--layout-page-inline) var(--space-80);
+    overflow-x: clip;
+  }
+
+  .home {
+    display: inline-flex;
+    transition: color var(--duration-base) var(--ease-out);
+  }
+
+  .home:hover {
+    color: var(--color-text-hover);
+  }
+
+  /* The hero's type sizes, in the same column width */
+  .main {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: start;
+    gap: var(--space-24);
+    max-inline-size: var(--layout-content-width);
+    margin-block-start: var(--space-180);
+  }
+
+  .title {
+    font-size: var(--text-tagline);
+    line-height: var(--leading-normal);
+  }
+
+  .text {
+    font-size: var(--text-body);
+    color: var(--color-text-muted);
+  }
+
+  .link {
+    font-size: var(--text-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+    transition: text-decoration-color var(--duration-fast) var(--ease-out);
+  }
+
+  .link:hover {
+    text-decoration-color: transparent;
+  }
+
+  /* Behind the heading, running off to the right */
+  .main :global(.asterisk) {
+    inset-inline-start: 50%;
+    inset-block-start: -4rem;
+  }
+
+  @media (min-width: 1280px) {
+    .main {
+      margin-inline-start: calc(
+        var(--layout-content-offset) + var(--layout-sidebar-width) + var(--layout-column-gap)
+      );
+    }
+  }
+
+  @media (max-width: 767px) {
+    .main {
+      margin-block-start: var(--space-80);
+    }
+
+    .main :global(.asterisk) {
+      font-size: var(--size-asterisk-sm);
+      inset-block-start: -2rem;
+    }
+  }
+</style>

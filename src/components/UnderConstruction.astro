@@ -1,0 +1,13 @@
+---
+/**
+ * Stand-in content for a section that isn't ready yet (Education, Projects): a muted
+ * "Under construction" line with the yellow asterisk. The enclosing Section gives the heading.
+ */
+import Asterisk from './Asterisk.astro';
+import styles from './UnderConstruction.module.css';
+---
+
+<p class={styles.note}>
+  Under construction
+  <Asterisk />
+</p>

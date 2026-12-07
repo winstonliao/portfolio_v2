@@ -4,6 +4,7 @@
  * decorative asterisk behind them. Content comes from src/content/about/about.md.
  */
 import { render, type CollectionEntry } from 'astro:content';
+import { withBase } from '@utils/withBase';
 import Asterisk from './Asterisk.astro';
 import ExternalLink from './ExternalLink.astro';
 import Greeting from './Greeting.astro';
@@ -21,7 +22,7 @@ const { id, entry } = Astro.props;
 const { name, portrait, resume } = entry.data;
 const titleId = `${id}-title`;
 const { Content } = await render(entry);
-const resumeHref = resume && `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${resume}`;
+const resumeHref = resume && withBase(resume);
 ---
 
 <Section id={id} labelledby={titleId}>

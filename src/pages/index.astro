@@ -2,13 +2,14 @@
 /**
  * The whole site: one page with the hero followed by a section per nav item.
  * Section ids must match src/config/nav.ts. Work sections come from the `work` content
- * collection (src/content/work/), About from src/content/about/about.md; education and
- * projects are placeholders until Task 7.
+ * collection (src/content/work/), About from src/content/about/about.md; Education and
+ * Projects are under construction.
  */
 import SiteLayout from '@layouts/SiteLayout.astro';
 import AboutSection from '@components/AboutSection.astro';
 import Hero from '@components/Hero.astro';
 import Section from '@components/Section.astro';
+import UnderConstruction from '@components/UnderConstruction.astro';
 import WorkSection from '@components/WorkSection.astro';
 import { sectionNav, workNav } from '@config/nav';
 import { getEntry } from 'astro:content';
@@ -38,7 +39,7 @@ if (!about) throw new Error('Missing src/content/about/about.md');
       <AboutSection id={item.id} entry={about} />
     ) : (
       <Section id={item.id} title={item.label}>
-        <p>Under construction</p>
+        <UnderConstruction />
       </Section>
     ),
   )}

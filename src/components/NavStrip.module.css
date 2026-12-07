@@ -91,6 +91,11 @@
   inline-size: var(--strip-return-size);
   block-size: var(--strip-return-size);
   color: var(--color-text);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.return:hover {
+  color: var(--color-text-hover);
 }
 
 .return svg {
@@ -100,4 +105,11 @@
 
 .list:not([data-at-start]) .return {
   visibility: visible;
+}
+
+/* The list scrolls sideways, which clips anything outside it, and the links fill its height:
+   draw their focus ring just inside them instead of the global 4px outside */
+.list :global(a:focus-visible),
+.return:focus-visible {
+  outline-offset: -2px;
 }

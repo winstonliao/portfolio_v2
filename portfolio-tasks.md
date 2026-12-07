@@ -201,13 +201,17 @@ Positions match the Figma frames at desktop, tablet and mobile (within 1px), bel
 
 ## 7. Placeholder sections and open items
 
-- [ ] **7.1 `UnderConstruction` component**: shows "Under construction" in the content column, styled with the existing type tokens (optionally with the inline `Asterisk` accent)
-- [ ] **7.2 Education section**: `UnderConstruction`
-- [ ] **7.3 Projects section**: `UnderConstruction`
-- [ ] **7.4 Valdera and Client Work**: reuse the Work section; get copy and screenshots
-- [ ] **7.5 Desktop menu overlay**: none in the design (the sidebar is always visible on desktop); confirm none is needed
-- [ ] **7.6 404 page** (`src/pages/404.astro`): GitHub Pages serves it automatically
-- [ ] **7.7 Hover and focus states, transitions**: the design shows only static states; define them
+- [x] **7.1 `UnderConstruction` component**: a muted "Under construction" line with the inline yellow `Asterisk`, at the work-role size (24px, 16px on mobile). Not in Figma
+- [x] **7.2 Education section**: section heading + `UnderConstruction`
+- [x] **7.3 Projects section**: section heading + `UnderConstruction`
+- [ ] **7.4 Valdera and Client Work**: the sections already use `WorkSection`; they need copy (dates, title, role, link, tags, description) and screenshots in `src/content/work/valdera.md` and `client-work.md`. **Waiting on content**
+- [x] **7.5 Desktop menu overlay**: none needed. The sidebar is always visible at 1280px and up; the menu button is hidden there, the overlay's React island only loads below 1280px, and an open overlay closes when the window grows to desktop
+- [x] **7.6 404 page** (`src/pages/404.astro`): the logo linking home, "Page not found*", a short line and a link back to the home page, with the decorative asterisk; `noindex`. Links use `withBase`, so they work under a project-site path. Built as `dist/404.html`, which GitHub Pages serves for missing paths
+- [x] **7.7 Hover and focus states, transitions** (none in Figma):
+  - Hover: nav items, the header name link, and the menu, close and ↩ buttons darken from black to `--color-text-hover` (75%) or from muted gray to it; work tiles brighten; external links fade their underline. All ease over `--duration-base`
+  - Focus: a 2px outline in the text color, 4px outside, on every focusable element (`:focus-visible`, keyboard only). In the nav strip it's drawn just inside the links, since the scrolling strip clips anything outside it
+  - Transitions: section fade-and-jump on nav clicks, strip size change, menu fade and backdrop blur, and the hero arrows' draw-in, all turned off with `prefers-reduced-motion`
+  - Not done: the optional work-preview tilt on hover (5.2)
 
 ## 8. Quality and launch
 

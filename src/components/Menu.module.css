@@ -5,6 +5,13 @@
   inline-size: var(--icon-button);
   block-size: var(--icon-button);
   color: var(--color-text);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+/* Hover, like the nav items (not in Figma) */
+.button:hover,
+.close:hover {
+  color: var(--color-text-hover);
 }
 
 .button :global(svg),
