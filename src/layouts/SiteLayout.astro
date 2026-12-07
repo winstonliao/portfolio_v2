@@ -87,7 +87,11 @@ export type Props = BaseProps;
     transition: opacity var(--duration-base) var(--ease-out);
   }
 
-  .main :global([data-section] + [data-section]) {
+  /* The minimum space between sections. ~ rather than +, since a component's <script> can
+     render between two sections (EducationSection's does). The first section after the
+     strip gets none: on desktop the hero's min-height already places it, and on tablet
+     and mobile the strip sits there. */
+  .main :global([data-section] ~ [data-section]:not(.strip + [data-section])) {
     margin-block-start: var(--layout-section-gap);
   }
 
