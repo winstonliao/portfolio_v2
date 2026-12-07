@@ -1,0 +1,267 @@
+---
+/**
+ * Page frame shared by every site page.
+ *
+ *   Desktop (≥1280px):  header across the top, sidebar nav on the left, content on the right.
+ *   Tablet and mobile:  header, then the horizontal nav strip, then content. On the hero
+ *                       page (stripPosition="bottom") the strip sits at the bottom of the
+ *                       viewport and the content is centered between.
+ *
+ * The header and the two navs below are minimal stand-ins; Task 3 replaces them with
+ * SiteHeader, SiteNav, NavStrip and MenuOverlay.
+ */
+import BaseLayout, { type Props as BaseProps } from './BaseLayout.astro';
+import Logo from '@assets/icons/logo.svg';
+import { sectionNav, workNav, type NavId } from '@config/nav';
+import { withBase } from '@utils/withBase';
+
+export interface Props extends BaseProps {
+  /** Highlights the matching nav item */
+  active?: NavId;
+  /** Where the tablet/mobile nav strip goes: under the header, or pinned to the bottom (hero) */
+  stripPosition?: 'top' | 'bottom';
+}
+
+const { active, stripPosition = 'top', ...baseProps } = Astro.props;
+const navItems = [...workNav, ...sectionNav];
+---
+
+<BaseLayout {...baseProps}>
+  <a class="skip-link" href="#main">
+    Skip to content
+  </a>
+
+  <div class="page" data-strip={stripPosition}>
+    <header class="header">
+      <!-- Stand-in for SiteHeader (Task 3.2) -->
+      <a class="home" href={withBase('/')}>
+        <Logo class="logo" aria-hidden="true" />
+        <span class="rule" aria-hidden="true"></span>
+        <span class="name">Winston Liao</span>
+      </a>
+    </header>
+
+    <nav class="sidebar" aria-label="Main">
+      <!-- Stand-in for SiteNav (Task 3.5) -->
+      <ul role="list">
+        {navItems.map((item) => (
+          <li>
+            <a href={withBase(item.href)} aria-current={item.id === active ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="strip" aria-label="Main">
+      <!-- Stand-in for NavStrip (Task 3.6) -->
+      <ul role="list">
+        {navItems.map((item) => (
+          <li>
+            <a href={withBase(item.href)} aria-current={item.id === active ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <main id="main" class="main" tabindex="-1">
+      <slot />
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-16);
+    inset-inline-start: var(--space-16);
+    z-index: var(--z-overlay);
+    padding: var(--space-8) var(--space-16);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-size: var(--size-16);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  .main:focus {
+    outline: none;
+  }
+
+  /* ---------- Frame ---------- */
+  .page {
+    display: grid;
+    min-height: 100dvh;
+    padding-block: var(--layout-page-block-start) var(--space-80);
+    padding-inline: var(--layout-page-inline);
+  }
+
+  .header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+  }
+
+  .sidebar {
+    grid-area: sidebar;
+  }
+
+  .strip {
+    grid-area: strip;
+  }
+
+  .main {
+    grid-area: main;
+    min-width: 0;
+  }
+
+  /* ---------- Desktop: sidebar + content ---------- */
+  @media (min-width: 1280px) {
+    .page {
+      grid-template-columns:
+        var(--layout-content-offset)
+        minmax(0, var(--layout-sidebar-width))
+        var(--layout-column-gap)
+        minmax(0, var(--layout-content-width));
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        'header header header header'
+        '. sidebar . main';
+      align-content: start;
+    }
+
+    .header {
+      margin-block-end: var(--layout-header-gap);
+    }
+
+    .strip {
+      display: none;
+    }
+  }
+
+  /* ---------- Tablet and mobile: one column ---------- */
+  @media (max-width: 1279px) {
+    /*
+     * Three columns: page gutters on either side of a centered content column.
+     * The header spans gutter to gutter; the strip runs from the content edge to the
+     * right edge of the screen so it can scroll off it.
+     */
+    .page {
+      padding-inline: 0;
+      grid-template-columns:
+        [full-start] minmax(var(--layout-page-inline), 1fr)
+        [content-start] minmax(0, var(--layout-content-width))
+        [content-end] minmax(var(--layout-page-inline), 1fr)
+        [full-end];
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas: none;
+      align-content: start;
+    }
+
+    .header {
+      grid-area: 1 / full;
+      padding-inline: var(--layout-page-inline);
+      margin-block-end: var(--layout-header-gap);
+    }
+
+    .sidebar {
+      display: none;
+    }
+
+    .strip {
+      grid-area: 2 / content-start / auto / full-end;
+      margin-block-end: var(--layout-strip-gap);
+    }
+
+    .main {
+      grid-area: 3 / content;
+    }
+
+    /* Hero: header at the top, content centered, strip pinned to the bottom */
+    .page[data-strip='bottom'] {
+      grid-template-rows: auto 1fr auto;
+      align-content: stretch;
+      padding-block-end: var(--layout-page-block-start);
+    }
+
+    .page[data-strip='bottom'] .main {
+      grid-row: 2;
+    }
+
+    .page[data-strip='bottom'] .strip {
+      grid-row: 3;
+    }
+
+    .page[data-strip='bottom'] .main {
+      align-self: center;
+    }
+
+    .page[data-strip='bottom'] .strip {
+      margin-block: var(--layout-strip-gap) 0;
+    }
+  }
+
+  /* ---------- Stand-in header and nav styling (replaced in Task 3) ---------- */
+  .home {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-24);
+    font-size: var(--text-site-name);
+  }
+
+  .logo {
+    width: 4rem;
+    height: auto;
+  }
+
+  .rule {
+    width: 4rem;
+    border-block-start: 1px solid currentColor;
+  }
+
+  @media (max-width: 767px) {
+    .logo {
+      width: 2.95rem; /* 47px */
+    }
+    .rule,
+    .name {
+      display: none;
+    }
+  }
+
+  .sidebar ul {
+    display: grid;
+    gap: var(--space-8);
+    font-size: var(--text-nav);
+  }
+
+  .strip ul {
+    display: flex;
+    gap: var(--space-24);
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: var(--size-36);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 767px) {
+    .strip ul {
+      font-size: var(--size-24);
+    }
+  }
+
+  .sidebar a,
+  .strip a {
+    color: var(--color-text-muted);
+  }
+
+  .sidebar a[aria-current='page'],
+  .strip a[aria-current='page'] {
+    color: var(--color-text);
+  }
+</style>

@@ -90,9 +90,17 @@
   /* ---------- Layout ---------- */
   --layout-sidebar-width: 30rem; /* 480px */
   --layout-content-width: 45rem; /* 720px */
-  --layout-column-gap: var(--space-180);
   --layout-page-inline: 4.8125rem; /* 77px: header inset */
   --layout-page-block-start: 4.5625rem; /* 73px: header top */
+  /* Desktop values scale with the viewport and reach the Figma values at 1728px */
+  --layout-column-gap: clamp(var(--space-64), 10.4vw, var(--space-180)); /* 180px */
+  --layout-content-offset: clamp(
+    0rem,
+    5.6vw,
+    6.0625rem
+  ); /* sidebar starts 97px right of the header */
+  --layout-header-gap: 5.5rem; /* 88px from header to content */
+  --layout-strip-gap: var(--space-48); /* nav strip to content (tablet/mobile) */
 
   /* ---------- Radius ---------- */
   --radius-tile: 4px; /* brand icon tiles */
@@ -119,6 +127,7 @@
 @media (min-width: 768px) and (max-width: 1279px) {
   :root {
     --layout-page-block-start: 4rem; /* 64px */
+    --layout-header-gap: 4.75rem; /* 76px */
   }
 }
 
@@ -140,6 +149,8 @@
 
     --layout-page-inline: var(--space-36);
     --layout-page-block-start: var(--space-36);
+    --layout-header-gap: var(--space-36);
+    --layout-strip-gap: var(--space-24);
 
     --radius-photo: 8px;
 

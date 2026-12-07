@@ -63,16 +63,18 @@
 
 ## 2. Layouts
 
-- [ ] **2.1 `BaseLayout.astro`**
-  - [ ] `<html lang>`, meta charset and viewport, title and description props
-  - [ ] Open Graph and Twitter meta, canonical URL, favicon (from the logo mark)
-  - [ ] Imports global CSS and tokens
-- [ ] **2.2 `SiteLayout.astro`** (wraps every page)
-  - [ ] Desktop: two-column grid (sidebar nav about 480px wide, gap, content about 684 to 720px wide) under `SiteHeader`
-  - [ ] Tablet/mobile: one column; `NavStrip` above the content (Work/About) or below it (Hero), plus `MenuOverlay`
-  - [ ] Prop for the active nav item, so the current page is highlighted
-  - [ ] Skip-to-content link
+- [x] **2.1 `BaseLayout.astro`**
+  - [x] `<html lang>`, charset, viewport, title (`<page> · Winston Liao`) and description props, `noindex` option
+  - [x] Open Graph and Twitter meta, canonical URL (includes the GitHub Pages base path), SVG favicon from the logo mark (switches to white in dark mode)
+  - [x] Imports global CSS and the Inter font, with a `head` slot for page extras
+- [x] **2.2 `SiteLayout.astro`** (wraps every page)
+  - [x] Desktop: sidebar (480px) and content (720px) under the header; matches the 1728px frame exactly and narrows fluidly down to 1280px
+  - [x] Tablet/mobile: one centered column; the nav strip sits under the header and bleeds off the right edge, or (`stripPosition="bottom"`) pins to the bottom with the hero content centered
+  - [x] `active` prop highlights the current nav item with `aria-current="page"`
+  - [x] Skip-to-content link
+  - [x] Nav items live in `src/config/nav.ts`
   - [ ] Optional: Astro View Transitions (`<ClientRouter />`) so the sidebar persists between pages
+  - Note: the header and navs in `SiteLayout` are stand-ins until Task 3 replaces them. The tablet/mobile strip will move down to the Figma position once the header has its menu button.
 
 ## 3. Shared components
 

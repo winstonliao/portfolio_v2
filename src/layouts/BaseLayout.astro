@@ -1,0 +1,61 @@
+---
+/**
+ * The HTML document shell: <head> metadata, fonts and global styles. Every page uses it,
+ * directly or through SiteLayout.
+ */
+import { Font } from 'astro:assets';
+import { withBase } from '@utils/withBase';
+import '@styles/global.css';
+
+export interface Props {
+  /** Page title; " · Winston Liao" is appended unless it already is the site name */
+  title?: string;
+  description?: string;
+  /** Absolute or site-relative URL of the social preview image */
+  image?: string;
+  /** Keep the page out of search results */
+  noindex?: boolean;
+}
+
+const SITE_NAME = 'Winston Liao';
+const DEFAULT_DESCRIPTION =
+  'Winston Liao is a full stack engineer taking products from zero to launch, across design, frontend, backend and hardware.';
+
+const { title, description = DEFAULT_DESCRIPTION, image, noindex = false } = Astro.props;
+
+const fullTitle = title && title !== SITE_NAME ? `${title} · ${SITE_NAME}` : SITE_NAME;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = image ? new URL(image, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="generator" content={Astro.generator} />
+
+    <Font cssVariable="--font-inter" preload />
+
+    <!-- Social previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

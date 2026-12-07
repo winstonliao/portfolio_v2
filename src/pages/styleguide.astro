@@ -3,8 +3,8 @@
  * Internal reference page for the design foundations: colors, type, icons and images.
  * Not linked from the site and marked noindex. Delete it once it's no longer useful.
  */
-import { Font, Image } from 'astro:assets';
-import '@styles/global.css';
+import { Image } from 'astro:assets';
+import BaseLayout from '@layouts/BaseLayout.astro';
 
 import Arrow from '@assets/icons/arrow.svg';
 import ClientWork from '@assets/icons/client-work.svg';
@@ -63,113 +63,104 @@ const brands = [
 ] as const;
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="robots" content="noindex" />
-    <Font cssVariable="--font-inter" preload />
-    <title>Styleguide · Winston Liao</title>
-  </head>
-  <body>
-    <main class="page">
-      <h1 class="title">Foundations</h1>
+<BaseLayout title="Styleguide" noindex>
+  <main class="page">
+    <h1 class="title">Foundations</h1>
 
-      <section>
-        <h2 class="label">Color</h2>
-        <ul class="swatches" role="list">
-          {colors.map((c) => (
-            <li>
-              <span class="swatch" style={`background: var(--color-${c})`} />
-              <code>--color-{c}</code>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section>
-        <h2 class="label">Type (resize the window to see the mobile sizes)</h2>
-        <ul class="type" role="list">
-          {typeRoles.map(([role, sample]) => (
-            <li>
-              <code>--text-{role}</code>
-              <span style={`font-size: var(--text-${role})`}>{sample}</span>
-            </li>
-          ))}
+    <section>
+      <h2 class="label">Color</h2>
+      <ul class="swatches" role="list">
+        {colors.map((c) => (
           <li>
-            <code>italic + inline asterisk</code>
-            <span style="font-size: var(--text-tagline)">
-              <em>Full</em>
-              <span class="accent">*</span> Stack
-            </span>
+            <span class="swatch" style={`background: var(--color-${c})`} />
+            <code>--color-{c}</code>
           </li>
-        </ul>
-      </section>
+        ))}
+      </ul>
+    </section>
 
-      <section>
-        <h2 class="label">UI icons (currentColor)</h2>
-        <ul class="icons" role="list">
-          {uiIcons.map(([name, Icon]) => (
-            <li>
+    <section>
+      <h2 class="label">Type (resize the window to see the mobile sizes)</h2>
+      <ul class="type" role="list">
+        {typeRoles.map(([role, sample]) => (
+          <li>
+            <code>--text-{role}</code>
+            <span style={`font-size: var(--text-${role})`}>{sample}</span>
+          </li>
+        ))}
+        <li>
+          <code>italic + inline asterisk</code>
+          <span style="font-size: var(--text-tagline)">
+            <em>Full</em>
+            <span class="accent">*</span> Stack
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="label">UI icons (currentColor)</h2>
+      <ul class="icons" role="list">
+        {uiIcons.map(([name, Icon]) => (
+          <li>
+            <Icon aria-hidden="true" />
+            <code>{name}</code>
+          </li>
+        ))}
+        <li class="muted">
+          <ExternalLink aria-hidden="true" />
+          <code>muted</code>
+        </li>
+        <li class="wide">
+          <Arrow aria-hidden="true" />
+          <code>arrow</code>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="label">Brand tiles (active, then inactive)</h2>
+      <ul class="icons" role="list">
+        {brands.map(([name, Icon]) => (
+          <li>
+            <span class="tile" style={`background: var(--color-brand-${name})`}>
               <Icon aria-hidden="true" />
-              <code>{name}</code>
-            </li>
-          ))}
-          <li class="muted">
-            <ExternalLink aria-hidden="true" />
-            <code>muted</code>
+            </span>
+            <code>{name}</code>
           </li>
-          <li class="wide">
-            <Arrow aria-hidden="true" />
-            <code>arrow</code>
+        ))}
+        {brands.map(([name, Icon]) => (
+          <li>
+            <span class="tile inactive" style={`background: var(--color-brand-${name})`}>
+              <Icon aria-hidden="true" />
+            </span>
+            <code>{name}</code>
           </li>
-        </ul>
-      </section>
+        ))}
+      </ul>
+    </section>
 
-      <section>
-        <h2 class="label">Brand tiles (active, then inactive)</h2>
-        <ul class="icons" role="list">
-          {brands.map(([name, Icon]) => (
-            <li>
-              <span class="tile" style={`background: var(--color-brand-${name})`}>
-                <Icon aria-hidden="true" />
-              </span>
-              <code>{name}</code>
-            </li>
-          ))}
-          {brands.map(([name, Icon]) => (
-            <li>
-              <span class="tile inactive" style={`background: var(--color-brand-${name})`}>
-                <Icon aria-hidden="true" />
-              </span>
-              <code>{name}</code>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <section>
+      <h2 class="label">Tech chips</h2>
+      <ul class="chips" role="list">
+        <li class="chip">
+          React <ReactIcon aria-hidden="true" class="chip-icon" />
+        </li>
+        <li class="chip">
+          Next.JS <NextJs aria-hidden="true" class="chip-icon" />
+        </li>
+      </ul>
+    </section>
 
-      <section>
-        <h2 class="label">Tech chips</h2>
-        <ul class="chips" role="list">
-          <li class="chip">
-            React <ReactIcon aria-hidden="true" class="chip-icon" />
-          </li>
-          <li class="chip">
-            Next.JS <NextJs aria-hidden="true" class="chip-icon" />
-          </li>
-        </ul>
-      </section>
-
-      <section>
-        <h2 class="label">Images</h2>
-        <div class="images">
-          <Image src={mobiPreview} alt="Mobi website preview" width={720} />
-          <Image src={portrait} alt="Portrait of Winston Liao" width={480} class="photo" />
-        </div>
-      </section>
-    </main>
-  </body>
-</html>
+    <section>
+      <h2 class="label">Images</h2>
+      <div class="images">
+        <Image src={mobiPreview} alt="Mobi website preview" width={720} />
+        <Image src={portrait} alt="Portrait of Winston Liao" width={480} class="photo" />
+      </div>
+    </section>
+  </main>
+</BaseLayout>
 
 <style>
   .page {

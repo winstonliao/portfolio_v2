@@ -1,21 +1,9 @@
 ---
-import { Font } from 'astro:assets';
-import { withBase } from '@utils/withBase';
-import '@styles/global.css';
+import SiteLayout from '@layouts/SiteLayout.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <link rel="icon" href={withBase('/favicon.ico')} />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <Font cssVariable="--font-inter" preload />
-    <title>Winston Liao</title>
-  </head>
-  <body>
-    <h1>Winston Liao</h1>
-    <p>Portfolio coming soon.</p>
-  </body>
-</html>
+<SiteLayout stripPosition="bottom">
+  <!-- Hero content arrives in Task 4 -->
+  <h1>Full Stack Engineer</h1>
+  <p>Zero to Product</p>
+</SiteLayout>
