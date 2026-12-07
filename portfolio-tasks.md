@@ -81,6 +81,7 @@ The Figma file shows these as separate screens (Hero, Work, About, Menu Overlay)
   - [x] Desktop: header and sidebar in a sticky left rail (header at 77, 73; sidebar at 174, 200); content column scrolls on the right (720px, sections land at y 200)
   - [x] Tablet/mobile: sticky header with a white background; the strip comes after the hero and sticks under the header (y 204 tablet, 108 mobile)
   - [x] Hero fills the first screen so the strip starts at the bottom (desktop: the next section starts below the fold)
+  - [x] A hero taller than the first screen (short windows, landscape phones) gets a section gap of space below it (200 / 128 / 96px) before the next section or the strip. A script in `Hero.astro` marks it `data-overflowing`, so the layout is unchanged while it fits
   - [x] Sections get `scroll-margin-top` so a jump lands them below the sticky header and strip (y 296 tablet, 161 mobile, as in Figma)
   - [x] The last section is at least one screen tall, so every section can be jumped to the top
   - [x] Skip-to-content link
@@ -115,7 +116,7 @@ All in `src/components/`, styled with CSS modules (`*.module.css`). Static parts
   - [x] Color and tile changes animate (250ms)
 - [x] **3.5 `SiteNav`** (vertical)
   - [x] Work group and sections group: 8px between items, 80px between groups
-  - [x] `variant="sidebar"` (desktop; sized to its column so "Client Work" is never cut off: about 70.5px at 1728, smaller on narrower desktop windows) and `variant="overlay"` (menu: the same size on tablet; 36px labels and tiles with 36px between groups on mobile)
+  - [x] `variant="sidebar"` (desktop; sized to its column so "Client Work" is never cut off: about 70.5px at 1728, smaller on narrower desktop windows; and to the window height, so the header and sidebar always fit and never become a scroll area that takes the wheel from the page: about 60px at 800px tall, 46px at 700, down to 24px) and `variant="overlay"` (menu: the same size on tablet; 36px labels and tiles with 36px between groups on mobile)
   - [x] `<nav>` landmark, labeled "Main" (sidebar) or "Menu" (overlay)
 - [x] **3.6 `NavStrip`** (horizontal, tablet/mobile)
   - [x] One row with both groups, scrolling sideways with a hidden scrollbar. No scroll snap: it would fight the script that aligns the active item
@@ -123,7 +124,7 @@ All in `src/components/`, styled with CSS modules (`*.module.css`). Static parts
   - [x] When the active section changes, scroll the strip so the active item is in line with the content (`src/scripts/navStrip.ts`). It moves only on a change, not while the page scrolls; the hero returns it to the start. Space after the last item lets About reach the edge too
   - [x] ↩ button at the end of the strip, after About, shown whenever the strip isn't at its start; it smooth-scrolls the strip back (instant with reduced motion)
   - [x] The ↩ button is labeled "Scroll navigation to start"
-  - [x] Large size at the bottom of the hero, small size once it sticks under the header. The large size is drawn by scaling the list 2× (Figma's large size is about twice the small one), so the strip's layout height never changes and the page doesn't jump
+  - [x] Large size at the bottom of the hero, small size once it sticks under the header. The large size is drawn by scaling the list 2× (Figma's large size is about twice the small one), so the strip's layout height never changes and the page doesn't jump. The scale follows the scroll position: it shrinks over the last stretch before the strip sticks (`--strip-scale`, set by `navStrip.ts`), so the large list, which grows upward, never reaches past the header
   - [x] Links stay normal `<a>` elements in the tab order
 - [x] **3.7 `MenuButton`** (in `Menu.tsx`, React island hydrated only below the desktop breakpoint with `client:media`)
   - [x] Hamburger button, 64px on tablet and 36px on mobile; the overlay's × button sits in the same spot
@@ -162,7 +163,7 @@ Built as `Hero.astro` with the parts below, all in `src/components/` with CSS mo
   - [x] Arrow: a 2px CSS line with a fixed-size SVG arrowhead, so it stretches without distorting
   - [x] Data: Design → Engineering, Backend → Frontend, Hardware → Software (in `Hero.astro`)
   - [x] A list; the arrow is `aria-hidden` and hidden text makes each row read "Design to Engineering"
-  - [x] The arrows draw in on load, one after another; instant with reduced motion
+  - [x] The arrows draw in one after another, once all three rows are fully on screen (on load if they fit the first screen, otherwise when scrolled into view); instant with reduced motion. Without JS they draw in on load (an inline script marks `<html data-js>` before the page renders, so they're only held back when a script will start them)
 - [x] **4.4 Hero composition**
   - [x] Decorative asterisk (512px; 256px on mobile) behind the rows, overlapping their left edge as in Figma; clipped at the screen edge on mobile without horizontal scrolling (`overflow-x: clip` on the page)
   - [x] Tablet/mobile: centered in the first screen above `NavStrip`. It lines up with the content column (x 145 on tablet) instead of Figma's centered 684px column (x 170), so it starts in line with the strip
@@ -216,7 +217,7 @@ Positions match the Figma frames at desktop, tablet and mobile (within 1px), bel
 - [x] **7.7 Hover and focus states, transitions** (none in Figma):
   - Hover: nav items, the header name link, and the menu, close and ↩ buttons darken from black to `--color-text-hover` (75%) or from muted gray to it; work tiles brighten; external links fade their underline. All ease over `--duration-base`
   - Focus: a 2px outline in the text color, 4px outside, on every focusable element (`:focus-visible`, keyboard only). In the nav strip it's drawn just inside the links, since the scrolling strip clips anything outside it
-  - Transitions: section fade-and-jump on nav clicks, strip size change, menu fade and backdrop blur, and the hero arrows' draw-in, all turned off with `prefers-reduced-motion`
+  - Transitions: section fade-and-jump on nav clicks, menu fade and backdrop blur, and the hero arrows' draw-in, all turned off with `prefers-reduced-motion`
   - Work previews ease toward flat on hover (5.2)
 
 ## 8. Quality and launch

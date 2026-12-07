@@ -72,10 +72,13 @@ export type Props = BaseProps;
   /* The header, sidebar and strip are components: the class passed to them doesn't carry this
      file's style scope, so they're styled through their scoped parents with :global(). */
 
-  /* Decorative asterisks may reach past the viewport edge (mobile hero); clip them there.
-     clip, unlike hidden, doesn't make a scroll container, so sticky positioning still works. */
+  /* Decorative asterisks may reach past the viewport edge (mobile hero), and a huge glyph's
+     text box reaches far below the visible "*" (About's 1024px asterisk ends 23px past the
+     page, which let the page scroll on and push the sticky header and sidebar up). Clip
+     both at the page's box. clip, unlike hidden, doesn't make a scroll container, so sticky
+     positioning still works. */
   .page {
-    overflow-x: clip;
+    overflow: clip;
   }
 
   /* ---------- Sections ---------- */
@@ -95,6 +98,12 @@ export type Props = BaseProps;
      jumped to the top. */
   .main :global([data-section]:not(:first-child)) {
     min-block-size: calc(100lvh - var(--section-scroll-margin));
+  }
+
+  /* A hero taller than its first-screen area (marked by the script in Hero.astro) gets a
+     section gap of space after its content. (Tablet/mobile add it to the strip's room.) */
+  .main :global([data-section]:first-child[data-overflowing]) {
+    padding-block-end: var(--layout-section-gap);
   }
 
   /* Fade-out step of a nav click; the strip and sidebar stay visible */
@@ -232,6 +241,12 @@ export type Props = BaseProps;
       min-block-size: calc(
         100svh - var(--layout-sticky-top) - var(--layout-strip-height) - 2 * var(--layout-strip-gap)
       );
+    }
+
+    /* Taller than the first screen: a section gap of space after the content, before the
+       strip (see above) */
+    .main :global([data-section]:first-child[data-overflowing]) {
+      padding-block-end: calc(var(--layout-strip-height) + var(--layout-section-gap));
     }
 
     /* Starts below the hero, then sticks under the header. Spans the full width so items

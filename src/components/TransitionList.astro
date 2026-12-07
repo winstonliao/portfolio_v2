@@ -2,6 +2,9 @@
 /**
  * The hero's "From → To" rows. Extra content (the decorative asterisk) can go in the slot;
  * the list is the positioning context for it.
+ *
+ * The arrows draw in once, when every row is fully on screen: on load if the list fits the
+ * first screen, otherwise once it's scrolled into view.
  */
 import TransitionRow from './TransitionRow.astro';
 import styles from './TransitionList.module.css';
@@ -20,10 +23,27 @@ const { items, class: className } = Astro.props;
 ---
 
 <div class:list={[styles.wrapper, className]}>
-  <ul class={styles.list} role="list">
+  <ul class={styles.list} role="list" data-transition-list>
     {items.map((item, index) => (
       <TransitionRow from={item.from} to={item.to} index={index} />
     ))}
   </ul>
   <slot />
 </div>
+
+<script>
+  // Starts the arrows' draw-in (see TransitionList.module.css) once the whole list is in
+  // view, then stops watching
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        // Allow for sub-pixel rounding, which can keep the ratio just under 1
+        if (entry.intersectionRatio < 0.99) continue;
+        entry.target.setAttribute('data-in-view', '');
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: [0.99, 1] },
+  );
+  document.querySelectorAll('[data-transition-list]').forEach((list) => observer.observe(list));
+</script>

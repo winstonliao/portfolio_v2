@@ -18,17 +18,33 @@
 }
 
 /*
- * Desktop sidebar: sized to its column, up to the Figma size. At 72px "Client Work" is 487px
- * wide (tile, gap and label), a little more than the 480px column, and narrower desktop
- * windows shrink the column further. The rail scrolls vertically, which clips sideways too,
- * so the items scale with the sidebar's width (cqi) instead of overflowing: about 70.5px at
- * 1728, leaving a couple of pixels for differences in text rendering between browsers. Tile,
- * padding and gap keep Figma's proportions to the label (64 / 8 / 24 at 72px).
+ * Desktop sidebar: sized to its column, up to the Figma size, and to the window's height.
+ *
+ * Width: at 72px "Client Work" is 487px wide (tile, gap and label), a little more than the
+ * 480px column, and narrower desktop windows shrink the column further. The rail clips
+ * sideways, so the items scale with the sidebar's width (cqi) instead of overflowing: about
+ * 70.5px at 1728, leaving a couple of pixels for differences in text rendering between
+ * browsers.
+ *
+ * Height: the whole rail must fit the window, or it becomes a scroll area of its own that
+ * takes the wheel from the page. It's 200px above the nav (--layout-sticky-top), 48px
+ * below, and the nav itself is six lines of 1.21 × the label size plus 112px of gaps
+ * (4 × 8 + 80), so the label is at most (100dvh - 360px) / 7.26, with a little to spare.
+ * That's about 60px on an 800px-tall window; 900px and taller keep the width-based size.
+ *
+ * Tile, padding and gap keep Figma's proportions to the label (64 / 8 / 24 at 72px).
  */
 .sidebar {
   container-type: inline-size;
 
-  --nav-text: min(var(--size-72), 14.7cqi);
+  --nav-text: max(
+    var(--size-24),
+    min(
+      var(--size-72),
+      14.7cqi,
+      (100dvh - var(--layout-sticky-top) - var(--space-48) - 7rem - var(--space-8)) / 7.26
+    )
+  );
   --nav-tile: calc(var(--nav-text) * 8 / 9);
   --nav-tile-pad: calc(var(--nav-text) / 9);
   --nav-label-gap: calc(var(--nav-text) / 3);

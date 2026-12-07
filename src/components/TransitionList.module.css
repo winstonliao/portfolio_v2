@@ -12,3 +12,9 @@
     gap: var(--space-12);
   }
 }
+
+/* The arrows wait, undrawn, until the whole list is in view; the script in TransitionList
+   then sets data-in-view. Only with JS, so without it they draw in on load as before. */
+:global(html[data-js]) .list:not([data-in-view]) {
+  --arrow-play: paused;
+}

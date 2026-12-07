@@ -3,6 +3,10 @@
  * The hero: heading, tagline and the "From → To" rows, with the large decorative asterisk
  * behind the rows. SiteLayout places it (top of the content column on desktop; centered in
  * the first screen above the nav strip on tablet and mobile).
+ *
+ * When the hero is taller than its first-screen area (its min-height in SiteLayout), the
+ * script here marks the section `data-overflowing` and SiteLayout adds a section gap of
+ * space below it. While it fits, the layout is unchanged.
  */
 import { HERO_ID } from '@config/nav';
 import Asterisk from './Asterisk.astro';
@@ -28,3 +32,22 @@ const transitions: readonly Transition[] = [
     </TransitionList>
   </div>
 </Section>
+
+<script>
+  import { HERO_ID } from '@config/nav';
+
+  // Whether the hero runs past its first-screen area (min-height). The mark is removed
+  // before measuring, so the extra space it adds isn't counted.
+  const hero = document.getElementById(HERO_ID);
+  if (hero) {
+    const update = () => {
+      delete hero.dataset.overflowing;
+      const minHeight = parseFloat(getComputedStyle(hero).minBlockSize) || 0;
+      if (hero.getBoundingClientRect().height > minHeight + 1) hero.dataset.overflowing = '';
+    };
+    // The section's size follows the window; its content's follows the fonts and wrapping
+    const observer = new ResizeObserver(update);
+    observer.observe(hero);
+    if (hero.firstElementChild) observer.observe(hero.firstElementChild);
+  }
+</script>

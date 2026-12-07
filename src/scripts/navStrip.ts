@@ -6,8 +6,11 @@
  *   only moves when the active section changes (the `sectionchange` event from
  *   sectionNav.ts), gliding to the new item over GLIDE_MS, never while the page scrolls, so
  *   a visitor can still scroll it by hand in between. On the hero it returns to the start.
- * - Marks the strip `data-stuck` once it sticks under the header (small size) and removes
- *   it while it sits at the bottom of the hero (large size).
+ * - Marks the strip `data-stuck` once it sticks under the header and removes it while it
+ *   sits at the bottom of the hero.
+ * - Sizes the strip from the scroll position (--strip-scale): large (HERO_SCALE) at the
+ *   bottom of the hero, shrinking over the last stretch before it sticks, so the large
+ *   list, which grows upward, never reaches past the header's bottom edge; small once stuck.
  * - Marks the list `data-at-start` when it's scrolled to the start; the ↩ button at the end
  *   of the list shows otherwise. It goes to the first item's section, like clicking it.
  *
@@ -24,6 +27,9 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 /** How long the strip glides to a newly active item: slower than the browser's smooth
  *  scroll, so the move reads alongside the item's color change (--duration-slow) */
 const GLIDE_MS = 600;
+
+/** The strip's size at the bottom of the hero, relative to its stuck size */
+const HERO_SCALE = 2;
 
 export function initNavStrip(): void {
   const foundList = document.querySelector<HTMLElement>('[data-nav-strip]');
@@ -89,10 +95,21 @@ export function initNavStrip(): void {
     }
   }
 
+  /**
+   * The list is scaled from its bottom edge, so at scale s it reaches (s - 1) × its height
+   * above its own top. The strip's top padding sits under the header's bottom padding, so
+   * the list's top is level with the header's bottom edge once stuck, and `distance` (how
+   * far the strip still is from sticking) above it before then. Capping the scale at
+   * 1 + distance / height keeps the list's top at or below the header's bottom edge.
+   */
   function updateStuck(): void {
     const stickyTop = parseFloat(getComputedStyle(nav).top);
     if (Number.isNaN(stickyTop)) return;
-    nav.toggleAttribute('data-stuck', nav.getBoundingClientRect().top <= stickyTop + 1);
+    const distance = nav.getBoundingClientRect().top - stickyTop;
+    nav.toggleAttribute('data-stuck', distance <= 1);
+    const height = list.offsetHeight;
+    const scale = height > 0 ? Math.min(HERO_SCALE, Math.max(1, 1 + distance / height)) : 1;
+    nav.style.setProperty('--strip-scale', String(scale));
   }
 
   function updateAtStart(): void {
@@ -152,8 +169,6 @@ export function initNavStrip(): void {
   updateStuck();
   align(activeLink(), false);
   updateAtStart();
-  // Turn on the size animation only after the first measurement
-  requestAnimationFrame(() => nav.setAttribute('data-ready', ''));
 
   // Web fonts change the item widths once they load
   void document.fonts.ready.then(() => {

@@ -33,6 +33,11 @@ const imageUrl = image ? new URL(image, Astro.site).href : undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Marks the page as running JS before it renders, for styles that wait on a script
+         (e.g. the hero arrows, which stay hidden until the script starts them) -->
+    <script is:inline>
+      document.documentElement.dataset.js = '';
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

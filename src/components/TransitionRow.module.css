@@ -17,6 +17,8 @@
   transform-origin: left center;
   animation: draw 700ms var(--ease-out) both;
   animation-delay: calc(200ms + var(--row-index, 0) * 120ms);
+  /* Held until the whole list is in view (TransitionList sets --arrow-play) */
+  animation-play-state: var(--arrow-play, running);
 }
 
 .line {
@@ -32,7 +34,8 @@
   block-size: 14.73px;
 }
 
-/* Draws in once on load; the global reduced-motion rule makes it instant */
+/* Draws in once, when the list first comes fully into view; the global reduced-motion rule
+   makes it instant */
 @keyframes draw {
   from {
     transform: scaleX(0);

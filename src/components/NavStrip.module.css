@@ -4,6 +4,10 @@
  *   mobile  24px labels and tiles, 16px between items, 64px between groups, 24px ↩
  * The large size at the bottom of the hero is twice that (72 / 48px in Figma), drawn by
  * scaling the list so the strip's layout height never changes while the page scrolls.
+ *
+ * The scale (--strip-scale) is set by navStrip.ts from the scroll position: 2 at the
+ * bottom of the hero, shrinking over the last stretch before the strip sticks so the large
+ * list never reaches up past the header, and 1 once stuck. Without JS it stays small.
  */
 .strip {
   --nav-text: var(--size-36);
@@ -13,7 +17,6 @@
   --strip-item-gap: var(--space-24);
   --strip-group-gap: var(--space-80);
   --strip-return-size: 2rem;
-  --strip-hero-scale: 2;
   /* Active item changes (label color, tile color, asterisk) ease more slowly here than in
      the sidebar, in step with the strip's glide to the new item */
   --nav-duration: var(--duration-slow);
@@ -58,15 +61,9 @@
   display: none;
 }
 
-/* Large size while the strip sits at the bottom of the hero */
-.strip:not([data-stuck]) .list {
-  transform: scale(var(--strip-hero-scale));
-}
-
-/* Animate the size change only after the first measurement, so a page opened mid-way
-   doesn't shrink the strip on load */
-.strip[data-ready] .list {
-  transition: transform var(--duration-base) var(--ease-out);
+/* Scaled up toward the large size near the bottom of the hero (see the note at the top) */
+.list {
+  transform: scale(var(--strip-scale, 1));
 }
 
 /* Room after the last item so it can scroll to the left edge (width set by navStrip.ts) */
