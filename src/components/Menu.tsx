@@ -39,6 +39,8 @@ export default function Menu({ children, openIcon, closeIcon }: MenuProps) {
   const [open, setOpen] = useState(false);
   /** Whether the last interaction inside the overlay was a tap or click (not a key) */
   const pointerUsedRef = useRef(false);
+  /** Set when a nav pick closes the overlay: the jump then focuses the section instead */
+  const navigatingRef = useRef(false);
   const dialogId = useId();
 
   const close = () => dialogRef.current?.close();
@@ -60,10 +62,18 @@ export default function Menu({ children, openIcon, closeIcon }: MenuProps) {
     const onDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) close();
     };
-    document.addEventListener('sectionnavigate', close);
+    const onNavigate = () => {
+      if (!dialogRef.current?.open) return;
+      navigatingRef.current = true;
+      // Closing the dialog briefly hands focus back to the menu button that opened it,
+      // before onClose moves it away; keep the ring hidden for that moment
+      if (buttonRef.current) quietFocus(buttonRef.current);
+      close();
+    };
+    document.addEventListener('sectionnavigate', onNavigate);
     desktop.addEventListener('change', onDesktop);
     return () => {
-      document.removeEventListener('sectionnavigate', close);
+      document.removeEventListener('sectionnavigate', onNavigate);
       desktop.removeEventListener('change', onDesktop);
     };
   }, []);
@@ -102,8 +112,17 @@ export default function Menu({ children, openIcon, closeIcon }: MenuProps) {
         }}
         onClose={() => {
           setOpen(false);
-          // The dialog only restores focus to an element that had it, and Safari doesn't
-          // focus buttons on click. After a nav pick, the jump then moves focus to the section.
+          // After a nav pick, leave the menu button alone: the jump moves focus to the
+          // section once it lands, and focusing the button meanwhile shows its ring on iOS
+          // for the length of the jump.
+          if (navigatingRef.current) {
+            navigatingRef.current = false;
+            pointerUsedRef.current = false;
+            (document.activeElement as HTMLElement | null)?.blur();
+            return;
+          }
+          // Otherwise focus returns to the menu button. The dialog only restores focus to an
+          // element that had it, and Safari doesn't focus buttons on click.
           const button = buttonRef.current;
           if (!button) return;
           // iOS browsers show a focus ring on it even when the overlay was closed with a tap.
