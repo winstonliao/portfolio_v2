@@ -3,8 +3,9 @@
  *
  * work: one Markdown file per work section in src/content/work/. The file name is the entry
  * id and must match a work nav id in src/config/nav.ts (mobi, valdera, client-work), which
- * also sets the order, label and brand color. The Markdown body is the description. Set
- * `underConstruction: true` to show just the heading and an "Under construction" note.
+ * also sets the order, label and brand color. The Markdown body is the description, and
+ * `callout` an optional lead-in above it. Set `underConstruction: true` to show just the
+ * heading and an "Under construction" note.
  *
  * about: one file, src/content/about/about.md. The Markdown body is the bio.
  *
@@ -27,6 +28,8 @@ const work = defineCollection({
       title: z.string(),
       role: z.string().optional(),
       link: z.object({ label: z.string(), url: z.url() }).optional(),
+      /** A short lead-in shown larger, beside a rule, above the description */
+      callout: z.string().optional(),
       tags: z
         .array(z.object({ label: z.string(), icon: z.enum(['react', 'nextjs']).optional() }))
         .default([]),

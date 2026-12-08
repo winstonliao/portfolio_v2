@@ -1,4 +1,4 @@
-/* Figma: 48px between preview, meta and details; 24px between tags and description
+/* Figma: 48px between preview, meta and details; 24px between the callout and description
    (16px on mobile). The space above the content comes from SiteLayout. */
 .work {
   display: grid;
@@ -10,8 +10,22 @@
   gap: var(--space-24);
 }
 
+/* A larger lead-in beside a 2px rule, 24px in from it (16px on mobile). The rule reaches
+   6px past the text above and below. */
+.callout {
+  padding-block: var(--space-4);
+  padding-inline-start: var(--space-24);
+  border-inline-start: 2px solid var(--color-text);
+  font-size: var(--text-callout);
+  line-height: var(--leading-normal);
+}
+
 @media (max-width: 767px) {
   .details {
     gap: var(--space-16);
+  }
+
+  .callout {
+    padding-inline-start: var(--space-16);
   }
 }

@@ -1,6 +1,7 @@
 ---
 /**
- * One work section: preview, meta, tags and description, from a `work` collection entry.
+ * One work section: preview, meta (with the tags above the link), an optional callout and
+ * the description, from a `work` collection entry.
  * The entry id is the nav id (mobi, valdera, client-work), which is also the section id.
  * An entry marked `underConstruction` shows only a heading (the nav label) and the
  * "Under construction" note, like the placeholder sections.
@@ -9,7 +10,6 @@ import { render, type CollectionEntry } from 'astro:content';
 import type { WorkNavItem } from '@config/nav';
 import ProjectPreview from './ProjectPreview.astro';
 import Section from './Section.astro';
-import TagList from './TagList.astro';
 import UnderConstruction from './UnderConstruction.astro';
 import Prose from './Prose.astro';
 import WorkMeta from './WorkMeta.astro';
@@ -21,7 +21,7 @@ interface Props {
 }
 
 const { item, entry } = Astro.props;
-const { underConstruction, dates, title, role, link, tags, preview } = entry.data;
+const { underConstruction, dates, title, role, link, tags, preview, callout } = entry.data;
 const titleId = `${item.id}-title`;
 const { Content } = await render(entry);
 ---
@@ -40,10 +40,11 @@ const { Content } = await render(entry);
         title={title}
         role={role}
         dates={dates}
+        tags={tags}
         link={link}
       />
       <div class={styles.details}>
-        {tags.length > 0 && <TagList tags={tags} label="Technologies" />}
+        {callout && <p class={styles.callout}>{callout}</p>}
         <Prose>
           <Content />
         </Prose>

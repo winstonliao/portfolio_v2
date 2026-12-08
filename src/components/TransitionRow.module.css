@@ -8,7 +8,9 @@
   white-space: nowrap;
 }
 
-/* A 2px line that stretches, with a fixed-size arrowhead at its end (from Figma's arrow) */
+/* A 1.75px line that stretches, with a fixed-size arrowhead at its end. The head is
+   two-thirds the size of Figma's (arms 4.24px long rather than 6.36px), with the same
+   1.75px stroke (Figma's is 2px) and sharp corners: a mitered tip and square-cut ends. */
 .arrow {
   flex: 1;
   display: flex;
@@ -23,15 +25,17 @@
 
 .line {
   flex: 1;
-  block-size: 2px;
-  margin-inline-end: -8px; /* runs under the arrowhead up to its tip */
+  block-size: 1.75px;
+  /* Ends inside the arrowhead's tip, where the stroke covers the line's full height, so it
+     never shows past the tip or through the notch */
+  margin-inline-end: -4.4px;
   background: currentColor;
 }
 
 .head {
   flex: none;
-  inline-size: 9px;
-  block-size: 14.73px;
+  inline-size: 6.1px;
+  block-size: 9.72px;
 }
 
 /* Draws in once, when the list first comes fully into view; the global reduced-motion rule

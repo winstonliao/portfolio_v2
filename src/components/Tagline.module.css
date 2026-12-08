@@ -3,4 +3,5 @@
   font-size: var(--text-tagline);
   font-style: italic;
   line-height: var(--leading-normal);
+  color: var(--color-text-dark-gray);
 }

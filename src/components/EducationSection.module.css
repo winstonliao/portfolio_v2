@@ -97,4 +97,9 @@
   .internship {
     --divider-space: calc(2 * var(--space-16) + 2px);
   }
+
+  /* Space between the company and the period once it wraps under it */
+  .parts {
+    row-gap: var(--space-6);
+  }
 }

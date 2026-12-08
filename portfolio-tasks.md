@@ -18,7 +18,7 @@
 |---|---|---|
 | **Frame** | Header and sidebar nav stay in place on the left; the content column scrolls | Header stays at the top. The nav strip sits at the bottom of the hero screen, then sticks under the header once you scroll past the hero |
 | **Hero** | "Full\* Stack Engineer", "Zero to Product", three "X → Y" rows, large faded yellow asterisk | Same, centered in the first screen above the strip |
-| **Work sections** (Mobi, Valdera, Client Work) | Tilted project screenshot, date range, title, italic role, external link, tech tags, description | Same, stacked |
+| **Work sections** (Mobi, Valdera, Client Work) | Tilted project screenshot, date range, title, italic role, tech tags, external link, optional callout, description | Same, stacked |
 | **Education, Projects** | "Under construction" placeholder | Same |
 | **About** | Portrait, big yellow asterisk behind it, "*Hey!* I'm **Winston Liao**" with the name in yellow, bio, Resume link | Same, stacked |
 | **Menu overlay** | n/a | Full-screen white overlay, blurred page behind, close (×) button, vertical nav list. Picking an item closes it and runs the fade-and-jump |
@@ -157,10 +157,10 @@ Built as `Hero.astro` with the parts below, all in `src/components/` with CSS mo
   - [x] "*Full*\* Stack Engineer": the "Full\*" line in italic with the yellow asterisk at full size (as in Figma, not superscript), on three lines
   - [x] The page's one `<h1>`; each line is a block, no `<br>`; screen readers read "Full Stack Engineer"
   - [x] 128px on desktop and tablet (Figma's 400px box: 8px above and below the lines), 64px with 72px lines on mobile
-- [x] **4.2 `Tagline`**: italic "Zero to Product", 48px (32px on mobile)
+- [x] **4.2 `Tagline`**: italic "Zero to Product", 48px (32px on mobile), dark gray (`--color-text-dark-gray`, #555)
 - [x] **4.3 `TransitionRow`** and **`TransitionList`**
   - [x] Row: `from` label, arrow filling the space, `to` label at the right edge; 36px gaps (24px on mobile)
-  - [x] Arrow: a 2px CSS line with a fixed-size SVG arrowhead, so it stretches without distorting
+  - [x] Arrow: a 1.75px CSS line with a fixed-size SVG arrowhead (sharp corners, the same stroke), so it stretches without distorting
   - [x] Data: Design → Engineering, Backend → Frontend, Hardware → Software (in `Hero.astro`)
   - [x] A list; the arrow is `aria-hidden` and hidden text makes each row read "Design to Engineering"
   - [x] The arrows draw in one after another, once all three rows are fully on screen (on load if they fit the first screen, otherwise when scrolled into view); instant with reduced motion. Without JS they draw in on load (an inline script marks `<html data-js>` before the page renders, so they're only held back when a script will start them)
@@ -174,7 +174,7 @@ Built as `Hero.astro` with the parts below, all in `src/components/` with CSS mo
 Positions match the Figma frames at desktop, tablet and mobile (within 1px).
 
 - [x] **5.1 Content collection** `src/content/work/` (config in `src/content.config.ts`)
-  - [x] Schema: `dates` ({ start, end? }, "Present" without an end), `title`, `role`, `link` ({ label, url }), `tags[]` ({ label, icon? }), `preview` ({ image, alt }); the Markdown body is the description. Company name, order, icon and brand color come from `src/config/nav.ts` (the file name is the nav id), so they aren't repeated in the entries
+  - [x] Schema: `dates` ({ start, end? }, "Present" without an end), `title`, `role`, `link` ({ label, url }), `callout` (optional lead-in), `tags[]` ({ label, icon? }), `preview` ({ image, alt }); the Markdown body is the description. Company name, order, icon and brand color come from `src/config/nav.ts` (the file name is the nav id), so they aren't repeated in the entries
   - [x] Entries: `mobi.md` (from the design; the description is still Figma's lorem ipsum), `valdera.md` and `client-work.md` (placeholders: "Title to come", no preview)
   - [x] The page renders one `WorkSection` per work nav item; a missing entry fails the build
 - [x] **5.2 `ProjectPreview`**: a flat screenshot, tilted and shadowed in CSS to approximate the Figma mockup
@@ -185,9 +185,9 @@ Positions match the Figma frames at desktop, tablet and mobile (within 1px).
   - [x] `astro:assets` `<Image>` with `widths` 720 to 2160 and `sizes`, lazy-loaded; the alt text describes the screen
   - [x] Hover: the tilt eases to 35% of its angles (`--preview-tilt-hover`) over 600ms (`--duration-tilt`), and back when the pointer leaves. On touch screens (no hover) it eases the same way once the preview's top scrolls up past 65% of the viewport, and back when scrolled back below it. Off with reduced motion
   - [x] Compared against the Figma mockup by overlaying it at 50% opacity: the screen's edges line up
-- [x] **5.3 `WorkMeta`**: date range (`<time>`, en dash), `<h2>` title, italic role, `ExternalLink` (icon after the label at every size). The h2 also says the company to screen readers ("Mobi: Staff Software Engineer")
+- [x] **5.3 `WorkMeta`**: date range (`<time>`, en dash), `<h2>` title, italic role, `TagList` ("Technologies"), `ExternalLink` (icon after the label at every size). The h2 also says the company to screen readers ("Mobi: Staff Software Engineer")
 - [x] **5.4 `WorkDescription`** (now `Prose`, shared with About): rendered Markdown with prose styles. Mobile body text is 14px (`--text-body`); Figma uses 12px here, which is small to read, so check this choice
-- [x] **5.5 `WorkSection` composition**: Preview → Meta → TagList → Description; 48px between groups, 24px between tags and description (16px on mobile). Tags are 48px pills with 24px labels (36px and 16px on mobile), as in Figma
+- [x] **5.5 `WorkSection` composition**: Preview → Meta (tags sit between the role and the link, 18px apart like the other lines) → Callout → Description; 48px between groups, 24px between callout and description (16px on mobile). The callout (`callout` in the entry, optional) is 22px text (16px on mobile) beside a 2px rule, 24px in from it (16px on mobile), with 6px of padding above and below. Tags are 48px pills with 24px labels (36px and 16px on mobile), as in Figma
 
 ## 6. About section
 
@@ -206,7 +206,7 @@ Positions match the Figma frames at desktop, tablet and mobile (within 1px), bel
 - [x] **7.2 Education section** (`EducationSection`): built from Figma's desktop frame. The content is in an `education` collection (`src/content/education/`), one Markdown file per item in `order`:
   - A `school` item is the heading: logo and name at 36px, with the logo at 1.5 times the name's size (54px). It's the section's h2
   - `degree` items reuse `WorkMeta` (date 32px, title 48px as an h3, italic focus 24px) with the description below
-  - `internship` items show "Amazon | Summer 2019" at 36px, with the period in the muted gray and a 2px rule between them, then an italic 16px role and, if given, a link to the company's site (`link`, at body size with a 24px icon). If the line doesn't fit at full size (on phones under about 400px wide), "Summer 2019" moves to its own line at 18px (24px on larger screens), still above body size, and the rule is hidden. A small script checks the fit as the width changes; without JS the line just wraps at full size
+  - `internship` items show "Amazon | Summer 2019" at 36px, with the period in the muted gray and a 2px rule between them, then an italic 16px role and, if given, a link to the company's site (`link`, at body size with a 24px icon). If the line doesn't fit at full size (on phones under about 400px wide), "Summer 2019" moves to its own line at 18px (24px on larger screens), still above body size, 8px below the company on mobile, and the rule is hidden. A small script checks the fit as the width changes; without JS the line just wraps at full size
   - Spacing: 48px between items and 18px between lines inside an item, as in the work sections
   - Smaller screens follow the work sections: tablet matches desktop. On mobile the date, title and focus use the work sizes (24, 36 and 16px), the school name, company and period 28px, the internship role 14px and the logo 42px
   - The descriptions are still lorem ipsum. The Stanford logo was trimmed to its edges (its transparent padding removed)

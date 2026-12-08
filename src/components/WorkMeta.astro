@@ -1,13 +1,14 @@
 ---
 /**
- * Date range, title, italic role and the external link of a work section, also used for
- * degrees in the Education section.
+ * Date range, title, italic role, technology tags and the external link of a work section,
+ * also used for degrees in the Education section.
  *
  * In a work section the title is the section's h2, and it also carries the company name for
  * screen readers ("Mobi: Staff Software Engineer"), since visually only the nav names it.
  * Degrees pass `level={3}` and no company.
  */
 import ExternalLink from './ExternalLink.astro';
+import TagList, { type TagData } from './TagList.astro';
 import styles from './WorkMeta.module.css';
 
 interface Props {
@@ -19,10 +20,12 @@ interface Props {
   title: string;
   role?: string;
   dates?: { start: number; end?: number };
+  /** Shown between the role and the link, as a list named "Technologies" */
+  tags?: readonly TagData[];
   link?: { label: string; url: string };
 }
 
-const { company, titleId, title, role, dates, link, level = 2 } = Astro.props;
+const { company, titleId, title, role, dates, tags = [], link, level = 2 } = Astro.props;
 const Heading = `h${level}` as const;
 ---
 
@@ -39,6 +42,7 @@ const Heading = `h${level}` as const;
     {title}
   </Heading>
   {role && <p class={styles.role}>{role}</p>}
+  {tags.length > 0 && <TagList tags={tags} label="Technologies" />}
   {link && (
     <ExternalLink class={styles.link} href={link.url}>
       {link.label}
